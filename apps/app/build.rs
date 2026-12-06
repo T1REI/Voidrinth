@@ -18,7 +18,17 @@ fn main() {
                         "get_default_user",
                         "set_default_user",
                         "get_users",
+                        "create_offline_user",
+                        "sign_in_ely",
                     ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
+                "mcp",
+                InlinedPlugin::new()
+                    .commands(&["mcp_status", "mcp_save", "mcp_connection"])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
                     ),
@@ -57,6 +67,9 @@ fn main() {
                         "get_importable_instances",
                         "is_valid_importable_instance",
                         "get_default_launcher_path",
+                        "detect_modrinth",
+                        "inspect_modrinth",
+                        "import_modrinth",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
@@ -413,29 +426,6 @@ fn main() {
                         "get_opening_command",
                         "get_image_thumbnail",
                         "cache_remote_icon",
-                    ])
-                    .default_permission(
-                        DefaultPermissionRule::AllowAllCommands,
-                    ),
-            )
-            .plugin(
-                "ads",
-                InlinedPlugin::new()
-                    .commands(&[
-                        "init_ads_window",
-                        "hide_ads_window",
-                        "update_ads_window_hold",
-                        "show_ads_consent_ui",
-                        "expand_ads_consent_webview",
-                        "open_ads_consent_preferences",
-                        "finish_ads_consent_flow",
-                        "should_show_ads_consent_popup",
-                        "perform_ads_consent_action",
-                        "record_ads_click",
-                        "open_link",
-                        "get_ads_personalization",
-                        "get_ads_debug_state",
-                        "report_ads_debug_state",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

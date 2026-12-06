@@ -43,6 +43,7 @@ mod discord;
 pub use self::discord::*;
 
 mod minecraft_auth;
+pub(crate) use self::minecraft_auth::ely_by::injector_argument as ely_injector_argument;
 pub use self::minecraft_auth::*;
 
 pub mod minecraft_skins;
@@ -323,8 +324,6 @@ impl State {
         let store_lock =
             content_store::ContentStore::lock_process(&settings_dir).await?;
         let pool = db::connect(&app_identifier).await?;
-
-        legacy_converter::migrate_legacy_data(&pool).await?;
 
         tracing::info!("Fetching app settings");
         let mut settings = Settings::get(&pool).await?;

@@ -6,7 +6,7 @@
 			:action="clearFilters"
 		>
 			<XCircleIcon />
-			Clear all filters
+			{{ formatMessage(localized.clearAll) }}
 		</TagItem>
 		<TagItem v-if="selectedIncludedProjectItems.length > 0" :action="removeIncludedProjectFilters">
 			<XIcon />
@@ -53,6 +53,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import { BanIcon, LockIcon, XCircleIcon, XIcon } from '@modrinth/assets'
 import { useQuery } from '@tanstack/vue-query'
 import { computed, type ComputedRef } from 'vue'
@@ -237,4 +238,8 @@ function removeExcludedProjectFilters() {
 async function clearFilters() {
 	selectedFilters.value = []
 }
+
+const localized = defineMessages({
+	clearAll: { id: 'search.filters.clear-all', defaultMessage: 'Clear all filters' },
+})
 </script>

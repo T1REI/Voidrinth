@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import type { Archon, Labrinth } from '@modrinth/api-client'
 import {
 	CheckCircleIcon,
@@ -429,6 +430,16 @@ function goToBreadcrumbStep(id: string) {
 
 	return setStep(id as Step, true)
 }
+
+const detailMessages = defineMessages({
+	loading: { id: 'servers.checkout.loading', defaultMessage: 'Loading...' },
+	stripeError: {
+		id: 'servers.checkout.stripe-error',
+		defaultMessage: 'Error loading Stripe payment UI.',
+	},
+	failed: { id: 'servers.checkout.failed', defaultMessage: 'Something went wrong' },
+	confirm: { id: 'servers.checkout.confirm', defaultMessage: 'Confirm Change' },
+})
 </script>
 <template>
 	<NewModal ref="modal" @hide="handleHide">
@@ -514,7 +525,7 @@ function goToBreadcrumbStep(id: string) {
 				@change-payment-method="changePaymentMethod"
 				@reload-payment-intent="reloadPaymentIntent"
 			/>
-			<div v-else>Something went wrong</div>
+			<div v-else>{{ formatMessage(detailMessages.failed) }}</div>
 			<div
 				v-show="
 					selectedPaymentMethod === undefined &&
@@ -526,8 +537,8 @@ function goToBreadcrumbStep(id: string) {
 			>
 				<div v-show="loadingElements">
 					<ModalLoadingIndicator :error="loadingElementsFailed">
-						Loading...
-						<template #error> Error loading Stripe payment UI. </template>
+						{{ formatMessage(detailMessages.loading) }}
+						<template #error> {{ formatMessage(detailMessages.stripeError) }} </template>
 					</ModalLoadingIndicator>
 				</div>
 				<div class="w-full">
@@ -570,7 +581,9 @@ function goToBreadcrumbStep(id: string) {
 				"
 			>
 				<template v-if="currentStep === 'review'">
-					<template v-if="noPaymentRequired"><CheckCircleIcon /> Confirm Change</template>
+					<template v-if="noPaymentRequired"
+						><CheckCircleIcon /> {{ formatMessage(detailMessages.confirm) }}</template
+					>
 					<template v-else>
 						<SpinnerIcon v-if="completingPurchase" class="animate-spin" />
 						<CheckCircleIcon v-else />

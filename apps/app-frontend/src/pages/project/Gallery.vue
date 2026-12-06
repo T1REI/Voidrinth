@@ -19,7 +19,7 @@
 			<Button
 				type="quiet"
 				class="!w-9 !rounded-full !p-0"
-				aria-label="Open image in new tab"
+				:aria-label="formatMessage(localized.openImage)"
 				@click="openUrl(item.src)"
 			>
 				<ExternalIcon aria-hidden="true" />
@@ -30,7 +30,14 @@
 
 <script setup>
 import { CalendarIcon, ExternalIcon } from '@modrinth/assets'
-import { Button, Card, ImageViewerEditor, useFormatDateTime } from '@modrinth/ui'
+import {
+	Button,
+	Card,
+	defineMessages,
+	ImageViewerEditor,
+	useFormatDateTime,
+	useVIntl,
+} from '@modrinth/ui'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { computed, ref } from 'vue'
 
@@ -67,6 +74,11 @@ const galleryViewerItems = computed(() =>
 const expandImage = (index) => {
 	galleryViewer.value?.show(index)
 }
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	openImage: { id: 'app.project.gallery.open-image', defaultMessage: 'Open image in new tab' },
+})
 </script>
 
 <style scoped lang="scss">

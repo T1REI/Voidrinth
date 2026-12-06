@@ -88,7 +88,7 @@
 						v-if="clearable && modelValue.length > 0"
 						type="button"
 						class="flex cursor-pointer items-center justify-center rounded border-none bg-transparent p-0.5 text-secondary transition-all hover:text-contrast"
-						aria-label="Clear all"
+						:aria-label="formatMessage(surfaceMessages.clearAll)"
 						@click.stop="clearAll"
 					>
 						<XIcon class="size-5" />
@@ -397,6 +397,7 @@
 </template>
 
 <script setup lang="ts" generic="T">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import 'overlayscrollbars/overlayscrollbars.css'
 
 import { CheckIcon, ChevronLeftIcon, MinusIcon, SearchIcon, XIcon } from '@modrinth/assets'
@@ -1526,6 +1527,11 @@ watch(
 		}
 	},
 )
+
+const { formatMessage } = useVIntl()
+const surfaceMessages = defineMessages({
+	clearAll: { id: 'multi-select.clear-all', defaultMessage: 'Clear all' },
+})
 </script>
 
 <style scoped>

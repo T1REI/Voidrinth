@@ -246,7 +246,7 @@ importers:
 
   apps/app:
     dependencies:
-      '@modrinth/app-frontend':
+      '@voidrinth/app-frontend':
         specifier: workspace:*
         version: link:../app-frontend
     devDependencies:

@@ -1,5 +1,12 @@
 <script setup>
-import { Button, injectNotificationManager, ProjectCard } from '@modrinth/ui'
+import {
+	Button,
+	defineMessages,
+	injectNotificationManager,
+	IntlFormatted,
+	ProjectCard,
+	useVIntl,
+} from '@modrinth/ui'
 import { ref } from 'vue'
 
 import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'
@@ -8,6 +15,15 @@ import { injectContentInstall } from '@/providers/content-install'
 
 const { handleError } = injectNotificationManager()
 const { install: installVersion } = injectContentInstall()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	title: { id: 'app.url-install.title', defaultMessage: 'Install {project}' },
+	version: {
+		id: 'app.url-install.version',
+		defaultMessage: 'Installing version <code>{version}</code> from Modrinth',
+	},
+	install: { id: 'app.url-install.install', defaultMessage: 'Install' },
+})
 
 const confirmModal = ref(null)
 const project = ref(null)
@@ -45,7 +61,10 @@ async function install() {
 </script>
 
 <template>
-	<ModalWrapper ref="confirmModal" :header="`Install ${project?.name}`">
+	<ModalWrapper
+		ref="confirmModal"
+		:header="formatMessage(messages.title, { project: project?.name ?? '' })"
+	>
 		<div class="modal-body">
 			<ProjectCard
 				:title="project.name"
@@ -65,11 +84,17 @@ async function install() {
 			<div class="button-row">
 				<div class="markdown-body">
 					<p>
-						Installing <code>{{ version.id }}</code> from Modrinth
+						<IntlFormatted :message-id="messages.version" :values="{ version: version.id }">
+							<template #code="{ children }"
+								><code><component :is="() => children" /></code
+							></template>
+						</IntlFormatted>
 					</p>
 				</div>
 				<div class="button-group">
-					<Button type="colored" color="brand" @click="install">Install</Button>
+					<Button type="colored" color="brand" @click="install">{{
+						formatMessage(messages.install)
+					}}</Button>
 				</div>
 			</div>
 		</div>

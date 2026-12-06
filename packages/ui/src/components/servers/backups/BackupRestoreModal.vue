@@ -1,12 +1,24 @@
 <template>
-	<NewModal ref="modal" header="Restore backup" fade="danger" width="500px">
+	<NewModal
+		ref="modal"
+		:header="formatMessage(surfaceMessages.restoreBackup)"
+		fade="danger"
+		width="500px"
+	>
 		<div class="flex flex-col gap-6">
-			<Admonition v-if="ctx.isServerRunning.value" type="critical" header="Server is running">
-				Stop the server before restoring a backup.
+			<Admonition
+				v-if="ctx.isServerRunning.value"
+				type="critical"
+				:header="formatMessage(surfaceMessages.serverIsRunning)"
+			>
+				{{ formatMessage(surfaceMessages.stopTheServerBeforeRestoringABackup) }}
 			</Admonition>
-			<Admonition v-else type="critical" header="Your server files will be replaced">
-				Restoring your server will replace the current world and server files. Any changes made
-				since that backup will be permanently lost.
+			<Admonition
+				v-else
+				type="critical"
+				:header="formatMessage(surfaceMessages.yourServerFilesWillBeReplaced)"
+			>
+				{{ formatMessage(surfaceMessages.restoringYourServerWillReplaceTheCurrentWorld) }}
 			</Admonition>
 
 			<div v-if="currentBackup" class="flex flex-col gap-2">
@@ -38,6 +50,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import type { Archon } from '@modrinth/api-client'
 import { RotateCounterClockwiseIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
@@ -138,5 +151,26 @@ const restoreBackup = () => {
 
 defineExpose({
 	show,
+})
+
+const surfaceMessages = defineMessages({
+	restoringYourServerWillReplaceTheCurrentWorld: {
+		id: 'server.backup.restore.restoring-your-server-will-replace-the-current-world',
+		defaultMessage:
+			'Restoring your server will replace the current world and server files. Any changes made since that backup will be permanently lost.',
+	},
+	stopTheServerBeforeRestoringABackup: {
+		id: 'server.backup.restore.stop-the-server-before-restoring-a-backup',
+		defaultMessage: 'Stop the server before restoring a backup.',
+	},
+	yourServerFilesWillBeReplaced: {
+		id: 'server.backup.restore.your-server-files-will-be-replaced',
+		defaultMessage: 'Your server files will be replaced',
+	},
+	serverIsRunning: {
+		id: 'server.backup.restore.server-is-running',
+		defaultMessage: 'Server is running',
+	},
+	restoreBackup: { id: 'server.backup.restore.restore-backup', defaultMessage: 'Restore backup' },
 })
 </script>

@@ -119,6 +119,9 @@
   "browse.advanced-filters.persistence-note": {
     "defaultMessage": "Особые исключения остаются между сеансами. Чужая ссылка с фильтрами перезапишет их."
   },
+  "browse.display.mode": {
+    "defaultMessage": "Изменить вид списка"
+  },
   "browse.filter-results": {
     "defaultMessage": "Фильтры..."
   },
@@ -350,14 +353,17 @@
   "button.upload-image": {
     "defaultMessage": "Загрузить изображение"
   },
+  "card.toggle-details": {
+    "defaultMessage": "Показать или скрыть подробности"
+  },
   "changelog.justNow": {
     "defaultMessage": "Только что"
   },
   "changelog.product.app": {
-    "defaultMessage": "App"
+    "defaultMessage": "Лаунчер"
   },
   "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
+    "defaultMessage": "Хостинг"
   },
   "changelog.product.web": {
     "defaultMessage": "Платформа"
@@ -389,6 +395,27 @@
   "color-picker.saturation-and-brightness": {
     "defaultMessage": "{label} Насыщенность и яркость"
   },
+  "combobox.no-results": {
+    "defaultMessage": "Ничего не найдено"
+  },
+  "combobox.search": {
+    "defaultMessage": "Поиск…"
+  },
+  "combobox.select": {
+    "defaultMessage": "Выберите вариант"
+  },
+  "combobox.toggle-dropdown": {
+    "defaultMessage": "Открыть или закрыть список"
+  },
+  "confirm-modal.confirmation": {
+    "defaultMessage": "Чтобы продолжить, введите <phrase>{text}</phrase>:"
+  },
+  "confirm-modal.placeholder": {
+    "defaultMessage": "Введите текст…"
+  },
+  "confirm-modal.proceed": {
+    "defaultMessage": "Продолжить"
+  },
   "console.actions.collapse": {
     "defaultMessage": "Свернуть"
   },
@@ -397,6 +424,21 @@
   },
   "console.actions.share": {
     "defaultMessage": "Поделиться"
+  },
+  "console.delete": {
+    "defaultMessage": "Удалить файл журнала"
+  },
+  "console.delete-warning": {
+    "defaultMessage": "Восстановить файл журнала после удаления не получится. Продолжить?"
+  },
+  "console.irreversible": {
+    "defaultMessage": "Это действие необратимо"
+  },
+  "console.search": {
+    "defaultMessage": "Поиск по журналу"
+  },
+  "console.share": {
+    "defaultMessage": "Поделиться журналом"
   },
   "content-type.content.lowercase": {
     "defaultMessage": "контент"
@@ -409,6 +451,9 @@
   },
   "content.card.frozen": {
     "defaultMessage": "Этот проект заблокирован на его текущей версии до разморозки."
+  },
+  "content.card.more-options": {
+    "defaultMessage": "Другие действия"
   },
   "content.card.override-file": {
     "defaultMessage": "Файл переопределения"
@@ -445,6 +490,9 @@
   },
   "content.confirm-deletion.admonition-header": {
     "defaultMessage": "Предупреждение об удалении"
+  },
+  "content.confirm-deletion.delete-button": {
+    "defaultMessage": "Удалить {count, number} {itemType}"
   },
   "content.confirm-deletion.header": {
     "defaultMessage": "Удалить {itemType}"
@@ -521,6 +569,9 @@
   "content.dependency-warning.affected-dependents-label": {
     "defaultMessage": "{count, plural, =1 {Зависимый проект} other {Зависимые проекты}}"
   },
+  "content.dependency-warning.bulk-admonition-body": {
+    "defaultMessage": "Некоторые выбранные проекты нужны другим проектам. Если их удалить, {context} или зависящий от них контент могут перестать работать."
+  },
   "content.dependency-warning.context.instance": {
     "defaultMessage": "сборка"
   },
@@ -542,11 +593,20 @@
   "content.dependency-warning.effect-dependent-content": {
     "defaultMessage": "Зависимый контент может не загрузиться или отключиться"
   },
+  "content.dependency-warning.effect-instance": {
+    "defaultMessage": "{context} может вылетать, не запускаться или работать нестабильно"
+  },
   "content.dependency-warning.header": {
     "defaultMessage": "Предупреждение о зависимостях"
   },
+  "content.dependency-warning.single-admonition-body": {
+    "defaultMessage": "Проект {project} нужен другим проектам. Если его удалить, {context} или зависящий от него контент могут перестать работать."
+  },
   "content.dependency-warning.what-happens-label": {
     "defaultMessage": "Что произойдёт?"
+  },
+  "content.diff-modal.added-count": {
+    "defaultMessage": "Добавлено: {count}"
   },
   "content.diff-modal.config-file-count": {
     "defaultMessage": "{count, plural, one {# файл настройки} few {# файла настроек} other {# файлов настроек}}"
@@ -605,8 +665,17 @@
   "content.diff-modal.no-content-changes": {
     "defaultMessage": "Нет изменений контента"
   },
+  "content.diff-modal.removed-count": {
+    "defaultMessage": "Удалено: {count}"
+  },
+  "content.diff-modal.removed-disabled-count": {
+    "defaultMessage": "Удалено отключённых: {count}"
+  },
   "content.diff-modal.reviewed-files": {
     "defaultMessage": "Файлы не c Modrinth не проверяются."
+  },
+  "content.diff-modal.sandbox-and-install": {
+    "defaultMessage": "Включить песочницу и установить"
   },
   "content.diff-modal.unknown-content-body": {
     "defaultMessage": "Часть файлов на сервере не удалось распознать, изменения могут повлиять на их работу."
@@ -619,6 +688,9 @@
   },
   "content.diff-modal.unknown-project": {
     "defaultMessage": "Неизвестно"
+  },
+  "content.diff-modal.updated-count": {
+    "defaultMessage": "Обновлено: {count}"
   },
   "content.enabled-for.description": {
     "defaultMessage": "Выберите, где контент включён. Переключайте его через «Действия»."
@@ -691,6 +763,9 @@
   },
   "content.inline-backup.shift-click-hint": {
     "defaultMessage": "Удерживайте Shift при нажатии, чтобы пропустить подтверждение."
+  },
+  "content.inline-backup.warning-body": {
+    "defaultMessage": "Перед продолжением рекомендуем создать резервную копию. Если что-то пойдёт не так, она поможет восстановить {type}."
   },
   "content.inline-backup.world-label": {
     "defaultMessage": "мир"
@@ -821,6 +896,9 @@
   "content.page-layout.please-wait": {
     "defaultMessage": "Подождите"
   },
+  "content.page-layout.search-placeholder": {
+    "defaultMessage": "Поиск: {contentType} ({count, number})…"
+  },
   "content.page-layout.share.file-names": {
     "defaultMessage": "Названия файлов"
   },
@@ -863,17 +941,44 @@
   "content.selection-bar.all-already-enabled": {
     "defaultMessage": "Все выбранные проекты уже включены"
   },
+  "content.selection-bar.bulk.deleting": {
+    "defaultMessage": "Удаление: {contentType} ({progress}/{total})…"
+  },
+  "content.selection-bar.bulk.deleting-count": {
+    "defaultMessage": "Удаление: {contentType} ({count, number})"
+  },
   "content.selection-bar.bulk.deleting-waiting": {
     "defaultMessage": "Удаление проектов..."
+  },
+  "content.selection-bar.bulk.disabling": {
+    "defaultMessage": "Отключение: {contentType} ({progress}/{total})…"
+  },
+  "content.selection-bar.bulk.disabling-count": {
+    "defaultMessage": "Отключение: {contentType} ({count, number})"
   },
   "content.selection-bar.bulk.disabling-waiting": {
     "defaultMessage": "Отключение проектов..."
   },
+  "content.selection-bar.bulk.enabling": {
+    "defaultMessage": "Включение: {contentType} ({progress}/{total})…"
+  },
+  "content.selection-bar.bulk.enabling-count": {
+    "defaultMessage": "Включение: {contentType} ({count, number})"
+  },
   "content.selection-bar.bulk.enabling-waiting": {
     "defaultMessage": "Включение проектов..."
   },
+  "content.selection-bar.bulk.updating": {
+    "defaultMessage": "Обновление: {contentType} ({progress}/{total})…"
+  },
+  "content.selection-bar.bulk.updating-count": {
+    "defaultMessage": "Обновление: {contentType} ({count, number})"
+  },
   "content.selection-bar.bulk.updating-waiting": {
     "defaultMessage": "Обновление проектов..."
+  },
+  "content.selection-bar.selected-count": {
+    "defaultMessage": "Выбрано: {contentType} ({count, number})"
   },
   "content.selection-bar.selected-count-simple": {
     "defaultMessage": "Выбрано: {count, number}"
@@ -964,6 +1069,9 @@
   },
   "creation-flow.curseforge.upload-prompt": {
     "defaultMessage": "Перетащите файл или нажмите для обзора"
+  },
+  "creation-flow.import.browse-launcher": {
+    "defaultMessage": "Выбрать папку лаунчера"
   },
   "creation-flow.modal.custom-setup.build-number.label": {
     "defaultMessage": "Номер сборки"
@@ -1238,8 +1346,14 @@
   "creation-flow.title.set-up-server": {
     "defaultMessage": "Установка сервера"
   },
+  "date-picker.clear": {
+    "defaultMessage": "Очистить дату"
+  },
   "empty-state.upload-versions.description": {
     "defaultMessage": "Возвращайтесь, как только вы загрузите свои версии."
+  },
+  "error-information.copy": {
+    "defaultMessage": "Скопировать сведения"
   },
   "external-files.permissions-card.add-files-modal.confirm": {
     "defaultMessage": "{count, plural, =1 {Добавить файл} other {Добавить файлы}}"
@@ -1550,8 +1664,20 @@
   "files.conflict-modal.overwrite-many-warning": {
     "defaultMessage": "При продолжении более 100 файлов будут перезаписаны; вот некоторые из них."
   },
+  "files.conflict-modal.overwrite-warning": {
+    "defaultMessage": "На сервере уже есть файлы из списка ниже ({count}). Если продолжить распаковку, они будут перезаписаны."
+  },
+  "files.conflict-modal.overwritten-count": {
+    "defaultMessage": "Перезаписано: {count}"
+  },
   "files.conflict-modal.warning-header": {
     "defaultMessage": "Файлы будут перезаписаны"
+  },
+  "files.create-modal.create-button": {
+    "defaultMessage": "Создать {type}"
+  },
+  "files.create-modal.header": {
+    "defaultMessage": "Создать {type}"
   },
   "files.create-modal.placeholder-directory": {
     "defaultMessage": "Например: my-folder"
@@ -1612,6 +1738,9 @@
   },
   "files.editor.find-in-file": {
     "defaultMessage": "Найти"
+  },
+  "files.editor.find-match-count": {
+    "defaultMessage": "{current} из {total}"
   },
   "files.editor.find-next-match": {
     "defaultMessage": "Следующее совпадение"
@@ -1711,6 +1840,9 @@
   },
   "files.layout.extraction-started-title": {
     "defaultMessage": "Извлечение началось"
+  },
+  "files.layout.selected-count": {
+    "defaultMessage": "Выбрано: {count}"
   },
   "files.layout.unsaved-changes": {
     "defaultMessage": "Изменения не сохранены."
@@ -2147,6 +2279,72 @@
   "hosting.loader.reset-to-onboarding-success-title": {
     "defaultMessage": "Сервер сброшен до первого запуска"
   },
+  "hosting.manage.an-error-occured": {
+    "defaultMessage": "Произошла ошибка."
+  },
+  "hosting.manage.configuring-server": {
+    "defaultMessage": "Настройка сервера…"
+  },
+  "hosting.manage.copy-server-address": {
+    "defaultMessage": "Скопировать адрес сервера"
+  },
+  "hosting.manage.hang-on-we-re-reconnecting-to-your-server": {
+    "defaultMessage": "Повторное подключение к серверу…"
+  },
+  "hosting.manage.linked-to": {
+    "defaultMessage": "Связано с"
+  },
+  "hosting.manage.more-server-options": {
+    "defaultMessage": "Другие действия с сервером"
+  },
+  "hosting.manage.notice.data": {
+    "defaultMessage": "Ваши данные в безопасности. Сервер снова появится в сети, как только проблема будет устранена."
+  },
+  "hosting.manage.notice.node": {
+    "defaultMessage": "Узел, на котором размещён ваш сервер, сейчас недоступен. Команда Modrinth работает над устранением проблемы."
+  },
+  "hosting.manage.notice.reload": {
+    "defaultMessage": "Если обновление страницы не поможет, напишите в поддержку Modrinth через чат в правом нижнем углу."
+  },
+  "hosting.manage.please-contact-modrinth-support": {
+    "defaultMessage": "Обратитесь в поддержку Modrinth."
+  },
+  "hosting.manage.server-data": {
+    "defaultMessage": "Данные сервера"
+  },
+  "hosting.manage.server-node-unavailable": {
+    "defaultMessage": "Узел сервера недоступен"
+  },
+  "hosting.manage.server-settings": {
+    "defaultMessage": "Настройки сервера"
+  },
+  "hosting.manage.server-suspended": {
+    "defaultMessage": "Сервер приостановлен"
+  },
+  "hosting.manage.server-upgrading": {
+    "defaultMessage": "Сервер обновляется"
+  },
+  "hosting.manage.something-went-wrong": {
+    "defaultMessage": "Произошла ошибка…"
+  },
+  "hosting.manage.we-re-getting-your-server-ready": {
+    "defaultMessage": "Готовим ваш сервер"
+  },
+  "hosting.manage.your-server-s-hardware-is-being-prepared-and": {
+    "defaultMessage": "Оборудование сервера готовится к запуску. Он скоро будет доступен."
+  },
+  "hosting.manage.your-server-s-hardware-is-currently-being-upgraded": {
+    "defaultMessage": "Оборудование сервера обновляется. Скоро сервер снова будет доступен."
+  },
+  "hosting.overview.an-error-occurred-while-attempting-to-connect-to": {
+    "defaultMessage": "Не удалось авторизоваться при подключении к серверу через WebSocket. Попробуйте обновить страницу."
+  },
+  "hosting.overview.could-not-connect-to-the-server": {
+    "defaultMessage": "Не удалось подключиться к серверу."
+  },
+  "hosting.overview.download-ws-debug-json": {
+    "defaultMessage": "Скачать диагностические данные WebSocket (JSON)"
+  },
   "hosting.save-banner.resolve-errors": {
     "defaultMessage": "Пожалуйста, исправьте ошибки в ваших изменениях перед сохранением."
   },
@@ -2207,6 +2405,9 @@
   "hosting.specs.gb-storage": {
     "defaultMessage": "{storage} ГБ диска"
   },
+  "hosting.specs.shared-cpus": {
+    "defaultMessage": "Общие ядра ЦП: {cpus}"
+  },
   "icon-select.edit": {
     "defaultMessage": "Изменить иконку"
   },
@@ -2229,7 +2430,7 @@
     "defaultMessage": "Цвет"
   },
   "image-viewer.editor.crop.dimensions": {
-    "defaultMessage": "{width} × {height} px"
+    "defaultMessage": "{width} × {height} пикс."
   },
   "image-viewer.editor.crop.reset": {
     "defaultMessage": "Сбросить"
@@ -3329,6 +3530,9 @@
   "locale.zh-TW": {
     "defaultMessage": "Китайский (традиционный)"
   },
+  "many-select.search": {
+    "defaultMessage": "Поиск…"
+  },
   "markdown-editor.default-image-alt-text": {
     "defaultMessage": "Подставьте сюда описание"
   },
@@ -3382,6 +3586,9 @@
   },
   "markdown-editor.max-length.unlimited": {
     "defaultMessage": "без ограничений"
+  },
+  "markdown-editor.max-length.value": {
+    "defaultMessage": "{currentLength}/{maxLength}"
   },
   "markdown-editor.placeholder": {
     "defaultMessage": "Напишите что‑нибудь..."
@@ -3473,6 +3680,9 @@
   "modal.add-payment-method.title": {
     "defaultMessage": "Добавление способа оплаты"
   },
+  "modal.content-error": {
+    "defaultMessage": "Не удалось показать содержимое окна. Обратитесь в поддержку и расскажите, какие действия привели к ошибке."
+  },
   "modal.open-in-app.benefit.install": {
     "defaultMessage": "Автоустановка необходимого контента"
   },
@@ -3502,6 +3712,9 @@
   },
   "modal.tabbed.expand-sidebar": {
     "defaultMessage": "Развернуть боковую панель"
+  },
+  "multi-select.clear-all": {
+    "defaultMessage": "Снять весь выбор"
   },
   "notification.error.title": {
     "defaultMessage": "Произошла ошибка"
@@ -3694,6 +3907,15 @@
   },
   "payment-method.visa": {
     "defaultMessage": "Visa"
+  },
+  "payment.add.loading": {
+    "defaultMessage": "Загрузка…"
+  },
+  "payment.add.stripe-error": {
+    "defaultMessage": "Не удалось загрузить форму оплаты Stripe."
+  },
+  "payment.option.new-method": {
+    "defaultMessage": "Новый способ оплаты"
   },
   "profile.bio.fallback.creator": {
     "defaultMessage": "Автор на Modrinth."
@@ -4253,6 +4475,12 @@
   "project.about.tags.title": {
     "defaultMessage": "Теги"
   },
+  "project.compatibility.client-and-server": {
+    "defaultMessage": "Клиент и сервер"
+  },
+  "project.compatibility.no-mod-loader": {
+    "defaultMessage": "Без загрузчика модов"
+  },
   "project.disclosure.advertising.title": {
     "defaultMessage": "Есть реклама"
   },
@@ -4276,6 +4504,9 @@
   },
   "project.disclosure.derivative-work.show-fewer": {
     "defaultMessage": "Показать меньше"
+  },
+  "project.disclosure.derivative-work.show-more": {
+    "defaultMessage": "Показать ещё {count}"
   },
   "project.disclosure.derivative-work.title": {
     "defaultMessage": "Производная работа от:"
@@ -4369,6 +4600,9 @@
   },
   "project.game-awards.category.best-user-creation": {
     "defaultMessage": "Лучшее творение сообщества"
+  },
+  "project.game-awards.days-left": {
+    "defaultMessage": "{days, plural, one {Остался # день} few {Осталось # дня} many {Осталось # дней} other {Осталось # дня}}"
   },
   "project.game-awards.event-name": {
     "defaultMessage": "The Game Awards {year}"
@@ -4856,6 +5090,9 @@
   "project.versions.channel.release.symbol": {
     "defaultMessage": "Р"
   },
+  "project.versions.create-version": {
+    "defaultMessage": "Создать версию"
+  },
   "project.versions.filter.channel": {
     "defaultMessage": "Канал"
   },
@@ -4864,6 +5101,9 @@
   },
   "project.versions.filter.toggle-tooltip": {
     "defaultMessage": "Переключить фильтр: {filter}"
+  },
+  "project.versions.no-mod-loader": {
+    "defaultMessage": "Без загрузчика модов"
   },
   "project.versions.platform.modloader.short": {
     "defaultMessage": "ModLoader"
@@ -5126,6 +5366,9 @@
   "search.filter_type.shader_loader": {
     "defaultMessage": "Загрузчик"
   },
+  "search.filters.clear-all": {
+    "defaultMessage": "Сбросить все фильтры"
+  },
   "search.photosensitivity-warning-modal.body.1": {
     "defaultMessage": "Мы не гарантируем точность маркировки на Modrinth."
   },
@@ -5156,6 +5399,243 @@
   "search.server_content_type.vanilla": {
     "defaultMessage": "Ванильные"
   },
+  "server-notice.survey-id": {
+    "defaultMessage": "Идентификатор опроса:"
+  },
+  "server.action.installing": {
+    "defaultMessage": "Установка…"
+  },
+  "server.action.starting-server": {
+    "defaultMessage": "Запуск сервера…"
+  },
+  "server.backup.create.button": {
+    "defaultMessage": "Создать резервную копию"
+  },
+  "server.backup.create.duplicate": {
+    "defaultMessage": "Резервная копия «{name}» уже существует."
+  },
+  "server.backup.create.header": {
+    "defaultMessage": "Создать резервную копию"
+  },
+  "server.backup.create.limit": {
+    "defaultMessage": "Резервные копии создаются слишком часто. Подождите немного и повторите попытку."
+  },
+  "server.backup.rename.duplicate": {
+    "defaultMessage": "Резервная копия «{name}» уже существует."
+  },
+  "server.backup.rename.header": {
+    "defaultMessage": "Переименовать резервную копию"
+  },
+  "server.backup.rename.progress": {
+    "defaultMessage": "Переименование…"
+  },
+  "server.backup.rename.save": {
+    "defaultMessage": "Сохранить изменения"
+  },
+  "server.backup.restore.restore-backup": {
+    "defaultMessage": "Восстановить резервную копию"
+  },
+  "server.backup.restore.restoring-your-server-will-replace-the-current-world": {
+    "defaultMessage": "Текущий мир и файлы сервера будут заменены. Все изменения после создания резервной копии будут потеряны."
+  },
+  "server.backup.restore.server-is-running": {
+    "defaultMessage": "Сервер запущен"
+  },
+  "server.backup.restore.stop-the-server-before-restoring-a-backup": {
+    "defaultMessage": "Остановите сервер перед восстановлением."
+  },
+  "server.backup.restore.your-server-files-will-be-replaced": {
+    "defaultMessage": "Файлы сервера будут заменены"
+  },
+  "server.content.filter.game-versions": {
+    "defaultMessage": "Версии игры"
+  },
+  "server.icon.reset-icon": {
+    "defaultMessage": "Сбросить значок"
+  },
+  "server.icon.server-icon": {
+    "defaultMessage": "Значок сервера"
+  },
+  "server.icon.upload-icon": {
+    "defaultMessage": "Загрузить значок"
+  },
+  "server.repository.backup-repository-reparation": {
+    "defaultMessage": "Восстановление хранилища резервных копий"
+  },
+  "server.repository.broken-packs": {
+    "defaultMessage": "Повреждённые пакеты"
+  },
+  "server.repository.check-a-backup-repository-for-damage-and-repair": {
+    "defaultMessage": "Проверьте хранилище резервных копий на повреждения и восстановите его при необходимости. На время операции создание резервных копий приостановится."
+  },
+  "server.repository.check-results": {
+    "defaultMessage": "Результаты проверки"
+  },
+  "server.repository.loading-backup-repositories": {
+    "defaultMessage": "Загрузка хранилищ резервных копий…"
+  },
+  "server.repository.missing-pack-errors": {
+    "defaultMessage": "Ошибки отсутствующих пакетов"
+  },
+  "server.repository.not-recommended-downloads-and-verifies-every-pack-which": {
+    "defaultMessage": "Будут скачаны и проверены все пакеты. В больших хранилищах это может занять несколько часов. Используйте только если обычная проверка проходит, а восстановление всё равно не работает."
+  },
+  "server.repository.other-operations-can-start-once-it-finishes-this": {
+    "defaultMessage": "Другие операции станут доступны после завершения. Страница обновится автоматически."
+  },
+  "server.repository.raw-results": {
+    "defaultMessage": "Подробные результаты"
+  },
+  "server.repository.read-all-pack-data-very-slow": {
+    "defaultMessage": "Проверить все данные пакетов (очень долго)"
+  },
+  "server.repository.recommended-action": {
+    "defaultMessage": "Рекомендуемое действие"
+  },
+  "server.repository.run.run-label": {
+    "defaultMessage": "Проверка {id}. Запуск: {time}"
+  },
+  "server.repository.this-server-has-no-backup-repositories": {
+    "defaultMessage": "У этого сервера нет хранилищ резервных копий."
+  },
+  "server.save.you-have-unsaved-changes": {
+    "defaultMessage": "Есть несохранённые изменения."
+  },
+  "server.settings.advanced.java-runtime": {
+    "defaultMessage": "Среда выполнения Java"
+  },
+  "server.settings.advanced.java-version": {
+    "defaultMessage": "Версия Java"
+  },
+  "server.settings.advanced.launch-sftp": {
+    "defaultMessage": "Открыть SFTP"
+  },
+  "server.settings.advanced.server-address": {
+    "defaultMessage": "Адрес сервера"
+  },
+  "server.settings.advanced.startup-command": {
+    "defaultMessage": "Команда запуска"
+  },
+  "server.settings.advanced.the-command-that-runs-when-your-server-is": {
+    "defaultMessage": "Команда, которая выполняется при запуске сервера."
+  },
+  "server.settings.advanced.the-java-runtime-your-server-will-use": {
+    "defaultMessage": "Среда Java, которую будет использовать сервер."
+  },
+  "server.settings.advanced.the-java-version-your-server-runs-on": {
+    "defaultMessage": "Версия Java, на которой работает сервер."
+  },
+  "server.settings.general.checking-availability": {
+    "defaultMessage": "Проверка доступности…"
+  },
+  "server.settings.general.coming-soon": {
+    "defaultMessage": "Скоро"
+  },
+  "server.settings.general.server-name": {
+    "defaultMessage": "Название сервера"
+  },
+  "server.settings.general.server-name-cannot-be-empty": {
+    "defaultMessage": "Укажите название сервера."
+  },
+  "server.settings.general.subdomain-can-only-contain-alphanumeric-characters-and-dashes": {
+    "defaultMessage": "В поддомене допустимы только латинские буквы, цифры и дефисы."
+  },
+  "server.settings.general.subdomain-must-be-at-least-5-characters-long": {
+    "defaultMessage": "Поддомен должен содержать не менее пяти символов."
+  },
+  "server.settings.general.this-name-is-only-visible-on-modrinth": {
+    "defaultMessage": "Это название видно только на Modrinth."
+  },
+  "server.settings.general.this-subdomain-is-already-in-use": {
+    "defaultMessage": "Поддомен уже занят."
+  },
+  "server.settings.general.this-subdomain-is-available": {
+    "defaultMessage": "Поддомен свободен."
+  },
+  "server.settings.general.your-friends-can-connect-to-your-server-using": {
+    "defaultMessage": "Друзья могут подключиться к серверу по этому адресу."
+  },
+  "server.settings.network.create-additional-ports-for-internet-facing-features-like": {
+    "defaultMessage": "Добавьте порты для сетевых функций, например просмотра карты или голосового чата."
+  },
+  "server.settings.network.create-allocation": {
+    "defaultMessage": "Добавить порт"
+  },
+  "server.settings.network.deleting-allocation": {
+    "defaultMessage": "Удаление порта"
+  },
+  "server.settings.network.dns-records": {
+    "defaultMessage": "Записи DNS"
+  },
+  "server.settings.network.e-g-secondary-allocation": {
+    "defaultMessage": "Например, дополнительный порт"
+  },
+  "server.settings.network.edit-allocation": {
+    "defaultMessage": "Изменить порт"
+  },
+  "server.settings.network.failed-to-load-network-settings": {
+    "defaultMessage": "Не удалось загрузить настройки сети"
+  },
+  "server.settings.network.set-up-your-personal-domain-to-connect-to": {
+    "defaultMessage": "Настройте собственный домен для подключения к серверу через записи DNS."
+  },
+  "server.settings.network.update-allocation": {
+    "defaultMessage": "Сохранить порт"
+  },
+  "server.settings.network.we-couldn-t-load-your-server-s-network": {
+    "defaultMessage": "Не удалось загрузить настройки сети сервера. Подробности:"
+  },
+  "server.settings.properties.a-minecraft-server": {
+    "defaultMessage": "Сервер Minecraft"
+  },
+  "server.settings.properties.advanced-properties": {
+    "defaultMessage": "Расширенные свойства"
+  },
+  "server.settings.properties.allow-cheats": {
+    "defaultMessage": "Разрешить читы"
+  },
+  "server.settings.properties.allow-flight": {
+    "defaultMessage": "Разрешить полёт"
+  },
+  "server.settings.properties.enable-spawn-protection": {
+    "defaultMessage": "Включить защиту точки появления"
+  },
+  "server.settings.properties.enable-whitelist": {
+    "defaultMessage": "Включить список разрешённых игроков"
+  },
+  "server.settings.properties.fields.difficulty": {
+    "defaultMessage": "Сложность"
+  },
+  "server.settings.properties.fields.gamemode": {
+    "defaultMessage": "Режим игры"
+  },
+  "server.settings.properties.fields.query": {
+    "defaultMessage": "По запросу «{query}» ничего не найдено."
+  },
+  "server.settings.properties.intro": {
+    "defaultMessage": "Здесь можно изменить основные свойства сервера. Полный файл доступен на вкладке <files>«Файлы»</files>. Подробнее о свойствах рассказывает <wiki>вики Minecraft</wiki>."
+  },
+  "server.settings.properties.max-players": {
+    "defaultMessage": "Максимум игроков"
+  },
+  "server.settings.properties.no-properties-found": {
+    "defaultMessage": "Свойства не найдены"
+  },
+  "server.settings.properties.protection-radius": {
+    "defaultMessage": "Радиус защиты"
+  },
+  "server.settings.properties.remaining": {
+    "defaultMessage": "Остальные свойства можно изменить в server.properties на вкладке <files>«Файлы»</files>."
+  },
+  "server.settings.properties.search-server-properties": {
+    "defaultMessage": "Поиск по свойствам сервера…"
+  },
+  "server.settings.properties.search-server-properties-label": {
+    "defaultMessage": "Поиск по свойствам сервера"
+  },
+  "server.settings.properties.type-here": {
+    "defaultMessage": "Введите значение…"
+  },
   "server.settings.sharing.invites-error": {
     "defaultMessage": "Не удалось загрузить активные приглашения"
   },
@@ -5170,6 +5650,12 @@
   },
   "server.settings.sharing.unpublish-description": {
     "defaultMessage": "Удалите общий экземпляр этого сервера из Modrinth и прекратите отправлять обновления контента игрокам. Это не повлияет на ваш сервер и его контент."
+  },
+  "server.settings.support.drop-client-mods": {
+    "defaultMessage": "Исключать клиентские моды"
+  },
+  "server.settings.support.remove-client-only-files-when-installing-modpacks-instead": {
+    "defaultMessage": "При установке модпаков удаляет файлы, нужные только клиенту, вместо того чтобы оставлять их выключенными на сервере. Вступает в силу при следующей установке."
   },
   "servers.access-page.activity-log-filter.action-group.backups": {
     "defaultMessage": "Резервные копии"
@@ -6170,6 +6656,120 @@
   "servers.busy.migrating": {
     "defaultMessage": "Контент сервера обновляется"
   },
+  "servers.checkout.confirm": {
+    "defaultMessage": "Подтвердить изменение"
+  },
+  "servers.checkout.failed": {
+    "defaultMessage": "Произошла ошибка"
+  },
+  "servers.checkout.guest.account": {
+    "defaultMessage": "Чтобы указать платёжные данные, нужен аккаунт Modrinth."
+  },
+  "servers.checkout.guest.action": {
+    "defaultMessage": "Войти или создать аккаунт"
+  },
+  "servers.checkout.guest.close": {
+    "defaultMessage": "Закрыть окно входа"
+  },
+  "servers.checkout.guest.payment": {
+    "defaultMessage": "Способ оплаты"
+  },
+  "servers.checkout.guest.plan": {
+    "defaultMessage": "Тариф"
+  },
+  "servers.checkout.guest.region": {
+    "defaultMessage": "Регион"
+  },
+  "servers.checkout.guest.review": {
+    "defaultMessage": "Проверка заказа"
+  },
+  "servers.checkout.guest.sign-in": {
+    "defaultMessage": "Войдите, чтобы продолжить покупку"
+  },
+  "servers.checkout.loading": {
+    "defaultMessage": "Загрузка…"
+  },
+  "servers.checkout.plan.month": {
+    "defaultMessage": "/ мес."
+  },
+  "servers.checkout.plan.monthly": {
+    "defaultMessage": "Ежемесячно"
+  },
+  "servers.checkout.plan.quarterly": {
+    "defaultMessage": "Раз в квартал"
+  },
+  "servers.checkout.plan.same-plan": {
+    "defaultMessage": "Этот тариф уже подключён. Выберите другой."
+  },
+  "servers.checkout.plan.save": {
+    "defaultMessage": "(экономия 16%)"
+  },
+  "servers.checkout.plan.starting-at": {
+    "defaultMessage": "От {price} в месяц"
+  },
+  "servers.checkout.region.loading": {
+    "defaultMessage": "Проверка доступности…"
+  },
+  "servers.checkout.region.month": {
+    "defaultMessage": "/ мес."
+  },
+  "servers.checkout.region.no-region": {
+    "defaultMessage": "В этом регионе нет тарифов с {ram} ГБ оперативной памяти."
+  },
+  "servers.checkout.region.specs": {
+    "defaultMessage": "Объём хранилища и число общих ядер ЦП зависят от выбранного объёма оперативной памяти. Отдельно их настроить нельзя."
+  },
+  "servers.checkout.review.change": {
+    "defaultMessage": "Изменить"
+  },
+  "servers.checkout.review.charge": {
+    "defaultMessage": "Начиная с сегодняшнего дня, будет списываться <price></price> {interval, select, monthly {раз в месяц} quarterly {раз в три месяца} yearly {раз в год} other {каждый расчётный период}}, пока вы не отмените подписку. Отменить её можно в любой момент в настройках."
+  },
+  "servers.checkout.review.downgrade": {
+    "defaultMessage": "Оплата не требуется. Тариф понизится в конце текущего расчётного периода."
+  },
+  "servers.checkout.review.eula": {
+    "defaultMessage": "лицензионное соглашение Minecraft"
+  },
+  "servers.checkout.review.eula-description": {
+    "defaultMessage": "Я прочитал и принимаю лицензионное соглашение Minecraft"
+  },
+  "servers.checkout.review.eula-prefix": {
+    "defaultMessage": "Я прочитал и принимаю"
+  },
+  "servers.checkout.review.month": {
+    "defaultMessage": "/ мес."
+  },
+  "servers.checkout.review.monthly": {
+    "defaultMessage": "Платить ежемесячно"
+  },
+  "servers.checkout.review.no-method": {
+    "defaultMessage": "Не выбран способ оплаты"
+  },
+  "servers.checkout.review.period": {
+    "defaultMessage": "{interval, select, monthly {мес.} quarterly {3 мес.} yearly {год} other {расчётный период}}"
+  },
+  "servers.checkout.review.proration": {
+    "defaultMessage": "Сегодня спишется сумма, рассчитанная пропорционально оставшейся части текущего расчётного периода."
+  },
+  "servers.checkout.review.quarterly": {
+    "defaultMessage": "Платить раз в квартал"
+  },
+  "servers.checkout.review.renewal": {
+    "defaultMessage": "По окончании текущего расчётного периода подписка будет продлеваться по цене {price} плюс применимые налоги {interval, select, monthly {раз в месяц} quarterly {раз в три месяца} yearly {раз в год} other {каждый расчётный период}}. Отключить продление можно в любой момент в настройках."
+  },
+  "servers.checkout.review.select-method": {
+    "defaultMessage": "Выбрать способ оплаты"
+  },
+  "servers.checkout.review.subscribe": {
+    "defaultMessage": "Нажимая «Подписаться», вы оформляете подписку с регулярным списанием."
+  },
+  "servers.checkout.review.using-new": {
+    "defaultMessage": "Используется новый способ оплаты"
+  },
+  "servers.checkout.stripe-error": {
+    "defaultMessage": "Не удалось загрузить форму оплаты Stripe."
+  },
   "servers.curseforge-files-review.body": {
     "defaultMessage": "{count, plural, one {# файла} other {# файлов}} в сборке нет на Modrinth, или не удалось определить среду. Проверьте и заполните столбец <bold>«Включить для»</bold>."
   },
@@ -6836,6 +7436,9 @@
   "servers.play.players.revoke-access-for": {
     "defaultMessage": "Отозвать доступ у {username}"
   },
+  "servers.play.players.search-users": {
+    "defaultMessage": "Поиск по игрокам ({count})…"
+  },
   "servers.play.players.title": {
     "defaultMessage": "Приглашенные игроки"
   },
@@ -7400,6 +8003,9 @@
   "settings.display.theme.title": {
     "defaultMessage": "Тема"
   },
+  "settings.display.theme.void": {
+    "defaultMessage": "Void"
+  },
   "settings.feature-flags.title": {
     "defaultMessage": "Флаги функций"
   },
@@ -7586,6 +8192,15 @@
   "settings.social.title": {
     "defaultMessage": "Общение"
   },
+  "share-modal.copy-qr": {
+    "defaultMessage": "Скопировать QR-код"
+  },
+  "share-modal.copy-text": {
+    "defaultMessage": "Скопировать текст"
+  },
+  "share-modal.open-tab": {
+    "defaultMessage": "Открыть в новой вкладке"
+  },
   "sharing.invite-players-modal.add": {
     "defaultMessage": "Добавить"
   },
@@ -7636,6 +8251,9 @@
   },
   "sharing.invite-players-modal.expiry-label": {
     "defaultMessage": "Срок действия"
+  },
+  "sharing.invite-players-modal.friends-heading": {
+    "defaultMessage": "Друзья — {count}"
   },
   "sharing.invite-players-modal.heading": {
     "defaultMessage": "Пригласите игроков"
@@ -7697,11 +8315,20 @@
   "sharing.invite-players-toast.server-suffix": {
     "defaultMessage": "."
   },
+  "skin.preview.loading": {
+    "defaultMessage": "Загрузка…"
+  },
+  "skin.preview.rotate": {
+    "defaultMessage": "Перетащите, чтобы повернуть"
+  },
   "skins.select": {
     "defaultMessage": "Выберите скин"
   },
   "skins.select-named": {
     "defaultMessage": "Выбрать {name}"
+  },
+  "table.empty": {
+    "defaultMessage": "Нет данных."
   },
   "tag.category.128x": {
     "defaultMessage": "128x"
@@ -8126,6 +8753,9 @@
   "tag.loader.waterfall": {
     "defaultMessage": "Waterfall"
   },
+  "terminal.scroll-bottom": {
+    "defaultMessage": "Прокрутить вниз"
+  },
   "time-frame-picker.apply": {
     "defaultMessage": "Применить"
   },
@@ -8246,6 +8876,15 @@
   "ui.stacked-admonitions.dismiss-all": {
     "defaultMessage": "Закрыть всё"
   },
+  "unknown-file-sandbox-notice.description": {
+    "defaultMessage": "Песочница ограничивает доступ Minecraft к системным файлам, папке .minecraft и другим папкам, которые не были разрешены. Без нужных разрешений некоторые моды могут не работать."
+  },
+  "unknown-file-sandbox-notice.learn-more": {
+    "defaultMessage": "Подробнее"
+  },
+  "unknown-file-sandbox-notice.title": {
+    "defaultMessage": "Ограничьте доступ модов с помощью песочницы"
+  },
   "unknown-file-warning-modal.dont-install": {
     "defaultMessage": "Не устанавливать"
   },
@@ -8275,6 +8914,9 @@
   },
   "unknown-file-warning-modal.reviewed-files": {
     "defaultMessage": "Файлы не c Modrinth не проверяются."
+  },
+  "unknown-file-warning-modal.sandbox-and-install": {
+    "defaultMessage": "Включить песочницу и установить"
   },
   "unknown-file-warning-modal.unrecognized-files": {
     "defaultMessage": "Нераспознанные файлы"
@@ -8591,6 +9233,9 @@
   "version.section.supplementary-resources": {
     "defaultMessage": "Дополнительные ресурсы"
   },
+  "version.summary.view-version": {
+    "defaultMessage": "Открыть версию"
+  },
   "version.supplementary-resources.file": {
     "defaultMessage": "Файл"
   },
@@ -8599,5 +9244,8 @@
   },
   "version.supplementary-resources.type": {
     "defaultMessage": "Тип"
+  },
+  "version.uploader.label": {
+    "defaultMessage": "Загрузил:"
   }
 }

@@ -162,6 +162,21 @@ function selectCustom() {
 	emit('choose-custom')
 	emit('proceed')
 }
+
+const detailMessages = defineMessages({
+	monthly: { id: 'servers.checkout.plan.monthly', defaultMessage: 'Monthly' },
+	quarterly: { id: 'servers.checkout.plan.quarterly', defaultMessage: 'Quarterly' },
+	save: { id: 'servers.checkout.plan.save', defaultMessage: '(Save 16%)' },
+	samePlan: {
+		id: 'servers.checkout.plan.same-plan',
+		defaultMessage: 'Your server is already on this plan, choose a different plan.',
+	},
+	month: { id: 'servers.checkout.plan.month', defaultMessage: '/ month' },
+	startingAt: {
+		id: 'servers.checkout.plan.starting-at',
+		defaultMessage: 'Starting at {price}/month',
+	},
+})
 </script>
 
 <template>
@@ -172,9 +187,10 @@ function selectCustom() {
 			class="!bg-button-bg !shadow-none"
 			:options="availableBillingIntervals"
 		>
-			<template v-if="option === 'monthly'">Monthly</template>
+			<template v-if="option === 'monthly'">{{ formatMessage(detailMessages.monthly) }}</template>
 			<span v-else-if="option === 'quarterly'">
-				Quarterly <span class="text-brand">(Save 16%)</span>
+				{{ formatMessage(detailMessages.quarterly) }}
+				<span class="text-brand">{{ formatMessage(detailMessages.save) }}</span>
 			</span>
 		</OptionGroup>
 		<div class="text-sm text-secondary text-center">
@@ -190,7 +206,7 @@ function selectCustom() {
 		leave-to-class="opacity-0 max-h-0"
 	>
 		<div v-if="isSameAsExistingPlan" class="text-orange mb-5 text-center" role="alert">
-			Your server is already on this plan, choose a different plan.
+			{{ formatMessage(detailMessages.samePlan) }}
 		</div>
 	</Transition>
 	<div class="grid grid-cols-3 gap-4 items-start">
@@ -208,7 +224,8 @@ function selectCustom() {
 						{{ formatPrice(smallPrice, currency, true) }}
 					</span>
 					<span class="text-sm">
-						/ month<template v-if="selectedInterval !== 'monthly'"
+						{{ formatMessage(detailMessages.month)
+						}}<template v-if="selectedInterval !== 'monthly'"
 							>,
 							{{ formatMessage(messages.billedInterval, { interval: selectedInterval }) }}</template
 						>
@@ -267,7 +284,8 @@ function selectCustom() {
 							{{ formatPrice(mediumPrice, currency, true) }}
 						</span>
 						<span class="text-sm">
-							/ month<template v-if="selectedInterval !== 'monthly'"
+							{{ formatMessage(detailMessages.month)
+							}}<template v-if="selectedInterval !== 'monthly'"
 								>,
 								{{
 									formatMessage(messages.billedInterval, { interval: selectedInterval })
@@ -317,7 +335,8 @@ function selectCustom() {
 						{{ formatPrice(largePrice, currency, true) }}
 					</span>
 					<span class="text-sm">
-						/ month<template v-if="selectedInterval !== 'monthly'"
+						{{ formatMessage(detailMessages.month)
+						}}<template v-if="selectedInterval !== 'monthly'"
 							>,
 							{{ formatMessage(messages.billedInterval, { interval: selectedInterval }) }}</template
 						>
@@ -369,7 +388,11 @@ function selectCustom() {
 				{{ formatMessage(messages.getStarted) }} <RightArrowIcon class="h-4 w-4" />
 			</Button>
 			<div class="text-sm text-secondary whitespace-nowrap">
-				Starting at {{ formatPrice(customStartingPrice, currency, true) }}/mo
+				{{
+					formatMessage(detailMessages.startingAt, {
+						price: formatPrice(customStartingPrice, currency, true),
+					})
+				}}
 			</div>
 		</div>
 	</div>

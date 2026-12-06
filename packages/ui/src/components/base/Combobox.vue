@@ -18,7 +18,7 @@
 				:icon="showSearchIcon ? SearchIcon : undefined"
 				:type="searchType"
 				:name="searchName"
-				:placeholder="searchPlaceholder || placeholder"
+				:placeholder="searchPlaceholderText"
 				:disabled="disabled"
 				:clearable="clearable"
 				:autocomplete="searchAutocomplete"
@@ -46,7 +46,7 @@
 						:disabled="disabled"
 						:aria-expanded="isOpen"
 						:aria-haspopup="listbox ? 'listbox' : 'menu'"
-						aria-label="Toggle dropdown"
+						:aria-label="formatMessage(messages.toggleDropdown)"
 						@mousedown.prevent
 						@click.stop="handleSearchChevronClick"
 					>
@@ -171,19 +171,19 @@
 														:is="item.icon"
 														v-if="item.icon"
 														class="h-5 w-5"
-														:class="item.value === modelValue ? 'text-green' : 'text-primary'"
+														:class="item.value === modelValue ? 'text-brand' : 'text-primary'"
 													/>
 													<div class="flex flex-col gap-1.5">
 														<span
 															class="font-semibold leading-tight"
-															:class="item.value === modelValue ? 'text-green' : 'text-primary'"
+															:class="item.value === modelValue ? 'text-brand' : 'text-primary'"
 														>
 															{{ item.label }}
 														</span>
 														<span
 															v-if="item.subLabel"
 															class="text-sm"
-															:class="item.value === modelValue ? 'text-green' : 'text-secondary'"
+															:class="item.value === modelValue ? 'text-brand' : 'text-secondary'"
 														>
 															{{ item.subLabel }}
 														</span>
@@ -199,7 +199,7 @@
 					</div>
 
 					<div v-else-if="searchQuery" class="p-4 text-center text-sm text-secondary">
-						{{ noOptionsMessage }}
+						{{ noOptionsMessage ?? formatMessage(messages.noResults) }}
 					</div>
 
 					<slot name="dropdown-footer"></slot>
@@ -227,6 +227,7 @@ import {
 	watch,
 } from 'vue'
 
+import { defineMessages, useVIntl } from '../../composables/i18n'
 import { dismissTooltip } from '../../providers/tooltip'
 import ButtonFrame from './buttons/ButtonFrame.vue'
 import type {
@@ -339,16 +340,13 @@ const props = withDefaults(
 		searchInputVariant?: ComboboxSearchInputVariant
 	}>(),
 	{
-		placeholder: 'Select an option',
 		disabled: false,
 		searchable: false,
 		clearable: false,
-		searchPlaceholder: 'Search...',
 		listbox: true,
 		showChevron: true,
 		showIconInSelected: false,
 		maxHeight: DEFAULT_MAX_HEIGHT,
-		noOptionsMessage: 'No results found',
 		minSearchLengthToOpen: 0,
 		syncWithSelection: true,
 		selectSearchTextOnFocus: false,
@@ -460,10 +458,24 @@ const selectedTriggerText = computed(() => {
 	return selectedOption.value?.label ?? ''
 })
 
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	search: { id: 'combobox.search', defaultMessage: 'Search…' },
+	select: { id: 'combobox.select', defaultMessage: 'Select an option' },
+	noResults: { id: 'combobox.no-results', defaultMessage: 'No results found' },
+	toggleDropdown: { id: 'combobox.toggle-dropdown', defaultMessage: 'Toggle dropdown' },
+})
+
 const placeholderText = computed(() => {
 	if (props.displayValue !== undefined) return props.displayValue
-	return props.placeholder
+	return props.placeholder ?? formatMessage(messages.select)
 })
+
+const searchPlaceholderText = computed(() =>
+	props.searchPlaceholder === undefined
+		? formatMessage(messages.search)
+		: props.searchPlaceholder || placeholderText.value,
+)
 
 const hasMinimumSearchLength = computed(
 	() => !props.searchable || searchQuery.value.trim().length >= props.minSearchLengthToOpen,
@@ -513,7 +525,7 @@ function getOptionClasses(item: ComboboxOption<T> & { key: string }, _index: num
 		item.class,
 		{
 			'bg-surface-4 text-contrast hover:brightness-[115%] focus:brightness-[115%]': !isSelected,
-			'bg-highlight-green text-green hover:bg-highlight-green focus:bg-highlight-green': isSelected,
+			'bg-highlight text-brand hover:bg-highlight focus:bg-highlight': isSelected,
 			'cursor-not-allowed opacity-50 pointer-events-none': item.disabled,
 		},
 	]

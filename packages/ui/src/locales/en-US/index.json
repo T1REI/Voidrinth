@@ -119,6 +119,9 @@
   "browse.advanced-filters.persistence-note": {
     "defaultMessage": "Advanced exclusions are saved across sessions. Opening a shared link with filters will override them."
   },
+  "browse.display.mode": {
+    "defaultMessage": "Change display mode"
+  },
   "browse.filter-results": {
     "defaultMessage": "Filter results..."
   },
@@ -350,6 +353,9 @@
   "button.upload-image": {
     "defaultMessage": "Upload image"
   },
+  "card.toggle-details": {
+    "defaultMessage": "Toggle details"
+  },
   "changelog.justNow": {
     "defaultMessage": "Just now"
   },
@@ -389,6 +395,27 @@
   "color-picker.saturation-and-brightness": {
     "defaultMessage": "{label} saturation and brightness"
   },
+  "combobox.no-results": {
+    "defaultMessage": "No results found"
+  },
+  "combobox.search": {
+    "defaultMessage": "Search…"
+  },
+  "combobox.select": {
+    "defaultMessage": "Select an option"
+  },
+  "combobox.toggle-dropdown": {
+    "defaultMessage": "Toggle dropdown"
+  },
+  "confirm-modal.confirmation": {
+    "defaultMessage": "To continue, type <phrase>{text}</phrase> below:"
+  },
+  "confirm-modal.placeholder": {
+    "defaultMessage": "Type here…"
+  },
+  "confirm-modal.proceed": {
+    "defaultMessage": "Proceed"
+  },
   "console.actions.collapse": {
     "defaultMessage": "Collapse"
   },
@@ -397,6 +424,21 @@
   },
   "console.actions.share": {
     "defaultMessage": "Share"
+  },
+  "console.delete": {
+    "defaultMessage": "Delete log file"
+  },
+  "console.delete-warning": {
+    "defaultMessage": "Deleting this log file cannot be undone. Are you sure you want to continue?"
+  },
+  "console.irreversible": {
+    "defaultMessage": "This is irreversible"
+  },
+  "console.search": {
+    "defaultMessage": "Search logs"
+  },
+  "console.share": {
+    "defaultMessage": "Share Logs"
   },
   "content-type.content.lowercase": {
     "defaultMessage": "content"
@@ -409,6 +451,9 @@
   },
   "content.card.frozen": {
     "defaultMessage": "This project is locked to its current version until unfrozen."
+  },
+  "content.card.more-options": {
+    "defaultMessage": "More options"
   },
   "content.card.override-file": {
     "defaultMessage": "Override file"
@@ -1025,6 +1070,9 @@
   "creation-flow.curseforge.upload-prompt": {
     "defaultMessage": "Drag and drop file or click to browse"
   },
+  "creation-flow.import.browse-launcher": {
+    "defaultMessage": "Browse for launcher path"
+  },
   "creation-flow.modal.custom-setup.build-number.label": {
     "defaultMessage": "Build number"
   },
@@ -1298,8 +1346,14 @@
   "creation-flow.title.set-up-server": {
     "defaultMessage": "Set up server"
   },
+  "date-picker.clear": {
+    "defaultMessage": "Clear date"
+  },
   "empty-state.upload-versions.description": {
     "defaultMessage": "Come back once you've uploaded your versions."
+  },
+  "error-information.copy": {
+    "defaultMessage": "Copy Information"
   },
   "external-files.permissions-card.add-files-modal.confirm": {
     "defaultMessage": "{count, plural, one {Add file} other {Add files}}"
@@ -2224,6 +2278,72 @@
   },
   "hosting.loader.reset-to-onboarding-success-title": {
     "defaultMessage": "Server reset to onboarding"
+  },
+  "hosting.manage.an-error-occured": {
+    "defaultMessage": "An error occured."
+  },
+  "hosting.manage.configuring-server": {
+    "defaultMessage": "Configuring server..."
+  },
+  "hosting.manage.copy-server-address": {
+    "defaultMessage": "Copy server address"
+  },
+  "hosting.manage.hang-on-we-re-reconnecting-to-your-server": {
+    "defaultMessage": "Hang on, we're reconnecting to your server."
+  },
+  "hosting.manage.linked-to": {
+    "defaultMessage": "Linked to"
+  },
+  "hosting.manage.more-server-options": {
+    "defaultMessage": "More server options"
+  },
+  "hosting.manage.notice.data": {
+    "defaultMessage": "Your data is safe. The server will come back online as soon as the issue is resolved."
+  },
+  "hosting.manage.notice.node": {
+    "defaultMessage": "The host running your Modrinth Server is currently unavailable. We are working to resolve the issue."
+  },
+  "hosting.manage.notice.reload": {
+    "defaultMessage": "If reloading does not help, contact Modrinth Support through the chat in the bottom right."
+  },
+  "hosting.manage.please-contact-modrinth-support": {
+    "defaultMessage": "Please contact Modrinth Support."
+  },
+  "hosting.manage.server-data": {
+    "defaultMessage": "Server data"
+  },
+  "hosting.manage.server-node-unavailable": {
+    "defaultMessage": "Server Node Unavailable"
+  },
+  "hosting.manage.server-settings": {
+    "defaultMessage": "Server settings"
+  },
+  "hosting.manage.server-suspended": {
+    "defaultMessage": "Server suspended"
+  },
+  "hosting.manage.server-upgrading": {
+    "defaultMessage": "Server upgrading"
+  },
+  "hosting.manage.something-went-wrong": {
+    "defaultMessage": "Something went wrong..."
+  },
+  "hosting.manage.we-re-getting-your-server-ready": {
+    "defaultMessage": "We're getting your server ready"
+  },
+  "hosting.manage.your-server-s-hardware-is-being-prepared-and": {
+    "defaultMessage": "Your server's hardware is being prepared and will be available shortly!"
+  },
+  "hosting.manage.your-server-s-hardware-is-currently-being-upgraded": {
+    "defaultMessage": "Your server's hardware is currently being upgraded and will be back online shortly!"
+  },
+  "hosting.overview.an-error-occurred-while-attempting-to-connect-to": {
+    "defaultMessage": "An error occurred while attempting to connect to your server. Please try refreshing the page. (WebSocket Authentication Failed)"
+  },
+  "hosting.overview.could-not-connect-to-the-server": {
+    "defaultMessage": "Could not connect to the server."
+  },
+  "hosting.overview.download-ws-debug-json": {
+    "defaultMessage": "Download WS debug JSON"
   },
   "hosting.save-banner.resolve-errors": {
     "defaultMessage": "Please resolve the errors in your changes before saving."
@@ -3410,6 +3530,9 @@
   "locale.zh-TW": {
     "defaultMessage": "Chinese (Traditional)"
   },
+  "many-select.search": {
+    "defaultMessage": "Search..."
+  },
   "markdown-editor.default-image-alt-text": {
     "defaultMessage": "Replace this with a description"
   },
@@ -3557,6 +3680,9 @@
   "modal.add-payment-method.title": {
     "defaultMessage": "Adding a payment method"
   },
+  "modal.content-error": {
+    "defaultMessage": "Something went wrong. We were unable to show you the content of this modal. Please contact support and explain what you were doing."
+  },
   "modal.open-in-app.benefit.install": {
     "defaultMessage": "Automatically install required content"
   },
@@ -3586,6 +3712,9 @@
   },
   "modal.tabbed.expand-sidebar": {
     "defaultMessage": "Expand sidebar"
+  },
+  "multi-select.clear-all": {
+    "defaultMessage": "Clear all"
   },
   "notification.error.title": {
     "defaultMessage": "An error occurred"
@@ -3778,6 +3907,15 @@
   },
   "payment-method.visa": {
     "defaultMessage": "Visa"
+  },
+  "payment.add.loading": {
+    "defaultMessage": "Loading..."
+  },
+  "payment.add.stripe-error": {
+    "defaultMessage": "Error loading Stripe payment UI."
+  },
+  "payment.option.new-method": {
+    "defaultMessage": "New payment method"
   },
   "profile.bio.fallback.creator": {
     "defaultMessage": "A Modrinth creator."
@@ -4336,6 +4474,12 @@
   },
   "project.about.tags.title": {
     "defaultMessage": "Tags"
+  },
+  "project.compatibility.client-and-server": {
+    "defaultMessage": "Client and server"
+  },
+  "project.compatibility.no-mod-loader": {
+    "defaultMessage": "No mod loader"
   },
   "project.disclosure.advertising.title": {
     "defaultMessage": "Contains advertising"
@@ -4946,6 +5090,9 @@
   "project.versions.channel.release.symbol": {
     "defaultMessage": "R"
   },
+  "project.versions.create-version": {
+    "defaultMessage": "Create version"
+  },
   "project.versions.filter.channel": {
     "defaultMessage": "Channel"
   },
@@ -4954,6 +5101,9 @@
   },
   "project.versions.filter.toggle-tooltip": {
     "defaultMessage": "Toggle filter for {filter}"
+  },
+  "project.versions.no-mod-loader": {
+    "defaultMessage": "No mod loader"
   },
   "project.versions.platform.modloader.short": {
     "defaultMessage": "ModLoader"
@@ -5216,6 +5366,9 @@
   "search.filter_type.shader_loader": {
     "defaultMessage": "Loader"
   },
+  "search.filters.clear-all": {
+    "defaultMessage": "Clear all filters"
+  },
   "search.photosensitivity-warning-modal.body.1": {
     "defaultMessage": "We cannot guarantee that all content on Modrinth has been labeled appropriately."
   },
@@ -5246,6 +5399,243 @@
   "search.server_content_type.vanilla": {
     "defaultMessage": "Vanilla"
   },
+  "server-notice.survey-id": {
+    "defaultMessage": "Survey ID:"
+  },
+  "server.action.installing": {
+    "defaultMessage": "Installing..."
+  },
+  "server.action.starting-server": {
+    "defaultMessage": "Starting server..."
+  },
+  "server.backup.create.button": {
+    "defaultMessage": "Create backup"
+  },
+  "server.backup.create.duplicate": {
+    "defaultMessage": "A backup named “{name}” already exists."
+  },
+  "server.backup.create.header": {
+    "defaultMessage": "Create backup"
+  },
+  "server.backup.create.limit": {
+    "defaultMessage": "You’re creating backups too fast. Please wait a moment before trying again."
+  },
+  "server.backup.rename.duplicate": {
+    "defaultMessage": "A backup named “{name}” already exists."
+  },
+  "server.backup.rename.header": {
+    "defaultMessage": "Renaming backup"
+  },
+  "server.backup.rename.progress": {
+    "defaultMessage": "Renaming..."
+  },
+  "server.backup.rename.save": {
+    "defaultMessage": "Save changes"
+  },
+  "server.backup.restore.restore-backup": {
+    "defaultMessage": "Restore backup"
+  },
+  "server.backup.restore.restoring-your-server-will-replace-the-current-world": {
+    "defaultMessage": "Restoring your server will replace the current world and server files. Any changes made since that backup will be permanently lost."
+  },
+  "server.backup.restore.server-is-running": {
+    "defaultMessage": "Server is running"
+  },
+  "server.backup.restore.stop-the-server-before-restoring-a-backup": {
+    "defaultMessage": "Stop the server before restoring a backup."
+  },
+  "server.backup.restore.your-server-files-will-be-replaced": {
+    "defaultMessage": "Your server files will be replaced"
+  },
+  "server.content.filter.game-versions": {
+    "defaultMessage": "Game versions"
+  },
+  "server.icon.reset-icon": {
+    "defaultMessage": "Reset icon"
+  },
+  "server.icon.server-icon": {
+    "defaultMessage": "Server Icon"
+  },
+  "server.icon.upload-icon": {
+    "defaultMessage": "Upload icon"
+  },
+  "server.repository.backup-repository-reparation": {
+    "defaultMessage": "Backup repository reparation"
+  },
+  "server.repository.broken-packs": {
+    "defaultMessage": "Broken packs"
+  },
+  "server.repository.check-a-backup-repository-for-damage-and-repair": {
+    "defaultMessage": "Check a backup repository for damage and repair it. Backups of the repository are paused while an operation runs."
+  },
+  "server.repository.check-results": {
+    "defaultMessage": "Check results"
+  },
+  "server.repository.loading-backup-repositories": {
+    "defaultMessage": "Loading backup repositories…"
+  },
+  "server.repository.missing-pack-errors": {
+    "defaultMessage": "Missing pack errors"
+  },
+  "server.repository.not-recommended-downloads-and-verifies-every-pack-which": {
+    "defaultMessage": "Not recommended. Downloads and verifies every pack, which can take hours on large repositories. Only use it when a regular check passes but restores still fail."
+  },
+  "server.repository.other-operations-can-start-once-it-finishes-this": {
+    "defaultMessage": "Other operations can start once it finishes. This page refreshes automatically."
+  },
+  "server.repository.raw-results": {
+    "defaultMessage": "Raw results"
+  },
+  "server.repository.read-all-pack-data-very-slow": {
+    "defaultMessage": "Read all pack data (very slow)"
+  },
+  "server.repository.recommended-action": {
+    "defaultMessage": "Recommended action"
+  },
+  "server.repository.run.run-label": {
+    "defaultMessage": "Run {id}, started {time}"
+  },
+  "server.repository.this-server-has-no-backup-repositories": {
+    "defaultMessage": "This server has no backup repositories."
+  },
+  "server.save.you-have-unsaved-changes": {
+    "defaultMessage": "You have unsaved changes."
+  },
+  "server.settings.advanced.java-runtime": {
+    "defaultMessage": "Java runtime"
+  },
+  "server.settings.advanced.java-version": {
+    "defaultMessage": "Java version"
+  },
+  "server.settings.advanced.launch-sftp": {
+    "defaultMessage": "Launch SFTP"
+  },
+  "server.settings.advanced.server-address": {
+    "defaultMessage": "Server Address"
+  },
+  "server.settings.advanced.startup-command": {
+    "defaultMessage": "Startup command"
+  },
+  "server.settings.advanced.the-command-that-runs-when-your-server-is": {
+    "defaultMessage": "The command that runs when your server is started."
+  },
+  "server.settings.advanced.the-java-runtime-your-server-will-use": {
+    "defaultMessage": "The Java runtime your server will use."
+  },
+  "server.settings.advanced.the-java-version-your-server-runs-on": {
+    "defaultMessage": "The Java version your server runs on."
+  },
+  "server.settings.general.checking-availability": {
+    "defaultMessage": "Checking availability..."
+  },
+  "server.settings.general.coming-soon": {
+    "defaultMessage": "Coming Soon"
+  },
+  "server.settings.general.server-name": {
+    "defaultMessage": "Server name"
+  },
+  "server.settings.general.server-name-cannot-be-empty": {
+    "defaultMessage": "Server name cannot be empty."
+  },
+  "server.settings.general.subdomain-can-only-contain-alphanumeric-characters-and-dashes": {
+    "defaultMessage": "Subdomain can only contain alphanumeric characters and dashes."
+  },
+  "server.settings.general.subdomain-must-be-at-least-5-characters-long": {
+    "defaultMessage": "Subdomain must be at least 5 characters long."
+  },
+  "server.settings.general.this-name-is-only-visible-on-modrinth": {
+    "defaultMessage": "This name is only visible on Modrinth."
+  },
+  "server.settings.general.this-subdomain-is-already-in-use": {
+    "defaultMessage": "This subdomain is already in use."
+  },
+  "server.settings.general.this-subdomain-is-available": {
+    "defaultMessage": "This subdomain is available."
+  },
+  "server.settings.general.your-friends-can-connect-to-your-server-using": {
+    "defaultMessage": "Your friends can connect to your server using this address."
+  },
+  "server.settings.network.create-additional-ports-for-internet-facing-features-like": {
+    "defaultMessage": "Create additional ports for internet-facing features like map viewers or voice chat mods."
+  },
+  "server.settings.network.create-allocation": {
+    "defaultMessage": "Create allocation"
+  },
+  "server.settings.network.deleting-allocation": {
+    "defaultMessage": "Deleting allocation"
+  },
+  "server.settings.network.dns-records": {
+    "defaultMessage": "DNS records"
+  },
+  "server.settings.network.e-g-secondary-allocation": {
+    "defaultMessage": "e.g. Secondary allocation"
+  },
+  "server.settings.network.edit-allocation": {
+    "defaultMessage": "Edit allocation"
+  },
+  "server.settings.network.failed-to-load-network-settings": {
+    "defaultMessage": "Failed to load network settings"
+  },
+  "server.settings.network.set-up-your-personal-domain-to-connect-to": {
+    "defaultMessage": "Set up your personal domain to connect to your server via custom DNS records."
+  },
+  "server.settings.network.update-allocation": {
+    "defaultMessage": "Update allocation"
+  },
+  "server.settings.network.we-couldn-t-load-your-server-s-network": {
+    "defaultMessage": "We couldn't load your server's network settings. Here's what we know:"
+  },
+  "server.settings.properties.a-minecraft-server": {
+    "defaultMessage": "A Minecraft Server"
+  },
+  "server.settings.properties.advanced-properties": {
+    "defaultMessage": "Advanced properties"
+  },
+  "server.settings.properties.allow-cheats": {
+    "defaultMessage": "Allow cheats"
+  },
+  "server.settings.properties.allow-flight": {
+    "defaultMessage": "Allow flight"
+  },
+  "server.settings.properties.enable-spawn-protection": {
+    "defaultMessage": "Enable spawn protection"
+  },
+  "server.settings.properties.enable-whitelist": {
+    "defaultMessage": "Enable whitelist"
+  },
+  "server.settings.properties.fields.difficulty": {
+    "defaultMessage": "Difficulty"
+  },
+  "server.settings.properties.fields.gamemode": {
+    "defaultMessage": "Gamemode"
+  },
+  "server.settings.properties.fields.query": {
+    "defaultMessage": "No properties match “{query}”."
+  },
+  "server.settings.properties.intro": {
+    "defaultMessage": "Edit common settings here, or open the <files>Files tab</files> to edit the complete file. See the <wiki>Minecraft Wiki</wiki> for details."
+  },
+  "server.settings.properties.max-players": {
+    "defaultMessage": "Max players"
+  },
+  "server.settings.properties.no-properties-found": {
+    "defaultMessage": "No properties found"
+  },
+  "server.settings.properties.protection-radius": {
+    "defaultMessage": "Protection radius"
+  },
+  "server.settings.properties.remaining": {
+    "defaultMessage": "Edit the remaining properties in server.properties from the <files>Files tab</files>."
+  },
+  "server.settings.properties.search-server-properties": {
+    "defaultMessage": "Search server properties..."
+  },
+  "server.settings.properties.search-server-properties-label": {
+    "defaultMessage": "Search server properties"
+  },
+  "server.settings.properties.type-here": {
+    "defaultMessage": "Type here..."
+  },
   "server.settings.sharing.invites-error": {
     "defaultMessage": "Failed to load active invites"
   },
@@ -5260,6 +5650,12 @@
   },
   "server.settings.sharing.unpublish-description": {
     "defaultMessage": "Remove the shared instance for this server from Modrinth and stop sending content updates to players. Your server and its content will not be affected."
+  },
+  "server.settings.support.drop-client-mods": {
+    "defaultMessage": "Drop client mods"
+  },
+  "server.settings.support.remove-client-only-files-when-installing-modpacks-instead": {
+    "defaultMessage": "Remove client-only files when installing modpacks instead of keeping them disabled on the server. Applies from the next installation."
   },
   "servers.access-page.activity-log-filter.action-group.backups": {
     "defaultMessage": "Backups"
@@ -6259,6 +6655,120 @@
   },
   "servers.busy.migrating": {
     "defaultMessage": "Server content update in progress"
+  },
+  "servers.checkout.confirm": {
+    "defaultMessage": "Confirm Change"
+  },
+  "servers.checkout.failed": {
+    "defaultMessage": "Something went wrong"
+  },
+  "servers.checkout.guest.account": {
+    "defaultMessage": "You need a Modrinth account to add your billing details."
+  },
+  "servers.checkout.guest.action": {
+    "defaultMessage": "Sign in or create an account"
+  },
+  "servers.checkout.guest.close": {
+    "defaultMessage": "Close sign in prompt"
+  },
+  "servers.checkout.guest.payment": {
+    "defaultMessage": "Payment method"
+  },
+  "servers.checkout.guest.plan": {
+    "defaultMessage": "Plan"
+  },
+  "servers.checkout.guest.region": {
+    "defaultMessage": "Region"
+  },
+  "servers.checkout.guest.review": {
+    "defaultMessage": "Review"
+  },
+  "servers.checkout.guest.sign-in": {
+    "defaultMessage": "Sign in to continue your purchase"
+  },
+  "servers.checkout.loading": {
+    "defaultMessage": "Loading..."
+  },
+  "servers.checkout.plan.month": {
+    "defaultMessage": "/ month"
+  },
+  "servers.checkout.plan.monthly": {
+    "defaultMessage": "Monthly"
+  },
+  "servers.checkout.plan.quarterly": {
+    "defaultMessage": "Quarterly"
+  },
+  "servers.checkout.plan.same-plan": {
+    "defaultMessage": "Your server is already on this plan, choose a different plan."
+  },
+  "servers.checkout.plan.save": {
+    "defaultMessage": "(Save 16%)"
+  },
+  "servers.checkout.plan.starting-at": {
+    "defaultMessage": "Starting at {price}/month"
+  },
+  "servers.checkout.region.loading": {
+    "defaultMessage": "Checking availability..."
+  },
+  "servers.checkout.region.month": {
+    "defaultMessage": "/ month"
+  },
+  "servers.checkout.region.no-region": {
+    "defaultMessage": "There are no plans with {ram} GB of RAM in this region."
+  },
+  "servers.checkout.region.specs": {
+    "defaultMessage": "Storage and shared CPU count are currently not configurable independently, and are based on the amount of RAM you select."
+  },
+  "servers.checkout.review.change": {
+    "defaultMessage": "Change"
+  },
+  "servers.checkout.review.charge": {
+    "defaultMessage": "You'll be charged <price></price> {interval, select, monthly {every month} quarterly {every three months} yearly {every year} other {each billing period}} starting today, until you cancel. You can cancel anytime from your settings page."
+  },
+  "servers.checkout.review.downgrade": {
+    "defaultMessage": "No payment required. Your downgrade will apply at the end of the current billing period."
+  },
+  "servers.checkout.review.eula": {
+    "defaultMessage": "Minecraft EULA"
+  },
+  "servers.checkout.review.eula-description": {
+    "defaultMessage": "I acknowledge that I have read and agree to the Minecraft EULA"
+  },
+  "servers.checkout.review.eula-prefix": {
+    "defaultMessage": "I acknowledge that I have read and agree to the"
+  },
+  "servers.checkout.review.month": {
+    "defaultMessage": "/ month"
+  },
+  "servers.checkout.review.monthly": {
+    "defaultMessage": "Pay monthly"
+  },
+  "servers.checkout.review.no-method": {
+    "defaultMessage": "No payment method selected"
+  },
+  "servers.checkout.review.period": {
+    "defaultMessage": "{interval, select, monthly {month} quarterly {3 months} yearly {year} other {billing period}}"
+  },
+  "servers.checkout.review.proration": {
+    "defaultMessage": "Today, you will be charged a prorated amount for the remainder of your current billing cycle."
+  },
+  "servers.checkout.review.quarterly": {
+    "defaultMessage": "Pay quarterly"
+  },
+  "servers.checkout.review.renewal": {
+    "defaultMessage": "Your subscription will renew at {price} plus applicable taxes {interval, select, monthly {every month} quarterly {every three months} yearly {every year} other {each billing period}}, at the end of the current billing interval, until you cancel. You can cancel anytime from your settings page."
+  },
+  "servers.checkout.review.select-method": {
+    "defaultMessage": "Select payment method"
+  },
+  "servers.checkout.review.subscribe": {
+    "defaultMessage": "By clicking \"Subscribe\", you are purchasing a recurring subscription."
+  },
+  "servers.checkout.review.using-new": {
+    "defaultMessage": "Using new payment method"
+  },
+  "servers.checkout.stripe-error": {
+    "defaultMessage": "Error loading Stripe payment UI."
   },
   "servers.curseforge-files-review.body": {
     "defaultMessage": "{count, plural, one {# file} other {# files}} in this modpack {count, plural, one {isn’t} other {aren’t}} published on Modrinth, or we can’t determine whether {count, plural, one {it} other {they}} should be installed on the server, available to players, or both. Review and complete {count, plural, one {it} other {these}} in the <bold>Enabled for</bold> column."
@@ -7493,6 +8003,9 @@
   "settings.display.theme.title": {
     "defaultMessage": "Color theme"
   },
+  "settings.display.theme.void": {
+    "defaultMessage": "Void"
+  },
   "settings.feature-flags.title": {
     "defaultMessage": "Feature flags"
   },
@@ -7679,6 +8192,15 @@
   "settings.social.title": {
     "defaultMessage": "Social"
   },
+  "share-modal.copy-qr": {
+    "defaultMessage": "Copy QR code"
+  },
+  "share-modal.copy-text": {
+    "defaultMessage": "Copy Text"
+  },
+  "share-modal.open-tab": {
+    "defaultMessage": "Open in new tab"
+  },
   "sharing.invite-players-modal.add": {
     "defaultMessage": "Add"
   },
@@ -7793,11 +8315,20 @@
   "sharing.invite-players-toast.server-suffix": {
     "defaultMessage": "server."
   },
+  "skin.preview.loading": {
+    "defaultMessage": "Loading..."
+  },
+  "skin.preview.rotate": {
+    "defaultMessage": "Drag to rotate"
+  },
   "skins.select": {
     "defaultMessage": "Select skin"
   },
   "skins.select-named": {
     "defaultMessage": "Select {name}"
+  },
+  "table.empty": {
+    "defaultMessage": "No data available."
   },
   "tag.category.128x": {
     "defaultMessage": "128x"
@@ -8221,6 +8752,9 @@
   },
   "tag.loader.waterfall": {
     "defaultMessage": "Waterfall"
+  },
+  "terminal.scroll-bottom": {
+    "defaultMessage": "Scroll to bottom"
   },
   "time-frame-picker.apply": {
     "defaultMessage": "Apply"
@@ -8699,6 +9233,9 @@
   "version.section.supplementary-resources": {
     "defaultMessage": "Supplementary resources"
   },
+  "version.summary.view-version": {
+    "defaultMessage": "View version"
+  },
   "version.supplementary-resources.file": {
     "defaultMessage": "File"
   },
@@ -8707,5 +9244,8 @@
   },
   "version.supplementary-resources.type": {
     "defaultMessage": "Type"
+  },
+  "version.uploader.label": {
+    "defaultMessage": "Uploaded by"
   }
 }

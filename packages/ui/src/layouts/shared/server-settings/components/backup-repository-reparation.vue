@@ -15,18 +15,19 @@
 		</Teleport>
 
 		<div class="flex flex-col gap-1">
-			<span class="text-lg font-semibold text-contrast">Backup repository reparation</span>
+			<span class="text-lg font-semibold text-contrast">{{
+				formatMessage(surfaceMessages.backupRepositoryReparation)
+			}}</span>
 			<span class="text-primary">
-				Check a backup repository for damage and repair it. Backups of the repository are paused
-				while an operation runs.
+				{{ formatMessage(surfaceMessages.checkABackupRepositoryForDamageAndRepair) }}
 			</span>
 		</div>
 
 		<span v-if="serverQuery.isPending.value" class="text-secondary">
-			Loading backup repositories…
+			{{ formatMessage(surfaceMessages.loadingBackupRepositories) }}
 		</span>
 		<span v-else-if="repositoryIds.length === 0" class="text-secondary">
-			This server has no backup repositories.
+			{{ formatMessage(surfaceMessages.thisServerHasNoBackupRepositories) }}
 		</span>
 		<template v-else>
 			<div v-if="repositoryIds.length > 1" class="max-w-xs">
@@ -46,15 +47,17 @@
 				:header="`${operationLabels[activeOperation.operation_type]} is ${statusLabels[activeOperation.status]}`"
 				:timestamp="activeOperation.started_at ?? activeOperation.created_at"
 			>
-				Other operations can start once it finishes. This page refreshes automatically.
+				{{ formatMessage(surfaceMessages.otherOperationsCanStartOnceItFinishesThis) }}
 			</Admonition>
 
 			<div class="flex flex-col gap-2.5">
 				<span class="font-semibold text-contrast">Check</span>
 				<Checkbox
 					v-model="readData"
-					label="Read all pack data (very slow)"
-					description="Not recommended. Downloads and verifies every pack, which can take hours on large repositories. Only use it when a regular check passes but restores still fail."
+					:label="formatMessage(surfaceMessages.readAllPackDataVerySlow)"
+					:description="
+						formatMessage(surfaceMessages.notRecommendedDownloadsAndVerifiesEveryPackWhich)
+					"
 					:disabled="!!activeOperation"
 				/>
 				<div>
@@ -73,25 +76,29 @@
 			</div>
 
 			<div v-if="checkOutput" class="flex flex-col gap-2.5 rounded-2xl bg-surface-2 p-4">
-				<span class="font-semibold text-contrast">Check results</span>
+				<span class="font-semibold text-contrast">{{
+					formatMessage(surfaceMessages.checkResults)
+				}}</span>
 				<div class="flex flex-wrap gap-6">
 					<div class="flex flex-col">
 						<span class="text-secondary">Errors</span>
 						<span class="text-2xl font-semibold text-contrast">{{ checkOutput.num_errors }}</span>
 					</div>
 					<div class="flex flex-col">
-						<span class="text-secondary">Broken packs</span>
+						<span class="text-secondary">{{ formatMessage(surfaceMessages.brokenPacks) }}</span>
 						<span class="text-2xl font-semibold text-contrast">{{
 							checkOutput.broken_packs.length
 						}}</span>
 					</div>
 					<div class="flex flex-col">
-						<span class="text-secondary">Missing pack errors</span>
+						<span class="text-secondary">{{
+							formatMessage(surfaceMessages.missingPackErrors)
+						}}</span>
 						<span class="text-2xl font-semibold text-contrast">{{ missingPackErrors }}</span>
 					</div>
 				</div>
 				<div class="flex flex-col gap-1">
-					<span class="text-secondary">Recommended action</span>
+					<span class="text-secondary">{{ formatMessage(surfaceMessages.recommendedAction) }}</span>
 					<ul class="m-0 flex flex-col gap-1 pl-5 text-primary">
 						<li v-for="recommendation in recommendations" :key="recommendation">
 							{{ recommendation }}
@@ -129,7 +136,12 @@
 
 			<div v-if="latestRun" class="flex flex-col gap-2.5">
 				<span class="font-semibold text-contrast">
-					Run {{ latestRun.id }}, started {{ formatRelativeTime(latestRun.created_at) }}
+					{{
+						formatMessage(detailMessages.runLabel, {
+							id: latestRun.id,
+							time: formatRelativeTime(latestRun.created_at),
+						})
+					}}
 				</span>
 				<div
 					v-for="operation in latestRun.operations"
@@ -154,7 +166,9 @@
 						operation.error
 					}}</span>
 					<details v-if="operation.results">
-						<summary class="cursor-pointer text-secondary">Raw results</summary>
+						<summary class="cursor-pointer text-secondary">
+							{{ formatMessage(surfaceMessages.rawResults) }}
+						</summary>
 						<pre
 							class="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-surface-3 p-3 font-mono text-sm"
 							>{{ JSON.stringify(operation.results, null, 2) }}</pre
@@ -167,6 +181,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import type { Archon } from '@modrinth/api-client'
 import {
 	BrushCleaningIcon,
@@ -504,4 +519,54 @@ async function start(request: () => Promise<unknown>) {
 		await queryClient.invalidateQueries({ queryKey: reparationsQueryKey.value })
 	}
 }
+
+const { formatMessage } = useVIntl()
+const surfaceMessages = defineMessages({
+	notRecommendedDownloadsAndVerifiesEveryPackWhich: {
+		id: 'server.repository.not-recommended-downloads-and-verifies-every-pack-which',
+		defaultMessage:
+			'Not recommended. Downloads and verifies every pack, which can take hours on large repositories. Only use it when a regular check passes but restores still fail.',
+	},
+	checkABackupRepositoryForDamageAndRepair: {
+		id: 'server.repository.check-a-backup-repository-for-damage-and-repair',
+		defaultMessage:
+			'Check a backup repository for damage and repair it. Backups of the repository are paused while an operation runs.',
+	},
+	otherOperationsCanStartOnceItFinishesThis: {
+		id: 'server.repository.other-operations-can-start-once-it-finishes-this',
+		defaultMessage:
+			'Other operations can start once it finishes. This page refreshes automatically.',
+	},
+	thisServerHasNoBackupRepositories: {
+		id: 'server.repository.this-server-has-no-backup-repositories',
+		defaultMessage: 'This server has no backup repositories.',
+	},
+	readAllPackDataVerySlow: {
+		id: 'server.repository.read-all-pack-data-very-slow',
+		defaultMessage: 'Read all pack data (very slow)',
+	},
+	backupRepositoryReparation: {
+		id: 'server.repository.backup-repository-reparation',
+		defaultMessage: 'Backup repository reparation',
+	},
+	loadingBackupRepositories: {
+		id: 'server.repository.loading-backup-repositories',
+		defaultMessage: 'Loading backup repositories…',
+	},
+	missingPackErrors: {
+		id: 'server.repository.missing-pack-errors',
+		defaultMessage: 'Missing pack errors',
+	},
+	recommendedAction: {
+		id: 'server.repository.recommended-action',
+		defaultMessage: 'Recommended action',
+	},
+	checkResults: { id: 'server.repository.check-results', defaultMessage: 'Check results' },
+	brokenPacks: { id: 'server.repository.broken-packs', defaultMessage: 'Broken packs' },
+	rawResults: { id: 'server.repository.raw-results', defaultMessage: 'Raw results' },
+})
+
+const detailMessages = defineMessages({
+	runLabel: { id: 'server.repository.run.run-label', defaultMessage: 'Run {id}, started {time}' },
+})
 </script>

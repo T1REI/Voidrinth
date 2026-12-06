@@ -326,6 +326,10 @@ const author = computed(() => authorMember.value ?? externalAuthor.value)
 const authorLink = computed(() =>
 	author.value ? props.userLinkCreator?.(author.value) : undefined,
 )
+
+const localized = defineMessages({
+	label: { id: 'version.uploader.label', defaultMessage: 'Uploaded by' },
+})
 </script>
 <template>
 	<div class="flex flex-col gap-4">
@@ -363,7 +367,7 @@ const authorLink = computed(() =>
 					v-if="(author && authorLink) || loadingAuthor"
 					class="flex items-center gap-1 text-secondary"
 				>
-					Uploaded by
+					{{ formatMessage(localized.label) }}
 					<AutoLink
 						v-if="author && authorLink"
 						:to="authorLink"

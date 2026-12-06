@@ -26,7 +26,7 @@
 				<Input
 					v-model="searchQuery"
 					:icon="SearchIcon"
-					placeholder="Search logs"
+					:placeholder="formatMessage(localized.search)"
 					wrapper-class="flex-1"
 					size="medium"
 					clearable
@@ -81,11 +81,21 @@
 			@ready="handleTerminalReady"
 		/>
 	</div>
-	<ShareModal ref="shareModal" header="Share Logs" link :social-buttons="false" />
-	<NewModal ref="deleteModal" header="Delete log file" :fade="'danger'" max-width="500px">
+	<ShareModal
+		ref="shareModal"
+		:header="formatMessage(localized.share)"
+		link
+		:social-buttons="false"
+	/>
+	<NewModal
+		ref="deleteModal"
+		:header="formatMessage(localized.delete)"
+		:fade="'danger'"
+		max-width="500px"
+	>
 		<div class="flex flex-col gap-6">
-			<Admonition type="critical" header="This is irreversible">
-				Deleting this log file cannot be undone. Are you sure you want to continue?
+			<Admonition type="critical" :header="formatMessage(localized.irreversible)">
+				{{ formatMessage(localized.deleteWarning) }}
 			</Admonition>
 		</div>
 		<template #actions>
@@ -104,6 +114,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { SearchIcon, TrashIcon, XIcon } from '@modrinth/assets'
 import type { Terminal } from '@xterm/xterm'
 import { computed, isRef, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -468,6 +479,18 @@ async function handleShare() {
 		isSharing.value = false
 	}
 }
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	search: { id: 'console.search', defaultMessage: 'Search logs' },
+	share: { id: 'console.share', defaultMessage: 'Share Logs' },
+	delete: { id: 'console.delete', defaultMessage: 'Delete log file' },
+	irreversible: { id: 'console.irreversible', defaultMessage: 'This is irreversible' },
+	deleteWarning: {
+		id: 'console.delete-warning',
+		defaultMessage: 'Deleting this log file cannot be undone. Are you sure you want to continue?',
+	},
+})
 </script>
 
 <style>

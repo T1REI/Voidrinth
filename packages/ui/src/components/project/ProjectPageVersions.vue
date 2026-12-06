@@ -15,7 +15,7 @@
 				:color="createVersionButtonSecondary ? undefined : 'green'"
 				@click="openModal"
 			>
-				<PlusIcon /> Create version
+				<PlusIcon /> {{ formatMessage(localized.createVersion) }}
 			</Button>
 
 			<Pagination
@@ -166,7 +166,7 @@
 			<div class="flex min-w-0 w-full max-w-[12rem] flex-wrap gap-1">
 				<template v-if="version.noModLoader">
 					<TagItem class="w-fit max-w-full truncate border !border-solid border-surface-5">
-						<span class="min-w-0 truncate">No mod loader</span>
+						<span class="min-w-0 truncate">{{ formatMessage(localized.noModLoader) }}</span>
 					</TagItem>
 				</template>
 				<template v-else>
@@ -363,7 +363,9 @@
 								</template>
 							</FloatingMenu>
 							<template v-if="version.noModLoader">
-								<TagItem class="border !border-solid border-surface-5"> No mod loader </TagItem>
+								<TagItem class="border !border-solid border-surface-5">
+									{{ formatMessage(localized.noModLoader) }}
+								</TagItem>
 							</template>
 							<template v-else>
 								<TagItem
@@ -792,6 +794,11 @@ const messages = defineMessages({
 		id: 'project.versions.platform.modloader.short',
 		defaultMessage: 'ModLoader',
 	},
+})
+
+const localized = defineMessages({
+	createVersion: { id: 'project.versions.create-version', defaultMessage: 'Create version' },
+	noModLoader: { id: 'project.versions.no-mod-loader', defaultMessage: 'No mod loader' },
 })
 </script>
 

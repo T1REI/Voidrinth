@@ -1,0 +1,10 @@
+# Windows releases
+
+The [Windows workflow](../../.github/workflows/voidrinth-windows.yml) only runs when started manually. It uploads a workflow artifact for review. It cannot publish a release or push a tag.
+
+1. Create a [Tauri updater key pair](https://v2.tauri.app/plugin/updater/#signing-updates). Back up the private key and keep it out of Git. In the `T1REI/Voidrinth` repository, set the Actions variable `VOIDRINTH_UPDATER_PUBLIC_KEY` to the public key file contents. Set the `TAURI_SIGNING_PRIVATE_KEY` secret to the private key file contents and, if used, set `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` as a secret. Use the same key in later updates. This signature is for the updater; it does not replace Windows Authenticode signing.
+2. Update the app version in `apps/app-frontend/package.json`, `apps/app/package.json`, and `apps/app/Cargo.toml`, and refresh `Cargo.lock`. Use a stable version for this channel. Run **Actions → Voidrinth Windows build** for the commit you plan to release, with `signed_release` enabled.
+3. Download and unzip `Voidrinth-Windows-x64`. Review the NSIS installer, its `.sig` and `latest.json`. In [GitHub Releases](https://github.com/T1REI/Voidrinth/releases), draft a release targeting that commit with tag `v<version>` (for example, `v0.1.0`). Put all three files in that release without renaming them. The download URL inside the manifest already uses that tag and filename.
+4. Test the new installer in a clean Windows profile. When ready, publish the draft as the latest stable release. Installations made with a compatible, earlier signed Voidrinth installer can then discover and verify the update. Test that path before announcing the update. A local installer built with `pnpm app:build` must be replaced manually with a signed release installer once to enable updates.
+
+Keep the upstream [copying and branding guidelines](../../COPYING.md) with the source. Voidrinth uses its own artwork and links to Modrinth for upstream news. Release assets should contain the installer, its updater signature, and the update manifest.

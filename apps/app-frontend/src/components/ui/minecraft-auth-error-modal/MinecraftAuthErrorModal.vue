@@ -7,7 +7,16 @@ import {
 	TextSearchIcon,
 	WrenchIcon,
 } from '@modrinth/assets'
-import { Admonition, Button, ButtonLink, Collapsible, NewModal } from '@modrinth/ui'
+import {
+	Admonition,
+	Button,
+	ButtonLink,
+	Collapsible,
+	defineMessages,
+	IntlFormatted,
+	NewModal,
+	useVIntl,
+} from '@modrinth/ui'
 import { computed, ref } from 'vue'
 
 import { handleSevereError } from '@/composables/use-error.js'
@@ -74,30 +83,53 @@ async function inspectDebugInfo(text: string) {
 		copied.value = false
 	}, 3000)
 }
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	signInFailed: { id: 'app.minecraft-auth.error.sign-in-failed', defaultMessage: 'Sign-in failed' },
+	warning: {
+		id: 'app.minecraft-auth.error.warning',
+		defaultMessage:
+			"We couldn't sign you in to your Microsoft account. Check the account and regional restrictions.",
+	},
+	cause: { id: 'app.minecraft-auth.error.cause', defaultMessage: 'What we think happened' },
+	fix: { id: 'app.minecraft-auth.error.fix', defaultMessage: 'How to fix it' },
+	unknown: { id: 'app.minecraft-auth.error.unknown', defaultMessage: 'Unknown error' },
+	unknownHelp: {
+		id: 'app.minecraft-auth.error.unknown-help',
+		defaultMessage:
+			'We don’t recognize this error and can’t recommend specific steps to resolve it.',
+	},
+	support: { id: 'app.minecraft-auth.error.support', defaultMessage: 'Contact support' },
+	retry: { id: 'app.minecraft-auth.error.retry', defaultMessage: 'Sign in again' },
+	debug: { id: 'app.minecraft-auth.error.debug', defaultMessage: 'Debug information' },
+	loginHelp: {
+		id: 'app.minecraft-auth.error.login-help',
+		defaultMessage:
+			'Try signing in on the <link>Minecraft website</link>. If that does not help, contact support.',
+	},
+	copied: { id: 'app.minecraft-auth.error.copied', defaultMessage: 'Copied' },
+	inspect: { id: 'app.minecraft-auth.error.inspect', defaultMessage: 'Inspect debug info' },
+})
 </script>
 
 <template>
-	<NewModal ref="modal" header="Sign in Failed" :max-width="'548px'">
+	<NewModal ref="modal" :header="formatMessage(localized.signInFailed)" :max-width="'548px'">
 		<div class="flex flex-col gap-6">
-			<Admonition
-				type="warning"
-				body="	We couldn't sign you into your Microsoft account. This may be due to account restrictions or
-				regional limitations."
-			>
-			</Admonition>
+			<Admonition type="warning" :body="formatMessage(localized.warning)"> </Admonition>
 
 			<!-- Matched error details -->
 			<div class="bg-surface-2 rounded-2xl p-4 px-5 flex flex-col gap-3">
 				<template v-if="matchedError">
 					<div class="flex flex-col gap-1.5">
-						<h3 class="text-base font-bold m-0">What we think happened</h3>
+						<h3 class="text-base font-bold m-0">{{ formatMessage(localized.cause) }}</h3>
 						<p class="text-sm text-secondary m-0">
-							{{ matchedError.whatHappened }}
+							{{ formatMessage(matchedError.whatHappened) }}
 						</p>
 					</div>
 
 					<div class="flex flex-col gap-1.5">
-						<h3 class="text-base font-bold m-0">How to fix it</h3>
+						<h3 class="text-base font-bold m-0">{{ formatMessage(localized.fix) }}</h3>
 						<ol class="list-none flex flex-col gap-2 m-0 pl-0">
 							<li
 								v-for="(step, index) in matchedError.stepsToFix"
@@ -109,30 +141,34 @@ async function inspectDebugInfo(text: string) {
 								>
 									{{ index + 1 }}
 								</span>
-								<!-- eslint-disable-next-line vue/no-v-html -->
-								<span
-									class="text-sm [&_a]:text-info [&_a]:font-medium [&_a]:underline"
-									v-html="step"
-								/>
+								<span class="text-sm">
+									<IntlFormatted v-if="step.href" :message-id="step.message">
+										<template #link="{ children }">
+											<a :href="step.href" class="text-info font-medium underline">
+												<component :is="() => children" />
+											</a>
+										</template>
+									</IntlFormatted>
+									<template v-else>{{ formatMessage(step.message) }}</template>
+								</span>
 							</li>
 						</ol>
 					</div>
 				</template>
 				<template v-else>
 					<div class="flex flex-col gap-1.5">
-						<h3 class="text-base font-bold m-0">Unknown error</h3>
+						<h3 class="text-base font-bold m-0">{{ formatMessage(localized.unknown) }}</h3>
 						<p class="text-sm text-secondary m-0">
-							We don’t recognize this error and can’t recommend specific steps to resolve it.
+							{{ formatMessage(localized.unknownHelp) }}
 						</p>
 						<p class="text-sm text-secondary m-0">
-							Try visiting
-							<a
-								class="text-info font-medium underline hover:underline"
-								href="https://www.minecraft.net/en-us/login"
-								>Minecraft Login</a
-							>
-							and signing in, as it may prompt you with the necessary steps. You can also contact
-							support and we can look into it further.
+							<IntlFormatted :message-id="localized.loginHelp"
+								><template #link="{ children }"
+									><a
+										class="text-info font-medium underline"
+										href="https://www.minecraft.net/en-us/login"
+										><component :is="() => children" /></a></template
+							></IntlFormatted>
 						</p>
 					</div>
 				</template>
@@ -141,7 +177,7 @@ async function inspectDebugInfo(text: string) {
 			<!-- Action buttons -->
 			<div class="flex items-center gap-1">
 				<ButtonLink href="https://support.modrinth.com" class="flex-1" @click="modal?.hide()">
-					<MessagesSquareIcon /> Contact support
+					<MessagesSquareIcon /> {{ formatMessage(localized.support) }}
 				</ButtonLink>
 				<Button
 					type="colored"
@@ -150,7 +186,7 @@ async function inspectDebugInfo(text: string) {
 					class="flex-1"
 					@click="signInAgain"
 				>
-					<LogInIcon /> Sign in again
+					<LogInIcon /> {{ formatMessage(localized.retry) }}
 				</Button>
 			</div>
 
@@ -165,7 +201,7 @@ async function inspectDebugInfo(text: string) {
 					>
 						<span class="flex items-center gap-2 text-contrast font-extrabold m-0">
 							<WrenchIcon class="h-4 w-4" />
-							Debug information
+							{{ formatMessage(localized.debug) }}
 						</span>
 						<DropdownIcon
 							class="h-5 w-5 text-secondary transition-transform"
@@ -188,7 +224,7 @@ async function inspectDebugInfo(text: string) {
 							>
 								<CheckIcon v-if="copied" />
 								<TextSearchIcon v-else />
-								{{ copied ? 'Copied' : 'Inspect debug info' }}
+								{{ formatMessage(copied ? localized.copied : localized.inspect) }}
 							</Button>
 						</div>
 					</Collapsible>

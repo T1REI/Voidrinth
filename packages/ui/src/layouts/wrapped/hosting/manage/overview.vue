@@ -22,10 +22,9 @@
 			v-if="isWsAuthIncorrect"
 			class="absolute inset-0 flex flex-col items-center justify-center bg-bg"
 		>
-			<h2>Could not connect to the server.</h2>
+			<h2>{{ formatMessage(surfaceMessages.couldNotConnectToTheServer) }}</h2>
 			<p>
-				An error occurred while attempting to connect to your server. Please try refreshing the
-				page. (WebSocket Authentication Failed)
+				{{ formatMessage(surfaceMessages.anErrorOccurredWhileAttemptingToConnectTo) }}
 			</p>
 		</div>
 
@@ -34,12 +33,13 @@
 			class="self-start rounded-lg bg-surface-3 px-3 py-1 text-sm text-contrast hover:brightness-125"
 			@click="downloadLog4jDebug"
 		>
-			Download WS debug JSON
+			{{ formatMessage(surfaceMessages.downloadWsDebugJson) }}
 		</button>
 	</div>
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import type { Mclogs } from '@modrinth/api-client'
 import { useStorage } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
@@ -182,4 +182,21 @@ const downloadLog4jDebug = () => {
 	document.body.removeChild(a)
 	URL.revokeObjectURL(url)
 }
+
+const { formatMessage } = useVIntl()
+const surfaceMessages = defineMessages({
+	anErrorOccurredWhileAttemptingToConnectTo: {
+		id: 'hosting.overview.an-error-occurred-while-attempting-to-connect-to',
+		defaultMessage:
+			'An error occurred while attempting to connect to your server. Please try refreshing the page. (WebSocket Authentication Failed)',
+	},
+	couldNotConnectToTheServer: {
+		id: 'hosting.overview.could-not-connect-to-the-server',
+		defaultMessage: 'Could not connect to the server.',
+	},
+	downloadWsDebugJson: {
+		id: 'hosting.overview.download-ws-debug-json',
+		defaultMessage: 'Download WS debug JSON',
+	},
+})
 </script>

@@ -1,0 +1,10 @@
+name: Feature request
+description: Suggest an improvement for Voidrinth
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: What would you like to do?
+      description: Explain what you are trying to do and how you would like Voidrinth to help.
+    validations:
+      required: true

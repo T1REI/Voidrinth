@@ -50,7 +50,7 @@ useSeoMeta({
 				<NewsletterButton />
 				<ButtonLink
 					v-tooltip="`RSS feed`"
-					href="/news/feed/rss.xml"
+					href="https://modrinth.com/news/feed/rss.xml"
 					target="_blank"
 					class="!w-9 !rounded-full !px-0"
 				>
@@ -111,7 +111,9 @@ useSeoMeta({
 			</div>
 		</template>
 
-		<div v-else class="pt-4">Error: Articles could not be loaded.</div>
+		<div v-else class="px-6 pt-4">
+			<ButtonLink href="https://modrinth.com/news">Read Modrinth news</ButtonLink>
+		</div>
 	</div>
 </template>
 

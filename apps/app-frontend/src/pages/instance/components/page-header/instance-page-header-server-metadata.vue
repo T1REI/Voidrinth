@@ -39,7 +39,7 @@
 		<PageHeaderMetadataItem
 			v-if="showInstancePlayTime && playtimeLabel"
 			:icon="TimerIcon"
-			tooltip="Total playtime"
+			:tooltip="formatMessage(localized.totalPlaytime)"
 		>
 			{{ playtimeLabel }}
 		</PageHeaderMetadataItem>
@@ -78,4 +78,11 @@ defineProps<{
 	showInstancePlayTime?: boolean
 	playtimeLabel?: string
 }>()
+
+const localized = defineMessages({
+	totalPlaytime: {
+		id: 'app.instance.server-header.total-playtime',
+		defaultMessage: 'Total playtime',
+	},
+})
 </script>

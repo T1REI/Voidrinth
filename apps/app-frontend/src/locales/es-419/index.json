@@ -1800,7 +1800,7 @@
     "message": "Exportar a ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Screenshots de Modrinth.zip"
+    "message": "Screenshots de Voidrinth.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "Screenshots de {instance}.zip"
@@ -2112,7 +2112,7 @@
     "message": "Algunas de tus instancias no pueden usar esta configuración"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Este ajuste es administrado por los ajustes de lanzamiento de Modrinth."
+    "message": "Este ajuste es administrado por los ajustes de lanzamiento de Voidrinth."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Introducir un valor"
@@ -3252,7 +3252,7 @@
     "message": "Estos ajustes han cambiado en otro lugar"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Los ajustes añadidos por mods aparecerán aquí después de que Modrinth los encuentre en una de tus instancias."
+    "message": "Los ajustes añadidos por mods aparecerán aquí después de que Voidrinth los encuentre en una de tus instancias."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Usa las mismas opciones de juego en tus instancias."
@@ -3735,13 +3735,13 @@
     "message": "Paquetes de recursos sincronizados"
   },
   "app.update-popup.body.download-complete": {
-    "message": "La descarga de la Modrinth App v{version} ha finalizado. Actualiza ahora o automáticamente al cerrar la Modrinth App."
+    "message": "La descarga de la Voidrinth v{version} ha finalizado. Actualiza ahora o automáticamente al cerrar la Voidrinth."
   },
   "app.update-popup.body.linux": {
-    "message": "La Modrinth App v{version} está disponible. ¡Usa tu gestor de paquetes para actualizarla y tener las últimas funciones y corrección de errores!"
+    "message": "La Voidrinth v{version} está disponible. ¡Usa tu gestor de paquetes para actualizarla y tener las últimas funciones y corrección de errores!"
   },
   "app.update-popup.body.metered": {
-    "message": "¡La Modrinth App v{version} ya está disponible! Al estar usando una red de datos límitada, no la hemos descargado automáticamente."
+    "message": "¡La Voidrinth v{version} ya está disponible! Al estar usando una red de datos límitada, no la hemos descargado automáticamente."
   },
   "app.update-popup.changelog": {
     "message": "Registro de cambios"
@@ -3792,7 +3792,7 @@
     "message": "Omitir"
   },
   "app.welcome-screen.title": {
-    "message": "Bienvenido a Modrinth"
+    "message": "Bienvenido a Voidrinth"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "ejemplo.modrinth.gg"

@@ -69,6 +69,34 @@ generated
 !apps/app-frontend/src/generated/app-events/postcard/index.js
 !apps/app-frontend/src/generated/app-events/postcard/package.json
 .env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+
+# Local signing keys, launcher data, and build logs
+*.key
+*.key.pub
+*.pem
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.dmp
+/.voidrinth-release/
+/release-artifacts/
+/no-bg/
 
 # Nix development environment
 /.devenv/
@@ -80,7 +108,14 @@ app-playground-data/*
 
 .astro
 .claude/
+.codex/
+.agents/
+AGENTS.md
+.cursor/
+.windsurf/
 .letta
+/.github/instructions/
+/.github/upstream/
 
 # labrinth demo fixtures
 apps/labrinth/fixtures/demo

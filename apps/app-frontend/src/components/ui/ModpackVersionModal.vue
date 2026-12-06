@@ -1,6 +1,6 @@
 <script setup>
 import { CheckIcon } from '@modrinth/assets'
-import { Badge, IconButton } from '@modrinth/ui'
+import { Badge, defineMessages, IconButton, useVIntl } from '@modrinth/ui'
 import { computed, ref } from 'vue'
 
 import { SwapIcon } from '@/assets/icons/index.js'
@@ -49,13 +49,21 @@ const onHide = () => {
 		emit('finish-install')
 	}
 }
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	title: { id: 'app.modpack-version.title', defaultMessage: 'Change modpack version' },
+	switchVersion: { id: 'app.modpack-version.switch-version', defaultMessage: 'Switch version' },
+	name: { id: 'app.modpack-version.name', defaultMessage: 'Name' },
+	supports: { id: 'app.modpack-version.supports', defaultMessage: 'Supports' },
+})
 </script>
 
 <template>
 	<ModalWrapper
 		ref="modpackVersionModal"
 		class="modpack-version-modal"
-		header="Change modpack version"
+		:header="formatMessage(localized.title)"
 		:on-hide="onHide"
 	>
 		<div class="modal-body">
@@ -63,8 +71,8 @@ const onHide = () => {
 				<div class="table">
 					<div class="table-row with-columns table-head">
 						<div class="table-cell table-text download-cell" />
-						<div class="name-cell table-cell table-text">Name</div>
-						<div class="table-cell table-text">Supports</div>
+						<div class="name-cell table-cell table-text">{{ formatMessage(localized.name) }}</div>
+						<div class="table-cell table-text">{{ formatMessage(localized.supports) }}</div>
 					</div>
 					<div class="scrollable">
 						<div
@@ -77,7 +85,7 @@ const onHide = () => {
 								<IconButton
 									:type="version.id === installedVersion ? 'base' : 'colored'"
 									:color="version.id === installedVersion ? undefined : 'brand'"
-									label="Switch version"
+									:label="formatMessage(localized.switchVersion)"
 									:disabled="inProgress || installing || version.id === installedVersion"
 									@click.stop="() => switchVersion(version.id)"
 								>

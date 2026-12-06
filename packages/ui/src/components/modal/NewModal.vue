@@ -122,10 +122,7 @@
 							:style="{ maxHeight: maxContentHeight }"
 							@scroll="checkScrollState"
 						>
-							<slot
-								>Something went wrong. We were unable to show you the content of this modal. Please
-								contact support and explain what you were doing.</slot
-							>
+							<slot>{{ formatMessage(localized.contentError) }}</slot>
 						</div>
 
 						<Transition
@@ -173,6 +170,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import { XIcon } from '@modrinth/assets'
 import { useEventListener, useMediaQuery, useResizeObserver } from '@vueuse/core'
 import { computed, nextTick, onUnmounted, ref, shallowRef, watch } from 'vue'
@@ -828,6 +826,14 @@ function trapFocus(event: KeyboardEvent) {
 
 defineOptions({
 	inheritAttrs: false,
+})
+
+const localized = defineMessages({
+	contentError: {
+		id: 'modal.content-error',
+		defaultMessage:
+			'Something went wrong. We were unable to show you the content of this modal. Please contact support and explain what you were doing.',
+	},
 })
 </script>
 

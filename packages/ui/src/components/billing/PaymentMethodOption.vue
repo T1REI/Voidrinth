@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { RadioButtonCheckedIcon, RadioButtonIcon, SpinnerIcon } from '@modrinth/assets'
 import type Stripe from 'stripe'
 
@@ -18,6 +19,12 @@ withDefaults(
 		loading: false,
 	},
 )
+
+const { formatMessage } = useVIntl()
+
+const detailMessages = defineMessages({
+	newMethod: { id: 'payment.option.new-method', defaultMessage: 'New payment method' },
+})
 </script>
 
 <template>
@@ -30,7 +37,7 @@ withDefaults(
 		<RadioButtonIcon v-else class="size-6 text-secondary" />
 
 		<template v-if="item === undefined">
-			<span>New payment method</span>
+			<span>{{ formatMessage(detailMessages.newMethod) }}</span>
 		</template>
 		<FormattedPaymentMethod v-else-if="item" :method="item" />
 		<SpinnerIcon v-if="loading" class="ml-auto size-4 text-secondary animate-spin" />

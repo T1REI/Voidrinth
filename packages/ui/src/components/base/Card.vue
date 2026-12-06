@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { DropdownIcon } from '@modrinth/assets'
 import { reactive } from 'vue'
 
@@ -26,6 +27,11 @@ const state = reactive({
 function toggleCollapsed() {
 	state.collapsed = !state.collapsed
 }
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	toggleDetails: { id: 'card.toggle-details', defaultMessage: 'Toggle details' },
+})
 </script>
 
 <template>
@@ -33,7 +39,7 @@ function toggleCollapsed() {
 		<div v-if="!!$slots.header || collapsible" class="header">
 			<slot name="header"></slot>
 			<div v-if="collapsible" class="btn-group">
-				<IconButton label="Toggle details" @click="toggleCollapsed">
+				<IconButton :label="formatMessage(localized.toggleDetails)" @click="toggleCollapsed">
 					<DropdownIcon :style="{ transform: `rotate(${state.collapsed ? 0 : 180}deg)` }" />
 				</IconButton>
 			</div>

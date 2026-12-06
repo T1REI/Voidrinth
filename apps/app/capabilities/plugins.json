@@ -93,6 +93,7 @@
 			]
 		},
 		"auth:default",
+		"mcp:default",
 		"import:default",
 		"jre:default",
 		"logs:default",
@@ -111,7 +112,6 @@
 		"tags:default",
 		"users:default",
 		"utils:default",
-		"ads:default",
 		"friends:default",
 		"worlds:default"
 	]

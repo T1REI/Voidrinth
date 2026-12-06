@@ -7,7 +7,6 @@ import {
 	HeartHandshakeIcon,
 	LanguagesIcon,
 	LightBulbIcon,
-	ModrinthIcon,
 	PaintbrushIcon,
 	RefreshCwIcon,
 	Settings2Icon,
@@ -28,6 +27,8 @@ import {
 	useVIntl,
 } from '@modrinth/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
+
+import voidrinthIcon from '@/assets/voidrinth.svg?url'
 import { getVersion } from '@tauri-apps/api/app'
 import { platform as getOsPlatform, version as getOsVersion } from '@tauri-apps/plugin-os'
 import { computed, ref } from 'vue'
@@ -47,6 +48,7 @@ import SandboxSettings from '@/features/settings/instance-defaults/sandbox-setti
 import WindowSettings from '@/features/settings/instance-defaults/window-settings.vue'
 import type { InstanceDefaultsTab } from '@/features/settings/settings-actions'
 import SyncingSettings from '@/features/settings/syncing/syncing-settings.vue'
+import McpSettings from '@/features/settings/system/mcp-settings.vue'
 import ResourceManagementSettings from '@/features/settings/system/resource-management-settings/index.vue'
 import TroubleshootingSettings from '@/features/settings/system/troubleshooting-settings.vue'
 import { appSettingsKeys, appSettingsQueryOptions, set } from '@/helpers/settings.ts'
@@ -208,6 +210,12 @@ const tabs = [
 		content: ResourceManagementSettings,
 	},
 	{
+		name: defineMessage({ id: 'app.settings.tabs.mcp', defaultMessage: 'MCP' }),
+		category: tabCategories.system,
+		icon: CodeIcon,
+		content: McpSettings,
+	},
+	{
 		name: defineMessage({
 			id: 'app.settings.tabs.troubleshooting',
 			defaultMessage: 'Troubleshooting',
@@ -323,7 +331,7 @@ const messages = defineMessages({
 	},
 	appVersion: {
 		id: 'app.settings.app-version',
-		defaultMessage: 'Modrinth App {version}',
+		defaultMessage: 'Voidrinth {version}',
 	},
 	macos: {
 		id: 'app.settings.operating-system.macos',
@@ -363,7 +371,7 @@ const messages = defineMessages({
 						}"
 						@click="devModeCount"
 					>
-						<ModrinthIcon aria-hidden="true" class="w-6 h-6" />
+						<img :src="voidrinthIcon" alt="" class="size-6" draggable="false" />
 					</button>
 					<div v-if="appInfo" class="max-w-[200px]">
 						<p class="m-0">

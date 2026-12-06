@@ -171,6 +171,7 @@ const eyebrow = computed(() => {
 
 html.dark-mode .game-awards-nominee-card,
 html.oled-mode .game-awards-nominee-card,
+html.void-mode .game-awards-nominee-card,
 html.retro-mode .game-awards-nominee-card {
 	--tga-accent: #ff9f59;
 	--tga-heading: #daede5;

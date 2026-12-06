@@ -32,8 +32,8 @@ const messages = defineMessages({
 		defaultMessage: 'Create first instance',
 	},
 	loginMinecraft: {
-		id: 'onboarding-checklist.login-minecraft',
-		defaultMessage: 'Sign in to Minecraft',
+		id: 'onboarding-checklist.set-up-minecraft',
+		defaultMessage: 'Set up Minecraft',
 	},
 	loginModrinth: {
 		id: 'onboarding-checklist.login-modrinth',

@@ -46,7 +46,7 @@ const RAIL_MAX_WIDTH = 900
 const HISTORY_STATE_KEY = 'tabbedModalSheet'
 
 const BADGE_CLASS =
-	'shrink-0 rounded-full bg-brand-highlight px-1.5 py-0.5 text-xs font-bold text-brand-green'
+	'inline-flex h-5 shrink-0 items-center rounded-full bg-brand-highlight px-2 text-xs font-bold leading-none text-brand'
 const RAIL_ITEM_CLASS =
 	'relative flex h-11 w-full shrink-0 cursor-pointer items-center gap-2 overflow-hidden rounded-[14px] border-none px-4 text-left text-base font-semibold leading-5 no-underline transition-all active:scale-[0.97]'
 const RAIL_TRANSITION_CLASS = 'duration-200 ease-out motion-reduce:transition-none'
@@ -539,10 +539,13 @@ defineExpose({ show, hide, selectedTab, setTab })
 								<component :is="tab.icon" class="size-5 shrink-0" aria-hidden="true" />
 								<span
 									aria-hidden="true"
-									class="min-w-0 flex-1 truncate"
+									class="flex min-w-0 flex-1 items-center gap-2"
 									:class="railFadeClass(railExpanded)"
 								>
-									{{ formatMessage(tab.name) }}
+									<span class="min-w-0 truncate">{{ formatMessage(tab.name) }}</span>
+									<span v-if="tab.badge" :class="BADGE_CLASS">
+										{{ formatMessage(tab.badge) }}
+									</span>
 								</span>
 								<RightArrowIcon
 									v-if="tab.href"
@@ -550,16 +553,12 @@ defineExpose({ show, hide, selectedTab, setTab })
 									class="size-4 shrink-0"
 									:class="railFadeClass(railExpanded)"
 								/>
-								<template v-if="tab.badge">
-									<span aria-hidden="true" :class="[BADGE_CLASS, railFadeClass(railExpanded)]">
-										{{ formatMessage(tab.badge) }}
-									</span>
-									<span
-										aria-hidden="true"
-										class="absolute left-[30px] top-2 size-2 rounded-full bg-brand"
-										:class="railFadeClass(!railExpanded)"
-									/>
-								</template>
+								<span
+									v-if="tab.badge"
+									aria-hidden="true"
+									class="absolute left-[30px] top-2 size-2 rounded-full bg-brand"
+									:class="railFadeClass(!railExpanded)"
+								/>
 							</component>
 						</template>
 					</nav>
@@ -600,9 +599,11 @@ defineExpose({ show, hide, selectedTab, setTab })
 										class="size-5 shrink-0 text-primary"
 										aria-hidden="true"
 									/>
-									<span class="min-w-0 flex-1 truncate">{{ formatMessage(tab.name) }}</span>
-									<span v-if="tab.badge" :class="BADGE_CLASS">
-										{{ formatMessage(tab.badge) }}
+									<span class="flex min-w-0 flex-1 items-center gap-2">
+										<span class="min-w-0 truncate">{{ formatMessage(tab.name) }}</span>
+										<span v-if="tab.badge" :class="BADGE_CLASS">
+											{{ formatMessage(tab.badge) }}
+										</span>
 									</span>
 									<ArrowUpRightIcon
 										v-if="tab.href"
@@ -645,15 +646,17 @@ defineExpose({ show, hide, selectedTab, setTab })
 								@click="!tab.href && setTab(index)"
 							>
 								<component :is="tab.icon" class="size-5 flex-shrink-0" />
-								<span
-									:ref="(element) => setTabLabelRef(index, element)"
-									v-tooltip="tabLabelTooltip(index, formatMessage(tab.name))"
-									class="min-w-0 flex-1 truncate"
-								>
-									{{ formatMessage(tab.name) }}
-								</span>
-								<span v-if="tab.badge" :class="BADGE_CLASS">
-									{{ formatMessage(tab.badge) }}
+								<span class="flex min-w-0 flex-1 items-center gap-2">
+									<span
+										:ref="(element) => setTabLabelRef(index, element)"
+										v-tooltip="tabLabelTooltip(index, formatMessage(tab.name))"
+										class="min-w-0 truncate"
+									>
+										{{ formatMessage(tab.name) }}
+									</span>
+									<span v-if="tab.badge" :class="BADGE_CLASS">
+										{{ formatMessage(tab.badge) }}
+									</span>
 								</span>
 								<RightArrowIcon v-if="tab.href" class="ml-auto size-4 shrink-0" />
 							</component>

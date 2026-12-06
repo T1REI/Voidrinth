@@ -182,19 +182,22 @@ const features = computed(() => [
 }
 
 .feature-icon-gradient {
-	background: linear-gradient(180deg, var(--color-green-800) 0%, var(--color-green-950) 100%);
-	opacity: 0.5;
+	background: linear-gradient(
+		180deg,
+		color-mix(in srgb, var(--color-brand) 24%, var(--surface-1)),
+		color-mix(in srgb, var(--color-brand) 12%, var(--surface-1))
+	);
 }
 
 .feature-icon-shade {
 	background: linear-gradient(
 		-14deg,
-		color-mix(in srgb, var(--color-green-950) 37%, transparent) 8%,
+		color-mix(in srgb, var(--surface-1) 37%, transparent) 8%,
 		transparent 86%
 	);
 }
 
 .feature-icon-glyph {
-	filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--color-green-950) 12%, transparent));
+	filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--surface-1) 12%, transparent));
 }
 </style>

@@ -8,7 +8,7 @@
 		>
 			<IconButton
 				type="quiet"
-				label="Minimize window"
+				:label="formatMessage(localized.minimize)"
 				class="relative before:absolute before:-inset-y-[9px] before:-inset-x-[6px] before:content-['']"
 				@click="getCurrentWindow().minimize()"
 			>
@@ -16,7 +16,7 @@
 			</IconButton>
 			<IconButton
 				type="quiet"
-				label="Toggle maximize window"
+				:label="formatMessage(localized.maximize)"
 				class="relative before:absolute before:-inset-y-[9px] before:-inset-x-[6px] before:content-['']"
 				@click="getCurrentWindow().toggleMaximize()"
 			>
@@ -25,7 +25,7 @@
 			</IconButton>
 			<IconButton
 				type="quiet"
-				label="Close window"
+				:label="formatMessage(localized.close)"
 				class="close-button relative before:absolute before:-inset-y-[9px] before:-left-[6px] before:-right-[9px] before:content-[''] hover:!bg-red focus-visible:!bg-red"
 				@click="handleClose"
 			>
@@ -37,7 +37,7 @@
 
 <script setup>
 import { MaximizeIcon, MinimizeIcon, RestoreIcon, XIcon } from '@modrinth/assets'
-import { IconButton } from '@modrinth/ui'
+import { defineMessages, IconButton, useVIntl } from '@modrinth/ui'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
@@ -111,6 +111,13 @@ const handleClose = async () => {
 	await saveWindowState(StateFlags.ALL)
 	await getCurrentWindow().close()
 }
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	minimize: { id: 'app.window.minimize', defaultMessage: 'Minimize window' },
+	maximize: { id: 'app.window.maximize', defaultMessage: 'Toggle maximize window' },
+	close: { id: 'app.window.close', defaultMessage: 'Close window' },
+})
 </script>
 <style scoped>
 .close-button:hover {

@@ -2,7 +2,8 @@ import type { App } from 'vue'
 import type { Router } from 'vue-router'
 
 export function setupErrorReporting(app: App, router: Router): void {
-	if (!import.meta.env.PROD) return
+	const dsn = import.meta.env.VITE_VOIDRINTH_SENTRY_DSN
+	if (!import.meta.env.PROD || !dsn) return
 
 	const previousHandler = app.config.errorHandler
 	let pending: Promise<typeof import('@sentry/vue')> | undefined
@@ -20,7 +21,7 @@ export function setupErrorReporting(app: App, router: Router): void {
 			app.config.errorHandler = previousHandler
 			sentry.init({
 				app,
-				dsn: 'https://9508775ee5034536bc70433f5f531dd4@o485889.ingest.us.sentry.io/4504579615227904',
+				dsn,
 				integrations: [sentry.browserTracingIntegration({ router })],
 				tracesSampleRate: 0.1,
 			})

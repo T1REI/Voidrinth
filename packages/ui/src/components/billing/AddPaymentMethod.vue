@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { createStripeElements } from '@modrinth/utils'
 import type { Stripe as StripsJs, StripeElements } from '@stripe/stripe-js'
 import { ref } from 'vue'
@@ -91,14 +92,24 @@ defineExpose({
 	reload,
 	submit,
 })
+
+const { formatMessage } = useVIntl()
+
+const detailMessages = defineMessages({
+	loading: { id: 'payment.add.loading', defaultMessage: 'Loading...' },
+	stripeError: {
+		id: 'payment.add.stripe-error',
+		defaultMessage: 'Error loading Stripe payment UI.',
+	},
+})
 </script>
 
 <template>
 	<div class="min-h-[16rem] flex flex-col gap-2 justify-center items-center">
 		<div v-show="elementsLoaded < 2">
 			<ModalLoadingIndicator :error="error">
-				Loading...
-				<template #error> Error loading Stripe payment UI. </template>
+				{{ formatMessage(detailMessages.loading) }}
+				<template #error> {{ formatMessage(detailMessages.stripeError) }} </template>
 			</ModalLoadingIndicator>
 		</div>
 		<div class="w-full">

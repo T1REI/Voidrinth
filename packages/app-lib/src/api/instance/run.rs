@@ -51,7 +51,7 @@ pub async fn run(
     .await?;
     ensure_launch_allowed(instance_id, &state).await?;
 
-    let default_account = Credentials::get_default_credential(&state.pool)
+    let default_account = Credentials::get_default_launch_account(&state.pool)
         .await?
         .ok_or(ErrorKind::NotLoggedIn)?;
 
@@ -228,7 +228,8 @@ async fn run_credentials(
         mc_set_options.push(("fullscreen".to_string(), "true".to_string()));
     }
 
-    if let Some(project_id) = server_play_project_id(&context.link)
+    if credentials.is_microsoft()
+        && let Some(project_id) = server_play_project_id(&context.link)
         && !project_id.trim().is_empty()
     {
         let server_id = uuid::Uuid::new_v4().to_string();
@@ -283,7 +284,9 @@ async fn run_credentials(
         QuickPlayType::Server(_) => "QuickPlayServer",
     };
 
-    crate::minecraft_skins::flush_pending_skin_change().await?;
+    if credentials.is_microsoft() {
+        crate::minecraft_skins::flush_pending_skin_change().await?;
+    }
     let process = crate::launcher::launch_minecraft(
         &java_args,
         &launch_env_args,

@@ -116,6 +116,7 @@ pub(crate) async fn relocate_tree(from: &Path, to: &Path) -> crate::Result<()> {
         &[(from.to_path_buf(), to.to_path_buf())],
         &HashSet::new(),
         &mut plan,
+        false,
     )
     .await?;
     copy_planned(&plan, to, &|_| {}).await
@@ -127,6 +128,7 @@ async fn plan_tree(
     mappings: &[(PathBuf, PathBuf)],
     skipped_paths: &HashSet<PathBuf>,
     plan: &mut MovePlan,
+    reject_external_links: bool,
 ) -> crate::Result<()> {
     let mut pending = vec![(from.to_path_buf(), to.to_path_buf())];
     while let Some((source, target)) = pending.pop() {
@@ -145,6 +147,14 @@ async fn plan_tree(
                     .join(&link),
             );
             let mapped = remap(&resolved, mappings);
+            if reject_external_links
+                && !mappings.iter().any(|(_, root)| mapped.starts_with(root))
+            {
+                bail!(ErrorKind::InputError(format!(
+                    "Cannot copy a link outside the Modrinth data directory: {}",
+                    source.display()
+                )));
+            }
             let link = relative_link(
                 &mapped,
                 target.parent().ok_or(ErrorKind::InputError(
@@ -189,6 +199,19 @@ async fn plan_tree(
         }
     }
     Ok(())
+}
+
+pub(super) async fn copy_import_roots(
+    mappings: &[(PathBuf, PathBuf)],
+    skipped: &HashSet<PathBuf>,
+    destination: &Path,
+) -> crate::Result<()> {
+    let mut plan = MovePlan::default();
+    for (from, to) in mappings {
+        plan_tree(from, to, mappings, skipped, &mut plan, true).await?;
+    }
+    ensure_move_space(destination, plan.required)?;
+    copy_planned(&plan, destination, &|_| {}).await
 }
 
 async fn copy_planned(
@@ -527,10 +550,10 @@ fn rewrite_value(value: &mut Value, mappings: &[(PathBuf, PathBuf)]) {
     }
 }
 
-async fn rewrite_database_paths(
+pub(super) async fn rewrite_database_paths(
     pool: &SqlitePool,
     mappings: &[(PathBuf, PathBuf)],
-    checkpoint: &str,
+    checkpoint: Option<&str>,
 ) -> crate::Result<()> {
     let java_versions = JavaVersion::get_all_registered(pool).await?;
     let instances = instance_rows::list_instances(pool).await?;
@@ -582,12 +605,14 @@ async fn rewrite_database_paths(
         .execute(&mut *tx)
         .await?;
     }
-    content_store::set_setting(
-        &mut *tx,
-        "store_directory_move_copied",
-        checkpoint,
-    )
-    .await?;
+    if let Some(checkpoint) = checkpoint {
+        content_store::set_setting(
+            &mut *tx,
+            "store_directory_move_copied",
+            checkpoint,
+        )
+        .await?;
+    }
     tx.commit().await?;
     Ok(())
 }
@@ -689,6 +714,7 @@ pub(crate) async fn move_app_directory(
             &mappings,
             &skipped_paths,
             &mut plan,
+            false,
         )
         .await?;
     }
@@ -738,7 +764,7 @@ pub(crate) async fn move_app_directory(
         );
     };
     copy_planned(&plan, &to, &on_progress).await?;
-    rewrite_database_paths(pool, &mappings, &checkpoint).await?;
+    rewrite_database_paths(pool, &mappings, Some(&checkpoint)).await?;
     tracing::info!(elapsed = ?started.elapsed(), "Copied app directory");
     Ok(())
 }
@@ -840,7 +866,7 @@ pub(crate) async fn cancel_move(pool: &SqlitePool) -> crate::Result<()> {
             .as_deref()
             == Some(checkpoint.as_str())
         {
-            rewrite_database_paths(pool, &mappings, "").await?;
+            rewrite_database_paths(pool, &mappings, Some("")).await?;
         }
         content_store::set_setting(pool, "store_directory_move", "").await?;
         content_store::set_setting(pool, "store_directory_move_copied", "")
@@ -912,6 +938,7 @@ mod tests {
             &[(from.to_path_buf(), to.to_path_buf())],
             &HashSet::new(),
             &mut plan,
+            false,
         )
         .await?;
         if let Some(protected) = protected {

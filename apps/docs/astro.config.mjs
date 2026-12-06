@@ -19,11 +19,6 @@ export default defineConfig({
 				mastodon: 'https://floss.social/@modrinth',
 				threads: 'https://threads.net/@modrinth',
 			},
-			logo: {
-				light: './src/assets/light-logo.svg',
-				dark: './src/assets/dark-logo.svg',
-				replacesTitle: true,
-			},
 			customCss: [
 				'@modrinth/assets/styles/variables.scss',
 				'@modrinth/assets/styles/inter.scss',

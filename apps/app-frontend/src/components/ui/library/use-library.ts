@@ -7,6 +7,7 @@ import dayjs from 'dayjs'
 import { computed, inject, type InjectionKey, provide, type Ref, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import { useAppEvent } from '@/composables/use-app-event'
 import type { InstanceCard } from '@/features/instances/use-instance-actions'
 import { useInstanceMenu } from '@/features/instances/use-instance-menu'
 import { useHiddenInstances } from '@/features/library/hidden-instances/use-hidden-instances'
@@ -302,16 +303,20 @@ function createLibraryState(instances: Ref<GameInstance[]>) {
 		() => new Map(orderedLibraryGroupIds.value.map((groupId, index) => [groupId, index])),
 	)
 
+	let groupRefresh = 0
 	const refreshGroups = async () => {
+		const revision = ++groupRefresh
 		try {
-			libraryGroups.value = await listInstanceGroups()
+			const groups = await listInstanceGroups()
+			if (revision === groupRefresh) libraryGroups.value = groups
 		} catch (error) {
-			handleError(toError(error))
+			if (revision === groupRefresh) handleError(toError(error))
 		} finally {
-			libraryGroupsLoaded.value = true
+			if (revision === groupRefresh) libraryGroupsLoaded.value = true
 		}
 	}
 
+	useAppEvent('instance_groups_changed', refreshGroups)
 	void refreshGroups()
 
 	const linkedProjectIds = computed(() =>

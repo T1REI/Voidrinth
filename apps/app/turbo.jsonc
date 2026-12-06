@@ -2,7 +2,7 @@
 	"$schema": "../../node_modules/turbo/schema.json",
 	"extends": ["//"],
 	"tasks": {
-		// Turborepo derives Cargo inputs for the `theseus_gui` crate, but not for the
+		// Turborepo derives Cargo inputs for the `voidrinth` crate, but not for the
 		// `@modrinth/app` pnpm package in this directory, whose scripts also compile it.
 		// The Cargo workspace files and sibling crates are hashed explicitly for those.
 		// The app-lib entries mirror the rerun-if-changed list in its build.rs
@@ -31,10 +31,10 @@
 		// Running Clippy and tests on a Tauri application requires
 		// the frontend to be built at least once first
 		"fix": {
-			"dependsOn": ["@modrinth/app-frontend#build"]
+			"dependsOn": ["@voidrinth/app-frontend#build"]
 		},
 		"lint": {
-			"dependsOn": ["@modrinth/app-frontend#build"],
+			"dependsOn": ["@voidrinth/app-frontend#build"],
 			"inputs": [
 				"$TURBO_DEFAULT$",
 				"$TURBO_ROOT$/Cargo.toml",
@@ -56,7 +56,7 @@
 			]
 		},
 		"test": {
-			"dependsOn": ["@modrinth/app-frontend#build"]
+			"dependsOn": ["@voidrinth/app-frontend#build"]
 		}
 	}
 }

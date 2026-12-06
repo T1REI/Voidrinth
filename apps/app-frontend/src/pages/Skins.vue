@@ -33,7 +33,8 @@ import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { handleSevereError } from '@/composables/use-error.js'
 import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
 import { deleteLegacySkinPreviewStorage } from '@/features/skins/legacy-preview-storage'
-import { check_reachable, get_default_user, login as login_flow, users } from '@/helpers/auth'
+import { check_reachable, get_default_user, login as login_flow } from '@/helpers/auth'
+import { type MinecraftAccount, listMinecraftAccounts } from '@/platform/app-lib/minecraft-accounts/commands'
 import { listenNativeDragDrop, type NativeDragDropEvent } from '@/helpers/native-drag-drop'
 import type { Cape, Skin, SkinTextureUrl } from '@/helpers/skins.ts'
 import {
@@ -229,7 +230,7 @@ const capes = ref<Cape[]>([])
 const offline = ref(!navigator.onLine)
 
 const minecraftAccounts = injectMinecraftAccounts()
-const currentUser = ref(undefined)
+const currentUser = ref<MinecraftAccount>()
 const currentUserId = ref<string | undefined>(undefined)
 
 const username = computed(() => currentUser.value?.profile?.name ?? undefined)
@@ -808,8 +809,10 @@ async function loadCurrentUser() {
 		const defaultId = await get_default_user()
 		currentUserId.value = defaultId
 
-		const allAccounts = await users()
-		currentUser.value = allAccounts.find((acc) => acc.profile.id === defaultId)
+		const allAccounts = await listMinecraftAccounts()
+		currentUser.value = allAccounts.find(
+			(account) => account.profile.id === defaultId && !account.offline && !account.ely_by,
+		)
 	} catch (e) {
 		handleError(e as Error)
 		currentUser.value = undefined

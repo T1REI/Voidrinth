@@ -1,5 +1,10 @@
 <template>
-	<NewModal ref="modal" header="Renaming backup" width="500px" @show="focusInput">
+	<NewModal
+		ref="modal"
+		:header="formatMessage(detailMessages.header)"
+		width="500px"
+		@show="focusInput"
+	>
 		<div class="flex flex-col gap-2">
 			<label for="backup-name-input">
 				<span class="text-lg font-semibold text-contrast"> Name </span>
@@ -15,8 +20,7 @@
 			<div v-if="nameExists" class="flex items-center gap-1">
 				<IssuesIcon class="hidden text-orange sm:block" />
 				<span class="text-sm text-orange">
-					You already have a backup named '<span class="font-semibold">{{ trimmedName }}</span
-					>'
+					{{ formatMessage(detailMessages.duplicate, { name: trimmedName }) }}
 				</span>
 			</div>
 		</div>
@@ -35,11 +39,11 @@
 				>
 					<template v-if="renameMutation.isPending.value">
 						<SpinnerIcon class="animate-spin" />
-						Renaming...
+						{{ formatMessage(detailMessages.progress) }}
 					</template>
 					<template v-else>
 						<SaveIcon />
-						Save changes
+						{{ formatMessage(detailMessages.save) }}
 					</template>
 				</Button>
 			</div>
@@ -48,6 +52,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import type { Archon } from '@modrinth/api-client'
 import { IssuesIcon, SaveIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
@@ -185,5 +190,15 @@ const renameBackup = () => {
 defineExpose({
 	show,
 	hide,
+})
+
+const detailMessages = defineMessages({
+	header: { id: 'server.backup.rename.header', defaultMessage: 'Renaming backup' },
+	progress: { id: 'server.backup.rename.progress', defaultMessage: 'Renaming...' },
+	save: { id: 'server.backup.rename.save', defaultMessage: 'Save changes' },
+	duplicate: {
+		id: 'server.backup.rename.duplicate',
+		defaultMessage: 'A backup named “{name}” already exists.',
+	},
 })
 </script>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import type { Archon, Labrinth } from '@modrinth/api-client'
 import {
 	EditIcon,
@@ -20,6 +21,7 @@ import { useVIntl } from '../../composables/i18n'
 import { getPriceForInterval, monthsInInterval } from '../../utils/product-utils'
 import { regionOverrides } from '../../utils/regions'
 import Checkbox from '../base/Checkbox.vue'
+import IntlFormatted from '../base/IntlFormatted.vue'
 import TagItem from '../base/TagItem.vue'
 import ModrinthServersIcon from '../servers/ModrinthServersIcon.vue'
 import ExpandableInvoiceTotal from './ExpandableInvoiceTotal.vue'
@@ -163,17 +165,66 @@ const locationSubtitle = computed(() =>
 	overrideTitle.value ? props.region.display_name : undefined,
 )
 
-const period = computed(() => {
-	if (interval.value === 'monthly') return 'month'
-	if (interval.value === 'quarterly') return '3 months'
-	if (interval.value === 'yearly') return 'year'
-	return '???'
-})
-
 function setInterval(newInterval: ServerBillingInterval) {
 	interval.value = newInterval
 	emit('reloadPaymentIntent')
 }
+
+const detailMessages = defineMessages({
+	period: {
+		id: 'servers.checkout.review.period',
+		defaultMessage:
+			'{interval, select, monthly {month} quarterly {3 months} yearly {year} other {billing period}}',
+	},
+	renewal: {
+		id: 'servers.checkout.review.renewal',
+		defaultMessage:
+			'Your subscription will renew at {price} plus applicable taxes {interval, select, monthly {every month} quarterly {every three months} yearly {every year} other {each billing period}}, at the end of the current billing interval, until you cancel. You can cancel anytime from your settings page.',
+	},
+	charge: {
+		id: 'servers.checkout.review.charge',
+		defaultMessage:
+			"You'll be charged <price></price> {interval, select, monthly {every month} quarterly {every three months} yearly {every year} other {each billing period}} starting today, until you cancel. You can cancel anytime from your settings page.",
+	},
+	monthly: { id: 'servers.checkout.review.monthly', defaultMessage: 'Pay monthly' },
+	quarterly: { id: 'servers.checkout.review.quarterly', defaultMessage: 'Pay quarterly' },
+	month: { id: 'servers.checkout.review.month', defaultMessage: '/ month' },
+	downgrade: {
+		id: 'servers.checkout.review.downgrade',
+		defaultMessage:
+			'No payment required. Your downgrade will apply at the end of the current billing period.',
+	},
+	usingNew: { id: 'servers.checkout.review.using-new', defaultMessage: 'Using new payment method' },
+	noMethod: {
+		id: 'servers.checkout.review.no-method',
+		defaultMessage: 'No payment method selected',
+	},
+	selectMethod: {
+		id: 'servers.checkout.review.select-method',
+		defaultMessage: 'Select payment method',
+	},
+	change: { id: 'servers.checkout.review.change', defaultMessage: 'Change' },
+	proration: {
+		id: 'servers.checkout.review.proration',
+		defaultMessage:
+			'Today, you will be charged a prorated amount for the remainder of your current billing cycle.',
+	},
+	subscribe: {
+		id: 'servers.checkout.review.subscribe',
+		defaultMessage: 'By clicking "Subscribe", you are purchasing a recurring subscription.',
+	},
+	eulaPrefix: {
+		id: 'servers.checkout.review.eula-prefix',
+		defaultMessage: 'I acknowledge that I have read and agree to the',
+	},
+	eulaDescription: {
+		id: 'servers.checkout.review.eula-description',
+		defaultMessage: 'I acknowledge that I have read and agree to the Minecraft EULA',
+	},
+	eula: { id: 'servers.checkout.review.eula', defaultMessage: 'Minecraft EULA' },
+})
+
+const period = computed(() => formatMessage(detailMessages.period, { interval: interval.value }))
 </script>
 
 <template>
@@ -229,11 +280,14 @@ function setInterval(newInterval: ServerBillingInterval) {
 			<RadioButtonCheckedIcon v-if="interval === 'monthly'" class="size-6 text-brand" />
 			<RadioButtonIcon v-else class="size-6 text-secondary" />
 			<div class="flex flex-col items-start gap-1 font-medium text-primary">
-				<span class="flex items-center gap-1" :class="{ 'text-contrast': interval === 'monthly' }"
-					>Pay monthly</span
+				<span
+					class="flex items-center gap-1"
+					:class="{ 'text-contrast': interval === 'monthly' }"
+					>{{ formatMessage(detailMessages.monthly) }}</span
 				>
 				<span class="text-sm text-secondary flex items-center gap-1"
-					>{{ formatPrice(monthlyPrice, currency, true) }} / month</span
+					>{{ formatPrice(monthlyPrice, currency, true) }}
+					{{ formatMessage(detailMessages.month) }}</span
 				>
 			</div>
 		</button>
@@ -250,14 +304,14 @@ function setInterval(newInterval: ServerBillingInterval) {
 			<RadioButtonIcon v-else class="size-6 text-secondary" />
 			<div class="flex flex-col items-start gap-1 font-medium text-primary">
 				<span class="flex items-center gap-1" :class="{ 'text-contrast': interval === 'quarterly' }"
-					>Pay quarterly
+					>{{ formatMessage(detailMessages.quarterly) }}
 					<span class="text-xs font-bold text-brand px-1.5 py-0.5 rounded-full bg-brand-highlight"
 						>{{ interval === 'quarterly' ? 'Saving' : 'Save' }} 16%</span
 					></span
 				>
 				<span class="text-sm text-secondary flex items-center gap-1">
-					{{ formatPrice((quarterlyPrice ?? 0) / monthsInInterval['quarterly'], currency, true) }} /
-					month
+					{{ formatPrice((quarterlyPrice ?? 0) / monthsInInterval.quarterly, currency, true) }}
+					{{ formatMessage(detailMessages.month) }}
 				</span>
 			</div>
 		</button>
@@ -291,7 +345,7 @@ function setInterval(newInterval: ServerBillingInterval) {
 			/>
 		</template>
 		<div v-else class="p-4 rounded-2xl bg-surface-2 text-sm text-secondary leading-relaxed">
-			No payment required. Your downgrade will apply at the end of the current billing period.
+			{{ formatMessage(detailMessages.downgrade) }}
 		</div>
 	</div>
 	<div
@@ -304,52 +358,56 @@ function setInterval(newInterval: ServerBillingInterval) {
 		<template v-else>
 			<div v-if="hasPaymentMethod" class="flex items-center gap-2 text-secondary">
 				<RadioButtonCheckedIcon class="text-brand" />
-				Using new payment method
+				{{ formatMessage(detailMessages.usingNew) }}
 			</div>
 			<div v-else class="flex items-center gap-2 text-red">
 				<XIcon />
-				No payment method selected
+				{{ formatMessage(detailMessages.noMethod) }}
 			</div>
 		</template>
 		<Button type="quiet" size="xs" class="ml-auto !h-6" @click="emit('changePaymentMethod')">
-			<template v-if="selectedPaymentMethod || hasPaymentMethod"> <EditIcon /> Change </template>
-			<template v-else> Select payment method <RightArrowIcon /> </template>
+			<template v-if="selectedPaymentMethod || hasPaymentMethod">
+				<EditIcon /> {{ formatMessage(detailMessages.change) }}
+			</template>
+			<template v-else>
+				{{ formatMessage(detailMessages.selectMethod) }} <RightArrowIcon />
+			</template>
 		</Button>
 	</div>
 	<p v-if="!noPaymentRequired" class="m-0 mt-4 text-sm text-secondary">
 		<template v-if="isUpgrade && (total ?? 0) > 0">
-			Today, you will be charged a prorated amount for the remainder of your current billing cycle.
+			{{ formatMessage(detailMessages.proration) }}
 			<br />
-			Your subscription will renew at
-			{{ formatPrice(selectedPlanPriceForInterval, currency) }} / {{ period }} plus applicable taxes
-			at the end of your current billing interval, until you cancel. You can cancel anytime from
-			your settings page.
+			{{
+				formatMessage(detailMessages.renewal, {
+					price: formatPrice(selectedPlanPriceForInterval, currency),
+					interval,
+				})
+			}}
 		</template>
 		<template v-else>
-			You'll be charged
-			<SpinnerIcon v-if="loading" class="animate-spin relative top-0.5 mx-2" /><template v-else>{{
-				formatPrice(total, currency)
-			}}</template>
-			every {{ period }} starting today, until you cancel. You can cancel anytime from your settings
-			page.
+			<IntlFormatted :message-id="detailMessages.charge" :values="{ interval }">
+				<template #price>
+					<SpinnerIcon v-if="loading" class="animate-spin relative top-0.5 mx-2" />
+					<template v-else>{{ formatPrice(total, currency) }}</template>
+				</template>
+			</IntlFormatted>
 		</template>
 		<br />
-		<span class="font-semibold"
-			>By clicking "Subscribe", you are purchasing a recurring subscription.</span
-		>
+		<span class="font-semibold">{{ formatMessage(detailMessages.subscribe) }}</span>
 		<br />
 	</p>
 	<div v-if="!noPaymentRequired" class="mt-2 flex items-center gap-1 text-sm">
 		<Checkbox
 			v-model="acceptedEula"
-			label="I acknowledge that I have read and agree to the"
-			description="I acknowledge that I have read and agree to the Minecraft EULA"
+			:label="formatMessage(detailMessages.eulaPrefix)"
+			:description="formatMessage(detailMessages.eulaDescription)"
 		/>
 		<a
 			href="https://www.minecraft.net/en-us/eula"
 			target="_blank"
 			class="text-brand underline hover:brightness-[--hover-brightness]"
-			>Minecraft EULA<ExternalIcon class="size-3 shrink-0 ml-0.5 mb-0.5"
+			>{{ formatMessage(detailMessages.eula) }}<ExternalIcon class="size-3 shrink-0 ml-0.5 mb-0.5"
 		/></a>
 	</div>
 </template>

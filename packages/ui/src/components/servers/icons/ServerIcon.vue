@@ -2,25 +2,30 @@
 	<div
 		class="relative flex size-16 shrink-0 overflow-hidden rounded-2xl border-[1px] border-solid border-button-border bg-button-bg shadow-sm"
 	>
-		<GeneratedIcon v-if="config" :config="config" alt="Server Icon" class="size-full" />
+		<GeneratedIcon
+			v-if="config"
+			:config="config"
+			:alt="formatMessage(surfaceMessages.serverIcon)"
+			class="size-full"
+		/>
 		<template v-else-if="hasMounted">
 			<img
 				v-if="cachedImage"
 				class="h-full w-full select-none object-fill"
-				alt="Server Icon"
+				:alt="formatMessage(surfaceMessages.serverIcon)"
 				:src="cachedImage"
 			/>
 			<img
 				v-else
 				class="h-full w-full select-none object-fill"
-				alt="Server Icon"
+				:alt="formatMessage(surfaceMessages.serverIcon)"
 				:src="MinecraftServerIcon"
 			/>
 		</template>
 		<img
 			v-else
 			class="h-full w-full select-none object-fill"
-			alt="Server Icon"
+			:alt="formatMessage(surfaceMessages.serverIcon)"
 			:src="MinecraftServerIcon"
 		/>
 		<div v-if="disabled" class="absolute inset-0 bg-surface-1 opacity-50" />
@@ -28,6 +33,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { MinecraftServerIcon } from '@modrinth/assets'
 import { onMounted, ref } from 'vue'
 
@@ -48,4 +54,9 @@ const props = defineProps<{
 }>()
 
 const { src: cachedImage } = useCachedIcon(() => props.image)
+
+const { formatMessage } = useVIntl()
+const surfaceMessages = defineMessages({
+	serverIcon: { id: 'server.icon.server-icon', defaultMessage: 'Server Icon' },
+})
 </script>

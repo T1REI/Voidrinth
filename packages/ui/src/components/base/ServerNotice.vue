@@ -3,7 +3,8 @@
 		v-if="level === 'survey'"
 		class="flex items-center gap-2 border-2 border-solid border-brand-purple bg-bg-purple p-4 rounded-2xl"
 	>
-		<span class="text-contrast font-bold">Survey ID:</span> <CopyCode :text="message" />
+		<span class="text-contrast font-bold">{{ formatMessage(surfaceMessages.surveyId) }}</span>
+		<CopyCode :text="message" />
 	</div>
 	<Admonition v-else :type="NOTICE_TYPE[level]">
 		<template #header>
@@ -100,6 +101,10 @@ const NOTICE_TYPE_BTN: Record<string, 'blue' | 'orange' | 'red'> = {
 }
 
 const heading = computed(() => NOTICE_HEADINGS[props.level] ?? messages.info)
+
+const surfaceMessages = defineMessages({
+	surveyId: { id: 'server-notice.survey-id', defaultMessage: 'Survey ID:' },
+})
 </script>
 <style scoped lang="scss">
 .markdown-body > *:first-child {

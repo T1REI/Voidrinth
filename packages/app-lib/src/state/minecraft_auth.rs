@@ -328,6 +328,8 @@ pub async fn login_finish(
         expires: oauth_token.date
             + Duration::seconds(oauth_token.value.expires_in as i64),
         active: true,
+        offline: false,
+        ely_by: false,
     };
 
     // During login, we need to fetch the online profile at least once to get the
@@ -350,6 +352,8 @@ pub async fn login_finish(
     Ok(credentials)
 }
 
+pub(crate) mod ely_by;
+
 #[derive(Deserialize, Debug)]
 pub struct Credentials {
     /// The offline profile of the user these credentials are for.
@@ -363,6 +367,22 @@ pub struct Credentials {
     pub refresh_token: String,
     pub expires: DateTime<Utc>,
     pub active: bool,
+    #[serde(default)]
+    pub offline: bool,
+    #[serde(default)]
+    pub ely_by: bool,
+}
+
+#[derive(sqlx::FromRow)]
+struct AccountRow {
+    uuid: String,
+    active: i64,
+    username: String,
+    access_token: String,
+    refresh_token: String,
+    expires: i64,
+    offline: i64,
+    ely_by: i64,
 }
 
 /// An entry in the player profile cache, keyed by player UUID.
@@ -418,6 +438,75 @@ impl OnlineProfileCacheIntent {
 }
 
 impl Credentials {
+    pub fn is_microsoft(&self) -> bool {
+        !self.offline && !self.ely_by
+    }
+
+    pub async fn create_offline(
+        name: &str,
+        pool: &sqlx::SqlitePool,
+    ) -> crate::Result<Option<Uuid>> {
+        if !(3..=16).contains(&name.len())
+            || !name.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+        {
+            return Err(ErrorKind::InputError(
+                "Minecraft names must contain 3 to 16 ASCII letters, digits, or underscores".to_owned(),
+            ).into());
+        }
+
+        // Minecraft derives local player IDs from the exact spelling of the name.
+        let id = uuid::Builder::from_md5_bytes(
+            md5::compute(format!("OfflinePlayer:{name}")).0,
+        )
+        .into_uuid();
+        let uuid = id.to_string();
+        let mut transaction = pool.begin().await?;
+        let inserted = sqlx::query!(
+            "
+            INSERT INTO minecraft_users (uuid, active, username, access_token, refresh_token, expires, offline)
+            VALUES ($1, FALSE, $2, '', '', 0, TRUE)
+            ON CONFLICT DO NOTHING
+            ",
+            uuid,
+            name,
+        )
+        .execute(&mut *transaction)
+        .await?;
+
+        if inserted.rows_affected() == 0 {
+            return Ok(None);
+        }
+
+        Self::activate(id, &mut *transaction).await?;
+        transaction.commit().await?;
+        Ok(Some(id))
+    }
+
+    pub async fn activate(
+        id: Uuid,
+        exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
+    ) -> crate::Result<()> {
+        let uuid = id.to_string();
+        let updated = sqlx::query!(
+            "
+            UPDATE minecraft_users
+            SET active = (uuid = $1)
+            WHERE (active = TRUE OR uuid = $1)
+              AND EXISTS (SELECT 1 FROM minecraft_users WHERE uuid = $1)
+            ",
+            uuid,
+        )
+        .execute(exec)
+        .await?;
+        if updated.rows_affected() == 0 {
+            return Err(ErrorKind::InputError(
+                "Minecraft account not found".into(),
+            )
+            .into());
+        }
+        Ok(())
+    }
+
     /// Refreshes the authentication tokens for this user if they are expired, or
     /// very close to expiration.
     async fn refresh(
@@ -427,7 +516,7 @@ impl Credentials {
         // Use a margin of 5 minutes to give e.g. Minecraft and potentially
         // other operations that depend on a fresh token 5 minutes to complete
         // from now, and deal with some classes of clock skew
-        if self.expires > Utc::now() + Duration::minutes(5) {
+        if self.offline || self.expires > Utc::now() + Duration::minutes(5) {
             return Ok(());
         }
 
@@ -463,7 +552,23 @@ impl Credentials {
         self.expires = oauth_token.date
             + Duration::seconds(oauth_token.value.expires_in as i64);
 
-        self.upsert(exec).await?;
+        let profile = self.maybe_online_profile().await;
+        let uuid = profile.id.to_string();
+        let expires = self.expires.timestamp();
+        sqlx::query!(
+            "
+            UPDATE minecraft_users
+            SET username = $1, access_token = $2, refresh_token = $3, expires = $4
+            WHERE uuid = $5 AND offline = FALSE
+            ",
+            profile.name,
+            self.access_token,
+            self.refresh_token,
+            expires,
+            uuid,
+        )
+        .execute(exec)
+        .await?;
 
         Ok(())
     }
@@ -504,6 +609,9 @@ impl Credentials {
         &self,
         cache_intent: OnlineProfileCacheIntent,
     ) -> Option<Arc<MinecraftProfile>> {
+        if !self.is_microsoft() {
+            return None;
+        }
         let max_age = cache_intent.max_age();
         let stale_profile = {
             let mut profile_cache = PROFILE_CACHE.lock().await;
@@ -620,9 +728,27 @@ impl Credentials {
     pub async fn get_default_credential(
         exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
     ) -> crate::Result<Option<Credentials>> {
+        if !Self::get_active(exec)
+            .await?
+            .is_some_and(|account| account.is_microsoft())
+        {
+            return Ok(None);
+        }
+        Ok(Self::get_default_launch_account(exec)
+            .await?
+            .filter(Self::is_microsoft))
+    }
+
+    pub async fn get_default_launch_account(
+        exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
+    ) -> crate::Result<Option<Self>> {
         let credentials = Self::get_active(exec).await?;
 
         if let Some(mut creds) = credentials {
+            if creds.ely_by {
+                ely_by::refresh_selected(&mut creds, exec).await?;
+                return Ok(Some(creds));
+            }
             let res = creds.refresh(exec).await;
 
             match res {
@@ -644,11 +770,12 @@ impl Credentials {
                     {
                         Self::remove(creds.offline_profile.id, exec).await?;
 
-                        if let Some((_, mut user)) =
-                            Self::get_all(exec).await?.into_iter().next()
+                        if let Some((id, _)) = Self::get_all(exec)
+                            .await?
+                            .into_iter()
+                            .min_by_key(|(id, _)| *id)
                         {
-                            user.active = true;
-                            user.upsert(exec).await?;
+                            Self::activate(id, exec).await?;
                         }
 
                         return Ok(None);
@@ -662,25 +789,20 @@ impl Credentials {
         }
     }
 
-    /// Fetches the currently selected credentials from the database, attempting
-    /// to refresh them if they are expired.
+    /// Fetches the selected account without contacting authentication services.
     pub async fn get_active(
         exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
     ) -> crate::Result<Option<Self>> {
-        let res = sqlx::query!(
-            "
-            SELECT
-                uuid, active, username, access_token, refresh_token, expires
-            FROM minecraft_users
-            WHERE active = TRUE
-            "
+        let res = sqlx::query_as::<_, AccountRow>(
+            "SELECT uuid, active, username, access_token, refresh_token, expires, offline, ely_by
+             FROM minecraft_users WHERE active = TRUE",
         )
         .fetch_optional(exec)
         .await?;
 
         Ok(match res {
             Some(x) => {
-                let mut credentials = Self {
+                let credentials = Self {
                     offline_profile: MinecraftProfile {
                         id: Uuid::parse_str(&x.uuid).unwrap_or_default(),
                         name: x.username,
@@ -693,8 +815,9 @@ impl Credentials {
                         .single()
                         .unwrap_or_else(Utc::now),
                     active: x.active == 1,
+                    offline: x.offline != 0,
+                    ely_by: x.ely_by != 0,
                 };
-                credentials.refresh(exec).await.ok();
                 Some(credentials)
             }
             None => None,
@@ -702,19 +825,16 @@ impl Credentials {
     }
 
     pub async fn get_all(
-        exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
+        exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
     ) -> crate::Result<DashMap<Uuid, Self>> {
-        let res = sqlx::query!(
-            "
-            SELECT
-                uuid, active, username, access_token, refresh_token, expires
-            FROM minecraft_users
-            "
+        let res = sqlx::query_as::<_, AccountRow>(
+            "SELECT uuid, active, username, access_token, refresh_token, expires, offline, ely_by
+             FROM minecraft_users",
         )
         .fetch(exec)
         .try_fold(DashMap::new(), |acc, x| {
             let uuid = Uuid::parse_str(&x.uuid).unwrap_or_default();
-            let mut credentials = Self {
+            let credentials = Self {
                 offline_profile: MinecraftProfile {
                     id: uuid,
                     name: x.username,
@@ -727,10 +847,11 @@ impl Credentials {
                     .single()
                     .unwrap_or_else(Utc::now),
                 active: x.active == 1,
+                offline: x.offline != 0,
+                    ely_by: x.ely_by != 0,
             };
 
             async move {
-                credentials.refresh(exec).await.ok();
                 acc.insert(uuid, credentials);
 
                 Ok(acc)
@@ -748,6 +869,19 @@ impl Credentials {
         let profile = self.maybe_online_profile().await;
         let expires = self.expires.timestamp();
         let uuid = profile.id.as_hyphenated().to_string();
+
+        let existing_ely: Option<bool> = sqlx::query_scalar(
+            "SELECT ely_by FROM minecraft_users WHERE uuid = ?1",
+        )
+        .bind(&uuid)
+        .fetch_optional(exec)
+        .await?;
+        if existing_ely == Some(true) {
+            return Err(ErrorKind::InputError(
+                "This UUID belongs to an Ely.by account.".into(),
+            )
+            .into());
+        }
 
         if self.active {
             sqlx::query!(
@@ -812,6 +946,9 @@ impl Serialize for Credentials {
         // consumption, transparently handling all the possible Tokio runtime states the current
         // thread may be in the most efficient way
         let profile = match Handle::try_current().ok() {
+            _ if !self.is_microsoft() => {
+                MaybeOnlineMinecraftProfile::Offline(&self.offline_profile)
+            }
             Some(runtime)
                 if runtime.runtime_flavor() == RuntimeFlavor::CurrentThread =>
             {
@@ -833,12 +970,14 @@ impl Serialize for Credentials {
                 ),
         };
 
-        let mut ser = serializer.serialize_struct("Credentials", 5)?;
+        let mut ser = serializer.serialize_struct("Credentials", 7)?;
         ser.serialize_field("profile", &*profile)?;
         ser.serialize_field("access_token", &self.access_token)?;
         ser.serialize_field("refresh_token", &self.refresh_token)?;
         ser.serialize_field("expires", &self.expires)?;
         ser.serialize_field("active", &self.active)?;
+        ser.serialize_field("offline", &self.offline)?;
+        ser.serialize_field("ely_by", &self.ely_by)?;
         ser.end()
     }
 }

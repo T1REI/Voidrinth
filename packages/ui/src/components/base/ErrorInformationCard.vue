@@ -69,13 +69,14 @@
 			<Button v-if="errorDetails" size="xl" class="flex-1" @click="copyErrorInformation">
 				<CopyIcon v-if="!infoCopied" class="size-4" />
 				<CheckIcon v-else class="size-4" />
-				Copy Information
+				{{ formatMessage(localized.copy) }}
 			</Button>
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { CheckIcon, CopyIcon } from '@modrinth/assets'
 import type { Component } from 'vue'
 import { ref } from 'vue'
@@ -118,4 +119,9 @@ const copyErrorInformation = async () => {
 		infoCopied.value = false
 	}, 2000)
 }
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	copy: { id: 'error-information.copy', defaultMessage: 'Copy Information' },
+})
 </script>

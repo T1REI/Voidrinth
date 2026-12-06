@@ -21,7 +21,7 @@
 			<div class="flex flex-wrap gap-1">
 				<template v-if="noModpackLoader">
 					<TagItem class="border !border-solid border-surface-5 hover:no-underline">
-						No mod loader
+						{{ formatMessage(localized.noModLoader) }}
 					</TagItem>
 				</template>
 				<template v-else>
@@ -88,13 +88,14 @@
 					"
 				>
 					<MonitorSmartphoneIcon aria-hidden="true" />
-					Client and server
+					{{ formatMessage(localized.clientAndServer) }}
 				</TagItem>
 			</div>
 		</section>
 	</div>
 </template>
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import type { Labrinth } from '@modrinth/api-client'
 import {
 	ClientIcon,
@@ -155,4 +156,12 @@ const showEnvironments = computed(
 )
 
 const messages = projectCompatibilityMessages
+
+const localized = defineMessages({
+	noModLoader: { id: 'project.compatibility.no-mod-loader', defaultMessage: 'No mod loader' },
+	clientAndServer: {
+		id: 'project.compatibility.client-and-server',
+		defaultMessage: 'Client and server',
+	},
+})
 </script>

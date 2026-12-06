@@ -26,7 +26,10 @@ use uuid::Uuid;
 
 use super::MinecraftProfile;
 
-pub async fn migrate_legacy_data<'a, E>(exec: E) -> crate::Result<()>
+pub async fn migrate_legacy_data<'a, E>(
+    exec: E,
+    old_launcher_root: PathBuf,
+) -> crate::Result<()>
 where
     E: sqlx::Executor<'a, Database = sqlx::Sqlite> + Copy,
 {
@@ -36,9 +39,6 @@ where
         return Ok(());
     };
 
-    let Some(old_launcher_root) = default_settings_dir() else {
-        return Ok(());
-    };
     let old_launcher_root_str = old_launcher_root.to_string_lossy().to_string();
 
     let io_semaphore = IoSemaphore(Semaphore::new(10));
@@ -134,6 +134,8 @@ where
                     expires: legacy_credentials.expires,
                     active: minecraft_auth.default_user == Some(uuid)
                         || minecraft_users_len == 1,
+                    offline: false,
+                    ely_by: false,
                 }
                 .upsert(exec)
                 .await?;
@@ -693,12 +695,8 @@ struct LegacySettings {
     pub opt_out_analytics: bool,
     #[serde(default)]
     pub advanced_rendering: bool,
-    #[serde(default = "default_settings_dir")]
+    #[serde(default)]
     pub loaded_config_dir: Option<PathBuf>,
-}
-
-fn default_settings_dir() -> Option<PathBuf> {
-    Some(dirs::config_dir()?.join("com.modrinth.theseus"))
 }
 
 #[derive(Debug, Clone, Copy, Deserialize)]

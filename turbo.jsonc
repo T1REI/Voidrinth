@@ -25,6 +25,8 @@
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": [".nuxt/**", "dist/**", ".output/**"],
 			"env": [
+				"TAURI_ENV_PLATFORM",
+				"TAURI_ENV_DEBUG",
 				"NODE_ENV",
 				"SITE_URL",
 				"BASE_URL",
@@ -111,7 +113,7 @@
 		},
 		"fix": {},
 		"modrinth-rust#lint": {
-			"dependsOn": ["@modrinth/app-frontend#build"],
+			"dependsOn": ["@voidrinth/app-frontend#build"],
 			"command": ["cargo", "clippy", "--all-targets", "--locked"],
 			"env": [
 				"DATABASE_URL",
@@ -125,7 +127,7 @@
 			"passThroughEnv": ["SCCACHE_*", "RUSTC_WRAPPER", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"]
 		},
 		"modrinth-rust#test": {
-			"dependsOn": ["@modrinth/app-frontend#build"],
+			"dependsOn": ["@voidrinth/app-frontend#build"],
 			"command": ["cargo", "nextest", "run", "--all-targets", "--no-fail-fast", "--locked"],
 			"env": [
 				"SQLX_OFFLINE",
@@ -140,7 +142,7 @@
 			"passThroughEnv": ["SCCACHE_*", "RUSTC_WRAPPER", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"]
 		},
 		"modrinth-rust#fix": {
-			"dependsOn": ["@modrinth/app#fix"],
+			"dependsOn": ["@voidrinth/app#fix"],
 			"command": [
 				"cargo",
 				"clippy",

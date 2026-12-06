@@ -71,6 +71,7 @@ export async function setLocale(requestedLocale: string): Promise<void> {
 	if (request !== localeRequest) return
 	const previous = i18n.global.locale.value
 	i18n.global.locale.value = locale
+	document.documentElement.lang = locale
 	if (previous !== locale && previous !== 'en-US') {
 		i18n.global.setLocaleMessage(previous, {})
 	}

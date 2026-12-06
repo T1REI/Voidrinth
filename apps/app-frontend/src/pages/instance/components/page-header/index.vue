@@ -17,7 +17,7 @@
 			<PageHeaderBadgeItem
 				v-if="instance.launch_blocked"
 				:icon="LockIcon"
-				aria-label="Locked instance information"
+				:aria-label="formatMessage(localized.lockedInfo)"
 				class="!border-orange !bg-highlight-orange !text-orange"
 			>
 				Locked
@@ -25,7 +25,7 @@
 			<PageHeaderBadgeItem
 				v-else
 				:tooltip="sharedInstanceTooltip"
-				aria-label="Shared instance information"
+				:aria-label="formatMessage(localized.sharedInfo)"
 				class="!border-blue !bg-highlight-blue !text-blue"
 			>
 				Shared
@@ -49,14 +49,14 @@
 				<PageHeaderMetadataItem
 					:icon="TagIcon"
 					:icon-props="{ tag: loaderDisplayName, enforceType: 'loader' }"
-					tooltip="Mod loader and Minecraft version"
+					:tooltip="formatMessage(localized.loaderAndVersion)"
 				>
 					{{ loaderLabel }}
 				</PageHeaderMetadataItem>
 				<PageHeaderMetadataItem
 					v-if="showInstancePlayTime && playtimeLabel"
 					:icon="TimerIcon"
-					tooltip="Total playtime"
+					:tooltip="formatMessage(localized.totalPlaytime)"
 				>
 					{{ playtimeLabel }}
 				</PageHeaderMetadataItem>
@@ -66,7 +66,11 @@
 					:date="instance.last_played"
 					:label="formatMessage(messages.lastPlayed)"
 				/>
-				<PageHeaderMetadataItem v-else :icon="ClockIcon" tooltip="Last played">
+				<PageHeaderMetadataItem
+					v-else
+					:icon="ClockIcon"
+					:tooltip="formatMessage(localized.lastPlayed)"
+				>
 					{{ formatMessage(messages.neverPlayed) }}
 				</PageHeaderMetadataItem>
 			</PageHeaderMetadata>
@@ -427,5 +431,22 @@ const moreActions = computed<ButtonMenuOption[]>(() => {
 	}
 
 	return actions
+})
+
+const localized = defineMessages({
+	lockedInfo: {
+		id: 'app.instance.header.locked-info',
+		defaultMessage: 'Locked instance information',
+	},
+	sharedInfo: {
+		id: 'app.instance.header.shared-info',
+		defaultMessage: 'Shared instance information',
+	},
+	loaderAndVersion: {
+		id: 'app.instance.header.loader-and-version',
+		defaultMessage: 'Mod loader and Minecraft version',
+	},
+	totalPlaytime: { id: 'app.instance.header.total-playtime', defaultMessage: 'Total playtime' },
+	lastPlayed: { id: 'app.instance.header.last-played', defaultMessage: 'Last played' },
 })
 </script>

@@ -51,12 +51,18 @@ pub(super) struct Session {
 
 pub(super) fn prepare_session(
     uuid: Uuid,
-    access_token: String,
+    access_token: Option<&str>,
     sandboxed: bool,
 ) -> Session {
+    let Some(access_token) = access_token else {
+        return Session {
+            access_token: "0".to_owned(),
+            child: None,
+        };
+    };
     if !sandboxed {
         return Session {
-            access_token,
+            access_token: access_token.to_owned(),
             child: None,
         };
     }

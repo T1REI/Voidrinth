@@ -131,6 +131,15 @@
   "app.action-bar.view-logs": {
     "message": "Посмотреть журнал"
   },
+  "app.add-content.from-file": {
+    "message": "Добавить из файла"
+  },
+  "app.add-content.install": {
+    "message": "Установить контент"
+  },
+  "app.add-content.more-options": {
+    "message": "Другие действия"
+  },
   "app.ads-consent.accept": {
     "message": "Принять всё"
   },
@@ -165,7 +174,7 @@
     "message": "Без имени над скином"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Сворачивать Modrinth App при запуске Minecraft."
+    "message": "Сворачивать Voidrinth при запуске Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Сворачивание приложения"
@@ -222,7 +231,7 @@
     "message": "Скрытые сборки"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Выводить Modrinth App на передний план при закрытии игры."
+    "message": "Выводить Voidrinth на передний план при закрытии игры."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Возврат фокуса при закрытии Minecraft"
@@ -416,6 +425,102 @@
   "app.error.copied-debug-info": {
     "message": "Скопировано"
   },
+  "app.error.details.auth-title": {
+    "message": "Не удалось войти в Minecraft"
+  },
+  "app.error.details.check-connection": {
+    "message": "Проверьте подключение к интернету и перезапустите лаунчер."
+  },
+  "app.error.details.close": {
+    "message": "Закрыть"
+  },
+  "app.error.details.connection-help": {
+    "message": "Voidrinth не удалось подключиться к Microsoft. Проверьте подключение и повторите попытку. Если ошибка останется, следуйте инструкциям из <link>статьи поддержки</link>."
+  },
+  "app.error.details.connection-refused": {
+    "message": "Сервер Microsoft, Xbox или Minecraft отклонил подключение. Возможно, его блокирует файл hosts. Как это исправить, описано в <link>статье поддержки</link>."
+  },
+  "app.error.details.debug-info": {
+    "message": "Диагностические данные"
+  },
+  "app.error.details.directory-cancel": {
+    "message": "Отменить перенос"
+  },
+  "app.error.details.directory-move-help": {
+    "message": "Voidrinth не удалось перенести данные в выбранную папку. Обратитесь в поддержку или отмените перенос."
+  },
+  "app.error.details.directory-permissions": {
+    "message": "Измените права доступа к папке"
+  },
+  "app.error.details.directory-permissions-help": {
+    "message": "Voidrinth не может записывать файлы в выбранную папку. Измените права доступа и повторите попытку или отмените перенос."
+  },
+  "app.error.details.directory-retry": {
+    "message": "Повторить перенос"
+  },
+  "app.error.details.disk-space": {
+    "message": "Не хватает места на диске"
+  },
+  "app.error.details.disk-space-help": {
+    "message": "На выбранном диске недостаточно места. Освободите место и повторите попытку или отмените перенос."
+  },
+  "app.error.details.game-pass": {
+    "message": "Играете через PC Game Pass, переходите с Bedrock или только что купили игру?"
+  },
+  "app.error.details.get-support": {
+    "message": "Обратиться в поддержку"
+  },
+  "app.error.details.loader-title": {
+    "message": "Не выбран загрузчик модов"
+  },
+  "app.error.details.loading-help": {
+    "message": "Voidrinth не удалось запустить. Возможно, отсутствуют или повреждены файлы лаунчера."
+  },
+  "app.error.details.missing-loader": {
+    "message": "Voidrinth не нашёл версию загрузчика для этой сборки."
+  },
+  "app.error.details.move-title": {
+    "message": "Не удалось сменить папку лаунчера"
+  },
+  "app.error.details.network-title": {
+    "message": "Проблемы с сетью"
+  },
+  "app.error.details.official-launcher": {
+    "message": "Сначала войдите через <link>официальный лаунчер Minecraft</link>, затем повторите вход здесь."
+  },
+  "app.error.details.other-account": {
+    "message": "Попробуйте другой аккаунт Microsoft"
+  },
+  "app.error.details.other-account-help": {
+    "message": "Проверьте, в тот ли аккаунт вы вошли. Возможно, Minecraft куплен на другом аккаунте Microsoft."
+  },
+  "app.error.details.redownload": {
+    "message": "Скачайте лаунчер заново."
+  },
+  "app.error.details.repair": {
+    "message": "Восстановить сборку"
+  },
+  "app.error.details.repair-help": {
+    "message": "Восстановите сборку с помощью кнопки ниже."
+  },
+  "app.error.details.retry-sign-in": {
+    "message": "Повторить вход"
+  },
+  "app.error.details.startup-title": {
+    "message": "Ошибка запуска Voidrinth"
+  },
+  "app.error.details.support-help": {
+    "message": "Если ошибка повторяется, откройте <link>страницу поддержки</link> и напишите в чат. Приложите диагностические данные ниже."
+  },
+  "app.error.details.try-following": {
+    "message": "Попробуйте следующее:"
+  },
+  "app.error.details.try-other-account": {
+    "message": "Войти в другой аккаунт"
+  },
+  "app.error.details.unknown-title": {
+    "message": "Произошла ошибка"
+  },
   "app.error.inspect-debug-info": {
     "message": "Посмотреть отладочную информацию"
   },
@@ -448,6 +553,15 @@
   },
   "app.export-modal.version-number-placeholder": {
     "message": "1.0.0"
+  },
+  "app.feature-flags.no-results": {
+    "message": "По запросу «{query}» ничего не найдено."
+  },
+  "app.feature-flags.reset": {
+    "message": "Сбросить"
+  },
+  "app.feature-flags.search": {
+    "message": "Поиск флагов…"
   },
   "app.features-settings.instance-pages.title": {
     "message": "Сборки"
@@ -509,6 +623,21 @@
   "app.file-download.waiting": {
     "message": "Ожидание ответа сервера..."
   },
+  "app.friends.requests.empty": {
+    "message": "Нет новых заявок в друзья."
+  },
+  "app.friends.requests.incoming": {
+    "message": "Заявка в друзья от {username}"
+  },
+  "app.friends.requests.outgoing": {
+    "message": "Заявка в друзья отправлена: {username}"
+  },
+  "app.friends.requests.title": {
+    "message": "Заявки в друзья"
+  },
+  "app.friends.section.more-options": {
+    "message": "Другие действия"
+  },
   "app.home.jump-back-in.actions.label": {
     "message": "Действия со сборкой"
   },
@@ -537,7 +666,7 @@
     "message": "Посмотреть сборку"
   },
   "app.hosting.update-required.description": {
-    "message": "Обновитесь, чтобы использовать Modrinth Hosting через Modrinth App"
+    "message": "Обновитесь, чтобы использовать Modrinth Hosting через Voidrinth"
   },
   "app.hosting.update-required.download": {
     "message": "Скачать и обновить"
@@ -546,7 +675,7 @@
     "message": "Восторженный Modrinth Bot"
   },
   "app.hosting.update-required.title": {
-    "message": "Обновите Modrinth App"
+    "message": "Обновите Voidrinth"
   },
   "app.install.phase.downloading_content": {
     "message": "Скачивание контента"
@@ -654,7 +783,7 @@
     "message": "Изменения не отправлены"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "Вы обновили эту совместную сборку из другой установки Modrinth App. Скачайте последние изменения для продолжения управления отсюда."
+    "message": "Вы обновили эту совместную сборку из другой установки Voidrinth. Скачайте последние изменения для продолжения управления отсюда."
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "Скачать обновление"
@@ -743,6 +872,21 @@
   "app.instance.content.managed-content.shared-header": {
     "message": "Совместный контент"
   },
+  "app.instance.header.last-played": {
+    "message": "Последний запуск"
+  },
+  "app.instance.header.loader-and-version": {
+    "message": "Загрузчик модов и версия Minecraft"
+  },
+  "app.instance.header.locked-info": {
+    "message": "Сведения о заблокированной сборке"
+  },
+  "app.instance.header.shared-info": {
+    "message": "Сведения об общем доступе"
+  },
+  "app.instance.header.total-playtime": {
+    "message": "Общее время игры"
+  },
   "app.instance.modpack-already-installed.body": {
     "message": "Выбранное содержимое уже установлено в сборке <bold>{instanceName}</bold>. Создать копию?"
   },
@@ -767,6 +911,9 @@
   "app.instance.mods.project-was-added": {
     "message": "«{name}» добавлен"
   },
+  "app.instance.mods.projects-were-added": {
+    "message": "Добавлено проектов: {count}"
+  },
   "app.instance.mods.share-text": {
     "message": "Что в моей сборке:"
   },
@@ -781,6 +928,9 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "Вернуться к сборке"
+  },
+  "app.instance.server-header.total-playtime": {
+    "message": "Общее время игры"
   },
   "app.instance.server.offline.description": {
     "message": "Этот сервер в настоящее время офлайн. Вы можете запустить Minecraft, но вы не сможете подключиться."
@@ -811,6 +961,9 @@
   },
   "app.instance.share.invite-modal.user-limit-reached": {
     "message": "Достигнут лимит в {limit} пользователей."
+  },
+  "app.instance.share.limit-reached.description": {
+    "message": "Вы уже поделились максимально допустимым числом сборок ({limit})."
   },
   "app.instance.share.limit-reached.heading": {
     "message": "Достигнут лимит совместных сборок"
@@ -994,6 +1147,9 @@
   },
   "app.instance.worlds.remove-server-modal.warning-header": {
     "message": "Удаление {name}"
+  },
+  "app.instance.worlds.search-worlds-placeholder": {
+    "message": "Поиск по мирам ({count})…"
   },
   "app.java-detection.cancel": {
     "message": "Отмена"
@@ -1367,6 +1523,9 @@
   "app.library.selection.removing-shared-instances": {
     "message": "Удаление выбранных совместных сборок"
   },
+  "app.library.selection.selected-count": {
+    "message": "Выбрано: {count}"
+  },
   "app.library.sort.date-created": {
     "message": "Дата создания"
   },
@@ -1411,6 +1570,249 @@
   },
   "app.library.unpublish-shared-instance.modal.header": {
     "message": "{count, plural, one {Снять с публикации совместную сборку} other {Снять с публикации # совместных сборок}}"
+  },
+  "app.minecraft-auth.adult-verification.cause": {
+    "message": "Для этого аккаунта нужно подтвердить совершеннолетие в соответствии с правилами Южной Кореи."
+  },
+  "app.minecraft-auth.adult-verification.step-1": {
+    "message": "Откройте <link>сайт Xbox</link> и войдите в аккаунт."
+  },
+  "app.minecraft-auth.adult-verification.step-2": {
+    "message": "Пройдите проверку личности."
+  },
+  "app.minecraft-auth.adult-verification.step-3": {
+    "message": "Повторите вход."
+  },
+  "app.minecraft-auth.age-verification.cause": {
+    "message": "Перед входом в этот аккаунт Minecraft или Xbox Live нужно подтвердить возраст в соответствии с правилами Великобритании."
+  },
+  "app.minecraft-auth.age-verification.step-1": {
+    "message": "Откройте <link>страницу входа Minecraft</link> и войдите в аккаунт."
+  },
+  "app.minecraft-auth.age-verification.step-2": {
+    "message": "Следуйте инструкциям для подтверждения возраста."
+  },
+  "app.minecraft-auth.age-verification.step-3": {
+    "message": "После подтверждения повторите вход."
+  },
+  "app.minecraft-auth.age-verification.step-4": {
+    "message": "Подробности есть в статье <link>о проверке возраста в Xbox для Великобритании</link>."
+  },
+  "app.minecraft-auth.banned.cause": {
+    "message": "Аккаунт приостановлен за нарушение стандартов сообщества Xbox."
+  },
+  "app.minecraft-auth.banned.step-1": {
+    "message": "Откройте <link>поддержку Xbox</link> и проверьте сведения об ограничении."
+  },
+  "app.minecraft-auth.banned.step-2": {
+    "message": "Подайте апелляцию, если это возможно."
+  },
+  "app.minecraft-auth.clock-out-of-sync.cause": {
+    "message": "Сервисы Xbox отклонили первый ответ при входе. Обычно это происходит, когда на компьютере неверно установлено время или часовой пояс."
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-1": {
+    "message": "Откройте системные настройки даты и времени."
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-2": {
+    "message": "Включите автоматическую установку времени и часового пояса, если она доступна."
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-3": {
+    "message": "Синхронизируйте время через системные настройки."
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-4": {
+    "message": "Перезапустите Voidrinth."
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-5": {
+    "message": "Повторите вход."
+  },
+  "app.minecraft-auth.error.cause": {
+    "message": "Возможная причина"
+  },
+  "app.minecraft-auth.error.copied": {
+    "message": "Скопировано"
+  },
+  "app.minecraft-auth.error.debug": {
+    "message": "Диагностические данные"
+  },
+  "app.minecraft-auth.error.fix": {
+    "message": "Как исправить"
+  },
+  "app.minecraft-auth.error.inspect": {
+    "message": "Посмотреть диагностические данные"
+  },
+  "app.minecraft-auth.error.login-help": {
+    "message": "Попробуйте войти на <link>сайте Minecraft</link>. Если это не поможет, обратитесь в поддержку."
+  },
+  "app.minecraft-auth.error.retry": {
+    "message": "Повторить вход"
+  },
+  "app.minecraft-auth.error.sign-in-failed": {
+    "message": "Не удалось войти"
+  },
+  "app.minecraft-auth.error.support": {
+    "message": "Обратиться в поддержку"
+  },
+  "app.minecraft-auth.error.unknown": {
+    "message": "Неизвестная ошибка"
+  },
+  "app.minecraft-auth.error.unknown-help": {
+    "message": "Лаунчер не распознал ошибку. Точный способ её исправления неизвестен."
+  },
+  "app.minecraft-auth.error.warning": {
+    "message": "Не удалось войти в аккаунт Microsoft. Проверьте ограничения аккаунта и доступность сервисов в вашем регионе."
+  },
+  "app.minecraft-auth.networkError.cause": {
+    "message": "Voidrinth не удалось подключиться к сервису Microsoft, Xbox или Minecraft, необходимому для входа. Возможные причины: местная сеть, DNS, прокси, брандмауэр, файл hosts, VPN или антивирус."
+  },
+  "app.minecraft-auth.networkError.step-1": {
+    "message": "Перезапустите Voidrinth и повторите вход."
+  },
+  "app.minecraft-auth.networkError.step-2": {
+    "message": "Проверьте подключение к интернету."
+  },
+  "app.minecraft-auth.networkError.step-3": {
+    "message": "Проверьте, не блокируют ли Voidrinth брандмауэр, антивирус, прокси, VPN или файл hosts."
+  },
+  "app.minecraft-auth.networkError.step-4": {
+    "message": "Попробуйте другую сеть или временно отключите VPN или прокси."
+  },
+  "app.minecraft-auth.networkError.step-5": {
+    "message": "Если проблема связана с маршрутизацией или DNS, иногда помогает Cloudflare WARP."
+  },
+  "app.minecraft-auth.no-profile.cause": {
+    "message": "Сервисы Minecraft не вернули профиль Java Edition. Возможно, игра куплена недавно, профиль Java ещё создаётся или вы вошли в другой аккаунт Microsoft."
+  },
+  "app.minecraft-auth.no-profile.step-1": {
+    "message": "Войдите через <link>официальный лаунчер Minecraft</link>."
+  },
+  "app.minecraft-auth.no-profile.step-2": {
+    "message": "Один раз запустите Minecraft: Java Edition из официального лаунчера."
+  },
+  "app.minecraft-auth.no-profile.step-3": {
+    "message": "Если покупка или создание профиля были недавно, подождите до часа."
+  },
+  "app.minecraft-auth.no-profile.step-4": {
+    "message": "Проверьте, что вошли в аккаунт Microsoft, на котором куплен Minecraft. См. <link>как найти нужный аккаунт Xbox</link>."
+  },
+  "app.minecraft-auth.no-profile.step-5": {
+    "message": "Попробуйте снова войти в Voidrinth."
+  },
+  "app.minecraft-auth.no-xbox-profile.cause": {
+    "message": "У этого аккаунта нет профиля Xbox или на нём не куплен Minecraft."
+  },
+  "app.minecraft-auth.no-xbox-profile.step-1": {
+    "message": "Убедитесь, что Minecraft куплен на этом аккаунте."
+  },
+  "app.minecraft-auth.no-xbox-profile.step-2": {
+    "message": "Войдите на <link>сайте Minecraft</link>."
+  },
+  "app.minecraft-auth.no-xbox-profile.step-3": {
+    "message": "Создайте профиль Xbox, если появится предложение."
+  },
+  "app.minecraft-auth.no-xbox-profile.step-4": {
+    "message": "Повторите вход."
+  },
+  "app.minecraft-auth.rate-limited.cause": {
+    "message": "Microsoft или Minecraft временно ограничили вход из-за большого числа попыток."
+  },
+  "app.minecraft-auth.rate-limited.step-1": {
+    "message": "Подождите около часа."
+  },
+  "app.minecraft-auth.rate-limited.step-2": {
+    "message": "После паузы перезапустите Voidrinth."
+  },
+  "app.minecraft-auth.rate-limited.step-3": {
+    "message": "Повторите вход."
+  },
+  "app.minecraft-auth.rate-limited.step-4": {
+    "message": "Если сообщение появится снова, подождите дольше, чтобы временное ограничение успело сняться."
+  },
+  "app.minecraft-auth.region-unavailable.cause": {
+    "message": "Xbox Live недоступен в вашем регионе, поэтому вход заблокирован."
+  },
+  "app.minecraft-auth.region-unavailable.step-1": {
+    "message": "Для входа сервисы Xbox должны быть доступны в вашей стране."
+  },
+  "app.minecraft-auth.region-unavailable.step-2": {
+    "message": "Проверьте <link>список поддерживаемых регионов Xbox</link>."
+  },
+  "app.minecraft-auth.restricted.cause": {
+    "message": "На этом аккаунте действуют ограничения, запрещающие игру по сети."
+  },
+  "app.minecraft-auth.restricted.step-1": {
+    "message": "Попросите родителя или опекуна войти в <link>семейную группу Microsoft</link>."
+  },
+  "app.minecraft-auth.restricted.step-2": {
+    "message": "Измените разрешения для игры по сети."
+  },
+  "app.minecraft-auth.restricted.step-3": {
+    "message": "Повторите вход."
+  },
+  "app.minecraft-auth.service-unavailable.cause": {
+    "message": "Сервис входа в Minecraft возвращает ошибку. Сейчас Voidrinth не может завершить вход."
+  },
+  "app.minecraft-auth.service-unavailable.step-1": {
+    "message": "Подождите несколько минут и повторите вход."
+  },
+  "app.minecraft-auth.service-unavailable.step-2": {
+    "message": "Проверьте, нет ли сбоев на странице <link>состояния Xbox</link>."
+  },
+  "app.minecraft-auth.service-unavailable.step-3": {
+    "message": "Попробуйте войти через <link>официальный лаунчер Minecraft</link> и проверьте, возникает ли там та же ошибка."
+  },
+  "app.minecraft-auth.service-unavailable.step-4": {
+    "message": "Если сервисы работают, а ошибка повторяется, обратитесь в поддержку и приложите диагностические данные ниже."
+  },
+  "app.minecraft-auth.terms-not-accepted.cause": {
+    "message": "Для этого аккаунта ещё не приняты условия использования Xbox."
+  },
+  "app.minecraft-auth.terms-not-accepted.step-1": {
+    "message": "Откройте <link>сайт Xbox</link> и войдите в аккаунт."
+  },
+  "app.minecraft-auth.terms-not-accepted.step-2": {
+    "message": "Примите условия, если появится запрос."
+  },
+  "app.minecraft-auth.terms-not-accepted.step-3": {
+    "message": "Повторите вход."
+  },
+  "app.minecraft-auth.token-expired.cause": {
+    "message": "Срок действия сохранённого токена Microsoft истёк или его отозвали. Voidrinth не может обновить сеанс Minecraft."
+  },
+  "app.minecraft-auth.token-expired.step-1": {
+    "message": "Выйдите из этого аккаунта Minecraft в Voidrinth."
+  },
+  "app.minecraft-auth.token-expired.step-2": {
+    "message": "Войдите в аккаунт снова."
+  },
+  "app.minecraft-auth.token-expired.step-3": {
+    "message": "Когда вход завершится, попробуйте запустить Minecraft."
+  },
+  "app.minecraft-auth.underage.cause": {
+    "message": "Владелец аккаунта несовершеннолетний, и аккаунт не добавлен в семейную группу Microsoft."
+  },
+  "app.minecraft-auth.underage.step-1": {
+    "message": "Откройте <link>инструкцию по настройке семейной группы</link>."
+  },
+  "app.minecraft-auth.underage.step-2": {
+    "message": "Создайте семейную группу или присоединитесь к ней по инструкции."
+  },
+  "app.minecraft-auth.underage.step-3": {
+    "message": "Повторите вход."
+  },
+  "app.minecraft-auth.xsts-rejected.cause": {
+    "message": "Сервисы Xbox отклонили запрос на доступ к Minecraft. Причина ограничения не передана."
+  },
+  "app.minecraft-auth.xsts-rejected.step-1": {
+    "message": "Войдите через <link>официальный лаунчер Minecraft</link>."
+  },
+  "app.minecraft-auth.xsts-rejected.step-2": {
+    "message": "Выполните действия, которые предложат Microsoft, Xbox или Minecraft."
+  },
+  "app.minecraft-auth.xsts-rejected.step-3": {
+    "message": "Попробуйте снова войти в Voidrinth."
+  },
+  "app.minecraft-auth.xsts-rejected.step-4": {
+    "message": "Если официальный лаунчер тоже не пускает, следуйте его инструкциям или обратитесь в поддержку Xbox."
   },
   "app.modal.install-to-play.additional-context": {
     "message": "Подробности"
@@ -1481,6 +1883,9 @@
   "app.modal.install-to-play.reviewed-files": {
     "message": "Файлы, не опубликованные на Modrinth, не проходят проверку."
   },
+  "app.modal.install-to-play.sandbox-and-install": {
+    "message": "Включить песочницу и установить"
+  },
   "app.modal.install-to-play.shared-instance": {
     "message": "Сборка"
   },
@@ -1518,7 +1923,7 @@
     "message": "Отправлено из другой установки"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "Эти изменения были отправлены с другой установки Modrinth App. Неотправленные изменения к совместному контенту в этой установке будут заменены."
+    "message": "Эти изменения были отправлены с другой установки Voidrinth. Неотправленные изменения к совместному контенту в этой установке будут заменены."
   },
   "app.modal.update-to-play.owner-header": {
     "message": "Доступно обновление"
@@ -1540,6 +1945,21 @@
   },
   "app.modal.update-to-play.update-required": {
     "message": "Требуется обновление"
+  },
+  "app.modal.update-to-play.update-required-description": {
+    "message": "Чтобы играть в <name>{name}</name>, обновите сборку до последней версии."
+  },
+  "app.modpack-version.name": {
+    "message": "Название"
+  },
+  "app.modpack-version.supports": {
+    "message": "Совместимость"
+  },
+  "app.modpack-version.switch-version": {
+    "message": "Переключить версию"
+  },
+  "app.modpack-version.title": {
+    "message": "Сменить версию модпака"
   },
   "app.nav.add-account": {
     "message": "Добавить аккаунт"
@@ -1593,7 +2013,22 @@
     "message": "Новости"
   },
   "app.news.view-all": {
-    "message": "Посмотреть все новости"
+    "message": "Другие новости Modrinth"
+  },
+  "app.news.voidrinth-release.features": {
+    "message": "Попробуйте тему Void, войдите через Ely.by или создайте офлайн-профиль. Сборки и миры можно перенести из Modrinth. А через локальный MCP можно подключить ассистента и управлять библиотекой из привычных инструментов."
+  },
+  "app.news.voidrinth-release.intro": {
+    "message": "Вышел Voidrinth 0.1.0. Мы взяли за основу Modrinth App, чтобы сохранить знакомый каталог и сделать лаунчер без рекламы, с большим выбором профилей."
+  },
+  "app.news.voidrinth-release.next": {
+    "message": "Это наш первый шаг. Мы планируем следить за релизами Modrinth App и развивать Voidrinth вместе с сообществом."
+  },
+  "app.news.voidrinth-release.summary": {
+    "message": "Первый выпуск нашего лаунчера Minecraft для Windows."
+  },
+  "app.news.voidrinth-release.title": {
+    "message": "Voidrinth вышел: шаг в будущее"
   },
   "app.notification.warning": {
     "message": "Внимание"
@@ -1603,6 +2038,9 @@
   },
   "app.project.coming-soon": {
     "message": "Скоро"
+  },
+  "app.project.gallery.open-image": {
+    "message": "Открыть изображение в новой вкладке"
   },
   "app.project.install-button.already-installed": {
     "message": "Этот проект уже установлен"
@@ -1788,13 +2226,16 @@
     "message": "Сохранить архив"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Скриншоты Modrinth.zip"
+    "message": "Скриншоты Voidrinth.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "Скриншоты {instance}.zip"
   },
   "app.screenshots.selection.remove-from-group": {
     "message": "Удалить из группы"
+  },
+  "app.screenshots.selection.selected-count": {
+    "message": "Выбрано: {count}"
   },
   "app.screenshots.selection.zip-archive": {
     "message": "Архив ZIP"
@@ -1830,7 +2271,7 @@
     "message": "Поделиться серверами с друзьями"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Voidrinth {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Переменные среды при запуске игры."
@@ -2097,7 +2538,7 @@
     "message": "Некоторые из ваших сборок не могут использовать эту настройку"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Данный параметр может быть изменен настройками запуска Modrinth."
+    "message": "Данный параметр может быть изменен настройками запуска Voidrinth."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Введите значение"
@@ -2943,10 +3384,10 @@
     "message": "Реклама обеспечивает работу Modrinth и выплаты авторам. Для персонализации и анализа рекламы наши партнёры могут использовать куки. Отказаться и настроить куки можно ниже."
   },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Показывать Modrinth App в текущей активности Discord. Не влияет на Rich Presence модов. Требуется перезапуск."
+    "message": "Показывать Voidrinth в текущей активности Discord. Не влияет на Rich Presence модов. Требуется перезапуск."
   },
   "app.settings.privacy.discord-rich-presence.title": {
-    "message": "Discord Rich Presence"
+    "message": "Статус игры в Discord"
   },
   "app.settings.privacy.telemetry.description": {
     "message": "Modrinth собирает аналитические данные и информацию об использовании приложения например, о том, какие функции используются, чтобы помочь нам улучшить приложение. Эти данные не привязаны к вашему имени, адресу электронной почты или учетной записи Modrinth. Отключив эту опцию, вы отказываетесь от участия, и ваши данные больше не будут собираться."
@@ -2955,7 +3396,7 @@
     "message": "Включить телеметрию"
   },
   "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "ID установки — случайный идентификатор для данной копии Modrinth App. Он не связан с именем, почтой или аккаунтом."
+    "message": "ID установки — случайный идентификатор для данной копии Voidrinth. Он не связан с именем, почтой или аккаунтом."
   },
   "app.settings.privacy.telemetry.installation-id.title": {
     "message": "ID установки"
@@ -2965,6 +3406,48 @@
   },
   "app.settings.privacy.telemetry.reset-installation-id.success.title": {
     "message": "Сброс ID установки"
+  },
+  "app.settings.modrinth-import.choose": {
+    "message": "Выбрать папку Modrinth"
+  },
+  "app.settings.modrinth-import.confirm": {
+    "message": "Скопировать и перезапустить"
+  },
+  "app.settings.modrinth-import.copying": {
+    "message": "Копируем и проверяем файлы. Это может занять некоторое время…"
+  },
+  "app.settings.modrinth-import.data-path": {
+    "message": "Папка игровых данных"
+  },
+  "app.settings.modrinth-import.description": {
+    "message": "Закройте Modrinth и Minecraft перед копированием. После перезапуска Voidrinth откроет импортированную копию. Исходные файлы Modrinth и прежние данные Voidrinth сохранятся. Библиотеки не объединяются."
+  },
+  "app.settings.modrinth-import.failed": {
+    "message": "Не удалось завершить перенос. Исходные профили не изменились."
+  },
+  "app.settings.modrinth-import.not-found": {
+    "message": "Не удалось найти Modrinth автоматически. Выберите папку, в которой находится app.db или settings.json."
+  },
+  "app.settings.modrinth-import.ready": {
+    "message": "Копия готова. Если окно не закрылось, перезапустите Voidrinth, чтобы открыть её."
+  },
+  "app.settings.modrinth-import.restart": {
+    "message": "Перезапустить Voidrinth"
+  },
+  "app.settings.modrinth-import.searching": {
+    "message": "Ищем Modrinth…"
+  },
+  "app.settings.modrinth-import.settings-path": {
+    "message": "Папка настроек"
+  },
+  "app.settings.modrinth-import.summary": {
+    "message": "Скопируйте сборки, миры, группы, аккаунты и настройки лаунчера."
+  },
+  "app.settings.modrinth-import.title": {
+    "message": "Перенос из Modrinth"
+  },
+  "app.settings.modrinth-import.webview": {
+    "message": "Сеансы браузера останутся в Modrinth. Для некоторых аккаунтов может потребоваться повторный вход."
   },
   "app.settings.privacy.telemetry.title": {
     "message": "Телеметрия"
@@ -3003,10 +3486,10 @@
     "message": "Сбросить"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Где Modrinth App хранит сборки и прочие файлы."
+    "message": "Где Voidrinth хранит сборки и прочие файлы."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Вы не можете пользоваться Modrinth App при перемещении данных. Подождите."
+    "message": "Вы не можете пользоваться Voidrinth при перемещении данных. Подождите."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "Все ваши файлы будут перемещены"
@@ -3069,7 +3552,7 @@
     "message": "Не удалось скопировать путь"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Каталог приложения будет перемещён в {path} при следующем открытии Modrinth App."
+    "message": "Каталог приложения будет перемещён в {path} при следующем открытии Voidrinth."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Каталог приложения"
@@ -3139,6 +3622,93 @@
   },
   "app.settings.resource-management.store.unused.label": {
     "message": "Лишний"
+  },
+  "app.settings.sandbox.description": {
+    "message": "Запускайте сборки в песочнице, чтобы ограничить доступ модов к системе."
+  },
+  "app.settings.sandbox.disable.confirm": {
+    "message": "Отключить песочницу"
+  },
+  "app.settings.sandbox.disable.description": {
+    "message": "Если кто-то в интернете или сам мод просит отключить песочницу, возможно, так пытаются получить доступ к вашим личным данным. Перед отключением убедитесь, что понимаете перечисленные ниже риски."
+  },
+  "app.settings.sandbox.disable.header": {
+    "message": "Отключить песочницу?"
+  },
+  "app.settings.sandbox.disable.help": {
+    "message": "Если у вас остались вопросы, <support>обратитесь в поддержку</support> или прочитайте <article>статью с пояснениями</article>."
+  },
+  "app.settings.sandbox.disable.risk.account.description": {
+    "message": "Злоумышленник может получить доступ к аккаунту, выдавать себя за вас или лишить вас доступа."
+  },
+  "app.settings.sandbox.disable.risk.account.title": {
+    "message": "Завладеть вашим аккаунтом Minecraft"
+  },
+  "app.settings.sandbox.disable.risk.files.description": {
+    "message": "Ваши документы, фотографии и другие файлы могут быть украдены или удалены."
+  },
+  "app.settings.sandbox.disable.risk.files.title": {
+    "message": "Читать, изменять или удалять файлы"
+  },
+  "app.settings.sandbox.disable.risk.passwords.description": {
+    "message": "Злоумышленник может получить данные Discord, пароли из браузера и банковские учётные данные."
+  },
+  "app.settings.sandbox.disable.risk.passwords.title": {
+    "message": "Украсть логины и пароли"
+  },
+  "app.settings.sandbox.disable.risks-title": {
+    "message": "Вредоносный мод может:"
+  },
+  "app.settings.sandbox.documents": {
+    "message": "Папка «Документы»: только чтение"
+  },
+  "app.settings.sandbox.documents.description": {
+    "message": "Разрешает модам читать файлы в папке «Документы»."
+  },
+  "app.settings.sandbox.downloads": {
+    "message": "Папка «Загрузки»: только чтение"
+  },
+  "app.settings.sandbox.downloads.description": {
+    "message": "Разрешает модам читать файлы в папке «Загрузки»."
+  },
+  "app.settings.sandbox.folders": {
+    "message": "Доступ к другим папкам"
+  },
+  "app.settings.sandbox.folders.add": {
+    "message": "Добавить"
+  },
+  "app.settings.sandbox.folders.browse": {
+    "message": "Выбрать папку"
+  },
+  "app.settings.sandbox.folders.description": {
+    "message": "Разрешает модам читать или изменять файлы в выбранных папках. Добавляйте только те папки, к которым готовы открыть доступ."
+  },
+  "app.settings.sandbox.folders.placeholder": {
+    "message": "Путь к папке…"
+  },
+  "app.settings.sandbox.info": {
+    "message": "Песочница ограничивает доступ Minecraft к системным файлам, папке .minecraft и другим папкам, которые не были разрешены. Без нужных разрешений некоторые моды могут не работать. <link>Подробнее</link>"
+  },
+  "app.settings.sandbox.instance.description": {
+    "message": "Запускайте эту сборку в песочнице, чтобы ограничить доступ модов к системе."
+  },
+  "app.settings.sandbox.instance.title": {
+    "message": "Запускать в песочнице"
+  },
+  "app.settings.sandbox.network": {
+    "message": "Доступ к сети"
+  },
+  "app.settings.sandbox.network.description": {
+    "message": "Разрешает подключение к интернету, многопользовательским серверам и сетевым службам."
+  },
+  "app.settings.sandbox.settings-title": {
+    "message": "Настройки песочницы"
+  },
+  "app.settings.sandbox.title": {
+    "message": "Запуск сборок в песочнице"
+  },
+  "app.settings.sandbox.unavailable": {
+    "message": "Песочница недоступна в этой системе. Сборки, которым она нужна, не запустятся. Причина: {reason}"
   },
   "app.settings.sidebar.label.instance-defaults": {
     "message": "Предустановки игры"
@@ -3237,7 +3807,7 @@
     "message": "Настройки изменились где-то ещё"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Настройки, добавленные модами, появятся здесь после того, как Modrinth найдёт их в одной из сборок."
+    "message": "Настройки, добавленные модами, появятся здесь после того, как Voidrinth найдёт их в одной из сборок."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Использовать одинаковые настройки игры в сборках."
@@ -3388,6 +3958,9 @@
   },
   "app.settings.tabs.resources": {
     "message": "Ресурсы"
+  },
+  "app.settings.tabs.sandbox": {
+    "message": "Песочница"
   },
   "app.settings.tabs.syncing": {
     "message": "Синхронизация"
@@ -3617,11 +4190,14 @@
   "app.skins.toggle-ears-features-on": {
     "message": "Показать"
   },
+  "app.splash.loading": {
+    "message": "Запуск Voidrinth…"
+  },
   "app.splash.moving-app-directory": {
     "message": "Перемещаем каталог приложения..."
   },
   "app.survey.body": {
-    "message": "Не хотите ответить на несколько вопросов о вашем опыте с Modrinth App?"
+    "message": "Не хотите ответить на несколько вопросов о вашем опыте с Voidrinth?"
   },
   "app.survey.footer": {
     "message": "Этот отзыв будет доставлен напрямую команде Modrinth и поможет разрабатывать будущие обновления!"
@@ -3720,13 +4296,13 @@
     "message": "Синхронизированные наборы ресурсов"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Скачивание версии Modrinth App {version} завершено. Перезапустите приложение, чтобы обновить его, или оно обновится автоматически после закрытия."
+    "message": "Скачивание версии Voidrinth {version} завершено. Перезапустите приложение, чтобы обновить его, или оно обновится автоматически после закрытия."
   },
   "app.update-popup.body.linux": {
-    "message": "Доступна версия Modrinth App {version}. Обновите приложение через менеджер пакетов, чтобы получить последние улучшения и исправления!"
+    "message": "Доступна версия Voidrinth {version}. Обновите приложение через менеджер пакетов, чтобы получить последние улучшения и исправления!"
   },
   "app.update-popup.body.metered": {
-    "message": "Версия Modrinth App {version} доступна для скачивания! Используется сеть с лимитным тарифным планом, поэтому скачивание не началось автоматически."
+    "message": "Версия Voidrinth {version} доступна для скачивания! Используется сеть с лимитным тарифным планом, поэтому скачивание не началось автоматически."
   },
   "app.update-popup.changelog": {
     "message": "Список изменений"
@@ -3751,6 +4327,15 @@
   },
   "app.update.download-error.missing-version": {
     "message": "Не удалось загрузить обновление: нет доступных версий"
+  },
+  "app.url-install.install": {
+    "message": "Установить"
+  },
+  "app.url-install.title": {
+    "message": "Установить {project}"
+  },
+  "app.url-install.version": {
+    "message": "Установка версии <code>{version}</code> с Modrinth"
   },
   "app.user.project.install-to-instance": {
     "message": "Установить в сборку"
@@ -3777,7 +4362,16 @@
     "message": "Пропустить"
   },
   "app.welcome-screen.title": {
-    "message": "Добро пожаловать в Modrinth"
+    "message": "Добро пожаловать в Voidrinth"
+  },
+  "app.window.close": {
+    "message": "Закрыть окно"
+  },
+  "app.window.maximize": {
+    "message": "Развернуть или восстановить окно"
+  },
+  "app.window.minimize": {
+    "message": "Свернуть окно"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
@@ -4058,6 +4652,9 @@
   "instance.edit-world.title": {
     "message": "Настройка мира"
   },
+  "instance.files.adding-files": {
+    "message": "Добавление файлов ({completed}/{total})"
+  },
   "instance.files.managed-content-read-only": {
     "message": "Управляйте установленным контентом через вкладку Контент"
   },
@@ -4093,6 +4690,21 @@
   },
   "instance.settings.sidebar.label.instance": {
     "message": "Сборка"
+  },
+  "instance.settings.source.app-settings": {
+    "message": "Настройки лаунчера"
+  },
+  "instance.settings.source.customize": {
+    "message": "Настроить"
+  },
+  "instance.settings.source.reset-to-defaults": {
+    "message": "Сбросить до настроек лаунчера"
+  },
+  "instance.settings.source.using-app-defaults": {
+    "message": "Используются настройки лаунчера."
+  },
+  "instance.settings.source.using-custom": {
+    "message": "Используются отдельные настройки этой сборки."
   },
   "instance.settings.synced-options.data-override": {
     "message": "Отключить это переопределение для редактирования синхронизированных данных."
@@ -4235,6 +4847,9 @@
   "instance.settings.tabs.hooks.pre-launch.enter": {
     "message": "Введите команду перед запуском..."
   },
+  "instance.settings.tabs.hooks.settings-heading": {
+    "message": "Команды запуска"
+  },
   "instance.settings.tabs.hooks.variables.description": {
     "message": "Команды выполняются в рабочем каталоге сборки. Переменные:"
   },
@@ -4304,8 +4919,20 @@
   "instance.settings.tabs.java.recommended-java-version": {
     "message": "Для версии Minecraft этой сборки рекомендуется Java {version}."
   },
+  "instance.settings.tabs.java.settings-heading": {
+    "message": "Настройки Java и памяти"
+  },
+  "instance.settings.tabs.sandbox": {
+    "message": "Песочница"
+  },
+  "instance.settings.tabs.sandbox.settings-heading": {
+    "message": "Настройки песочницы"
+  },
   "instance.settings.tabs.sharing": {
     "message": "Доступ"
+  },
+  "instance.settings.tabs.synced-options.app-settings": {
+    "message": "Настройки лаунчера"
   },
   "instance.settings.tabs.synced-options.command-history": {
     "message": "Рассинхронизация истории команд"
@@ -4333,6 +4960,9 @@
   },
   "instance.settings.tabs.synced-options.game-settings.disabled-in-app": {
     "message": "Синхронизация настроек игры отключена в настройках приложения."
+  },
+  "instance.settings.tabs.synced-options.heading": {
+    "message": "Синхронизация настроек"
   },
   "instance.settings.tabs.synced-options.hotbars-conflict.backup-description": {
     "message": "Заменённые инструменты будут сохранены в резервной копии."
@@ -4382,6 +5012,9 @@
   "instance.settings.tabs.window.label": {
     "message": "Окно"
   },
+  "instance.settings.tabs.window.settings-heading": {
+    "message": "Настройки окна"
+  },
   "instance.settings.tabs.window.width": {
     "message": "Ширина"
   },
@@ -4410,7 +5043,7 @@
     "message": "Ошибка сети"
   },
   "instance.shared-instance.owner-behind.text": {
-    "message": "Версия новее отправлена с другой установки Modrinth App. Скачайте её и повторите попытку."
+    "message": "Версия новее отправлена с другой установки Voidrinth. Скачайте её и повторите попытку."
   },
   "instance.shared-instance.owner-behind.title": {
     "message": "Не удалось отправить изменения"
@@ -4541,6 +5174,33 @@
   "minecraft-account.not-signed-in": {
     "message": "Вход не выполнен"
   },
+  "minecraft-account.picker.create-offline": {
+    "message": "Создать локальный профиль"
+  },
+  "minecraft-account.picker.duplicate-name": {
+    "message": "Локальный профиль с таким именем уже существует."
+  },
+  "minecraft-account.picker.invalid-name": {
+    "message": "Введите от 3 до 16 символов: латинские буквы, цифры или подчёркивания."
+  },
+  "minecraft-account.picker.microsoft": {
+    "message": "Войти через Microsoft"
+  },
+  "minecraft-account.picker.microsoft-hint": {
+    "message": "Используйте свой профиль Minecraft, скины, Realms и серверы с проверкой аккаунта."
+  },
+  "minecraft-account.picker.name": {
+    "message": "Имя игрока в Minecraft"
+  },
+  "minecraft-account.picker.offline": {
+    "message": "Локальный профиль"
+  },
+  "minecraft-account.picker.offline-hint": {
+    "message": "Играйте локально под выбранным именем. Для Realms и серверов с проверкой аккаунта нужен аккаунт Microsoft."
+  },
+  "minecraft-account.picker.title": {
+    "message": "Добавить аккаунт Minecraft"
+  },
   "minecraft-account.remove-account": {
     "message": "Удалить аккаунт"
   },
@@ -4549,6 +5209,12 @@
   },
   "minecraft-account.sign-in": {
     "message": "Войти в Minecraft"
+  },
+  "minecraft-account.type.microsoft": {
+    "message": "Аккаунт Microsoft"
+  },
+  "minecraft-account.type.offline": {
+    "message": "Локальный профиль"
   },
   "minecraft-required.description": {
     "message": "Для запуска и игры требуется аккаунт Microsoft с приобретённым Minecraft."
@@ -4612,6 +5278,9 @@
   },
   "onboarding-checklist.login-modrinth": {
     "message": "Войдите в Modrinth"
+  },
+  "onboarding-checklist.set-up-minecraft": {
+    "message": "Настроить Minecraft"
   },
   "onboarding-checklist.title": {
     "message": "Начало работы"

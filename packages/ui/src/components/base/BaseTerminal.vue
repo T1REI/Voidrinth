@@ -17,7 +17,12 @@
 				/>
 			</Transition>
 			<div v-if="!isAtBottom" class="absolute bottom-4 right-4 z-10">
-				<IconButton size="xl" label="Scroll to bottom" class="!shadow-2xl" @click="scrollToBottom">
+				<IconButton
+					size="xl"
+					:label="formatMessage(localized.scrollBottom)"
+					class="!shadow-2xl"
+					@click="scrollToBottom"
+				>
 					<ChevronDownIcon />
 				</IconButton>
 			</div>
@@ -42,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { ChevronDownIcon, TerminalSquareIcon } from '@modrinth/assets'
 import type { Terminal } from '@xterm/xterm'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -263,6 +269,11 @@ defineExpose({
 	showingEmptyState,
 	writeEmptyState,
 	clearEmptyState,
+})
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	scrollBottom: { id: 'terminal.scroll-bottom', defaultMessage: 'Scroll to bottom' },
 })
 </script>
 

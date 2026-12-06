@@ -4,7 +4,9 @@ import { ButtonLink, defineMessages, NewsArticleCard, useVIntl } from '@modrinth
 import { useQuery } from '@tanstack/vue-query'
 import { watch } from 'vue'
 
+import NewsSourceBadge from './news-source-badge.vue'
 import { newsArticlesQueryOptions } from './queries'
+import ReleaseNews from './release-news.vue'
 
 const { formatMessage } = useVIntl()
 const messages = defineMessages({
@@ -14,13 +16,13 @@ const messages = defineMessages({
 	},
 	viewAllNews: {
 		id: 'app.news.view-all',
-		defaultMessage: 'View all news',
+		defaultMessage: 'More from Modrinth',
 	},
 })
 
 const { data: news, error } = useQuery({
 	...newsArticlesQueryOptions(),
-	select: (articles) => articles.slice(0, 4),
+	select: (articles) => articles.slice(0, 3),
 })
 
 watch(error, (error) => {
@@ -29,12 +31,15 @@ watch(error, (error) => {
 </script>
 
 <template>
-	<div v-if="news && news.length > 0" class="p-4 flex flex-col items-center">
-		<h3 class="text-base mb-4 text-primary font-medium m-0 text-left w-full">
+	<div class="p-4 flex flex-col items-center">
+		<h3 class="m-0 mb-4 w-full text-left text-base font-medium text-primary">
 			{{ formatMessage(messages.news) }}
 		</h3>
 		<div class="space-y-4 flex flex-col items-center w-full">
-			<NewsArticleCard v-for="item in news" :key="item.path" :article="item" />
+			<ReleaseNews />
+			<NewsArticleCard v-for="item in news" :key="item.path" :article="item" class="w-full">
+				<template #source><NewsSourceBadge :source="item.source" /></template>
+			</NewsArticleCard>
 			<ButtonLink
 				type="colored"
 				color="brand"

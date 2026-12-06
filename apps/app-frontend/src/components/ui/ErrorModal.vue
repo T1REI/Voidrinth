@@ -16,6 +16,7 @@ import {
 	Collapsible,
 	defineMessages,
 	injectNotificationManager,
+	IntlFormatted,
 	useVIntl,
 } from '@modrinth/ui'
 import { computed, ref } from 'vue'
@@ -54,8 +55,14 @@ const error = ref()
 const closable = ref(true)
 const errorCollapsed = ref(false)
 
-const title = ref('An error occurred')
 const errorType = ref('unknown')
+const titleByError = {
+	unknown: 'unknownTitle',
+	minecraft_auth: 'authTitle',
+	directory_move: 'moveTitle',
+	no_loader_version: 'loaderTitle',
+	state_init: 'startupTitle',
+}
 const supportLink = ref('https://support.modrinth.com')
 const metadata = ref({})
 
@@ -65,7 +72,6 @@ defineExpose({
 		closable.value = canClose
 
 		if (errorVal.code?.startsWith('minecraft_auth_')) {
-			title.value = 'Unable to sign in to Minecraft'
 			errorType.value = 'minecraft_auth'
 			supportLink.value =
 				'https://support.modrinth.com/en/articles/9038231-minecraft-sign-in-issues'
@@ -77,7 +83,6 @@ defineExpose({
 				metadata.value.hostsFile = true
 			}
 		} else if (errorVal.code?.startsWith('directory_move_')) {
-			title.value = 'Could not change app directory'
 			errorType.value = 'directory_move'
 			supportLink.value = 'https://support.modrinth.com'
 
@@ -89,16 +94,13 @@ defineExpose({
 				metadata.value.notEnoughSpace = true
 			}
 		} else if (errorVal.code === 'no_loader_version') {
-			title.value = 'No loader selected'
 			errorType.value = 'no_loader_version'
 			supportLink.value = 'https://support.modrinth.com'
 			metadata.value.instanceId = context.instanceId
 		} else if (source === 'state_init') {
-			title.value = 'Error initializing Modrinth App'
 			errorType.value = 'state_init'
 			supportLink.value = 'https://support.modrinth.com'
 		} else {
-			title.value = 'An error occurred'
 			errorType.value = 'unknown'
 			supportLink.value = 'https://support.modrinth.com'
 			metadata.value = {}
@@ -182,114 +184,214 @@ async function inspectDebugInfo(text) {
 		copied.value = false
 	}, 3000)
 }
+
+const localized = defineMessages({
+	networkTitle: { id: 'app.error.details.network-title', defaultMessage: 'Network issues' },
+	otherAccount: {
+		id: 'app.error.details.other-account',
+		defaultMessage: 'Try another Microsoft account',
+	},
+	otherAccountHelp: {
+		id: 'app.error.details.other-account-help',
+		defaultMessage:
+			"Double check you've signed in with the right account. You may own Minecraft on a different Microsoft account.",
+	},
+	tryOtherAccount: {
+		id: 'app.error.details.try-other-account',
+		defaultMessage: 'Try another account',
+	},
+	gamePass: {
+		id: 'app.error.details.game-pass',
+		defaultMessage: 'Using PC Game Pass, coming from Bedrock, or just bought the game?',
+	},
+	retrySignIn: { id: 'app.error.details.retry-sign-in', defaultMessage: 'Try signing in again' },
+	directoryPermissions: {
+		id: 'app.error.details.directory-permissions',
+		defaultMessage: 'Change directory permissions',
+	},
+	directoryPermissionsHelp: {
+		id: 'app.error.details.directory-permissions-help',
+		defaultMessage:
+			'Voidrinth cannot write to the selected folder. Change its permissions and try again, or cancel the move.',
+	},
+	diskSpace: { id: 'app.error.details.disk-space', defaultMessage: 'Not enough space' },
+	diskSpaceHelp: {
+		id: 'app.error.details.disk-space-help',
+		defaultMessage:
+			'There is not enough space on the selected drive. Free some space and try again, or cancel the move.',
+	},
+	directoryMoveHelp: {
+		id: 'app.error.details.directory-move-help',
+		defaultMessage:
+			'Voidrinth could not move to the selected folder. Contact support or cancel the move.',
+	},
+	directoryRetry: {
+		id: 'app.error.details.directory-retry',
+		defaultMessage: 'Retry directory change',
+	},
+	directoryCancel: {
+		id: 'app.error.details.directory-cancel',
+		defaultMessage: 'Cancel directory change',
+	},
+	loadingHelp: {
+		id: 'app.error.details.loading-help',
+		defaultMessage: 'Voidrinth could not start. One or more app files may be missing or damaged.',
+	},
+	tryFollowing: { id: 'app.error.details.try-following', defaultMessage: 'Try the following:' },
+	checkConnection: {
+		id: 'app.error.details.check-connection',
+		defaultMessage: 'Check your internet connection, then restart the app.',
+	},
+	redownload: { id: 'app.error.details.redownload', defaultMessage: 'Download the app again.' },
+	missingLoader: {
+		id: 'app.error.details.missing-loader',
+		defaultMessage: 'Voidrinth could not find the loader version for this instance.',
+	},
+	repairHelp: {
+		id: 'app.error.details.repair-help',
+		defaultMessage: 'Repair the instance using the button below.',
+	},
+	repair: { id: 'app.error.details.repair', defaultMessage: 'Repair instance' },
+	getSupport: { id: 'app.error.details.get-support', defaultMessage: 'Get support' },
+	close: { id: 'app.error.details.close', defaultMessage: 'Close' },
+	debugInfo: { id: 'app.error.details.debug-info', defaultMessage: 'Debug information' },
+	unknownTitle: { id: 'app.error.details.unknown-title', defaultMessage: 'An error occurred' },
+	authTitle: {
+		id: 'app.error.details.auth-title',
+		defaultMessage: 'Unable to sign in to Minecraft',
+	},
+	moveTitle: {
+		id: 'app.error.details.move-title',
+		defaultMessage: 'Could not change app directory',
+	},
+	loaderTitle: { id: 'app.error.details.loader-title', defaultMessage: 'No loader selected' },
+	startupTitle: {
+		id: 'app.error.details.startup-title',
+		defaultMessage: 'Error initializing Voidrinth',
+	},
+	connectionHelp: {
+		id: 'app.error.details.connection-help',
+		defaultMessage:
+			'Voidrinth could not connect to Microsoft. Check your connection and try again. If the issue persists, follow the steps in the <link>support article</link>.',
+	},
+	connectionRefused: {
+		id: 'app.error.details.connection-refused',
+		defaultMessage:
+			'A Microsoft, Xbox, or Minecraft server refused the connection. The hosts file may be blocking it. See the <link>support article</link> for help.',
+	},
+	officialLauncher: {
+		id: 'app.error.details.official-launcher',
+		defaultMessage:
+			'Sign in with the <link>official Minecraft Launcher</link> first, then try signing in here.',
+	},
+	supportHelp: {
+		id: 'app.error.details.support-help',
+		defaultMessage:
+			'If the problem persists, open our <link>support page</link> and start a chat. Include the diagnostic information below.',
+	},
+})
 </script>
 
 <template>
-	<ModalWrapper ref="errorModal" :header="title" :closable="closable">
+	<ModalWrapper
+		ref="errorModal"
+		:header="formatMessage(localized[titleByError[errorType]])"
+		:closable="closable"
+	>
 		<div class="modal-body max-w-[550px]">
 			<div class="markdown-body">
 				<template v-if="errorType === 'minecraft_auth'">
 					<template v-if="metadata.network">
-						<h3>Network issues</h3>
+						<h3>{{ formatMessage(localized.networkTitle) }}</h3>
 						<p>
-							It looks like there were issues with the Modrinth App connecting to Microsoft's
-							servers. This is often the result of a poor connection, so we recommend trying again
-							to see if it works. If issues continue to persist, follow the steps in
-							<a
-								href="https://support.modrinth.com/en/articles/9038231-minecraft-sign-in-issues#h_e71a5f805f"
-							>
-								our support article
-							</a>
-							to troubleshoot.
+							<IntlFormatted :message-id="localized.connectionHelp"
+								><template #link="{ children }"
+									><a
+										href="https://support.modrinth.com/en/articles/9038231-minecraft-sign-in-issues#h_e71a5f805f"
+										><component :is="() => children" /></a></template
+							></IntlFormatted>
 						</p>
 					</template>
 					<template v-else-if="metadata.hostsFile">
-						<h3>Network issues</h3>
+						<h3>{{ formatMessage(localized.networkTitle) }}</h3>
 						<p>
-							The Modrinth App tried to connect to Microsoft / Xbox / Minecraft services, but the
-							remote server rejected the connection. This may indicate that these services are
-							blocked by the hosts file. Please visit
-							<a
-								href="https://support.modrinth.com/en/articles/9038231-minecraft-sign-in-issues#h_d694a29256"
-							>
-								our support article
-							</a>
-							for steps on how to fix the issue.
+							<IntlFormatted :message-id="localized.connectionRefused"
+								><template #link="{ children }"
+									><a
+										href="https://support.modrinth.com/en/articles/9038231-minecraft-sign-in-issues#h_d694a29256"
+										><component :is="() => children" /></a></template
+							></IntlFormatted>
 						</p>
 					</template>
 					<template v-else>
-						<h3>Try another Microsoft account</h3>
+						<h3>{{ formatMessage(localized.otherAccount) }}</h3>
 						<p>
-							Double check you've signed in with the right account. You may own Minecraft on a
-							different Microsoft account.
+							{{ formatMessage(localized.otherAccountHelp) }}
 						</p>
 						<div class="cta-button">
 							<button class="btn btn-primary" :disabled="loadingMinecraft" @click="loginMinecraft">
-								<LogInIcon /> Try another account
+								<LogInIcon /> {{ formatMessage(localized.tryOtherAccount) }}
 							</button>
 						</div>
-						<h3>Using PC Game Pass, coming from Bedrock, or just bought the game?</h3>
+						<h3>{{ formatMessage(localized.gamePass) }}</h3>
 						<p>
-							Try signing in with the
-							<a href="https://www.minecraft.net/en-us/download">official Minecraft Launcher</a>
-							first. Once you're done, come back here and sign in!
+							<IntlFormatted :message-id="localized.officialLauncher"
+								><template #link="{ children }"
+									><a href="https://www.minecraft.net/en-us/download"
+										><component :is="() => children" /></a></template
+							></IntlFormatted>
 						</p>
 					</template>
 					<div class="cta-button">
 						<button class="btn btn-primary" :disabled="loadingMinecraft" @click="loginMinecraft">
-							<LogInIcon /> Try signing in again
+							<LogInIcon /> {{ formatMessage(localized.retrySignIn) }}
 						</button>
 					</div>
 				</template>
 				<template v-if="errorType === 'directory_move'">
 					<template v-if="metadata.readOnly">
-						<h3>Change directory permissions</h3>
+						<h3>{{ formatMessage(localized.directoryPermissions) }}</h3>
 						<p>
-							It looks like the Modrinth App is unable to write to the directory you selected.
-							Please adjust the permissions of the directory and try again or cancel the directory
-							change.
+							{{ formatMessage(localized.directoryPermissionsHelp) }}
 						</p>
 					</template>
 					<template v-else-if="metadata.notEnoughSpace">
-						<h3>Not enough space</h3>
+						<h3>{{ formatMessage(localized.diskSpace) }}</h3>
 						<p>
-							It looks like there is not enough space on the disk containing the directory you
-							selected. Please free up some space and try again or cancel the directory change.
+							{{ formatMessage(localized.diskSpaceHelp) }}
 						</p>
 					</template>
 					<template v-else>
 						<p>
-							The Modrinth App is unable to migrate to the new directory you selected. Please
-							contact support for help or cancel the directory change.
+							{{ formatMessage(localized.directoryMoveHelp) }}
 						</p>
 					</template>
 
 					<div class="cta-button">
 						<button class="btn" @click="retryDirectoryChange">
-							<UpdatedIcon /> Retry directory change
+							<UpdatedIcon /> {{ formatMessage(localized.directoryRetry) }}
 						</button>
 						<button class="btn btn-danger" @click="cancelDirectoryChange">
-							<XIcon /> Cancel directory change
+							<XIcon /> {{ formatMessage(localized.directoryCancel) }}
 						</button>
 					</div>
 				</template>
 				<template v-else-if="errorType === 'state_init'">
 					<p>
-						Modrinth App failed to load correctly. This may be because of a corrupted file, or
-						because the app is missing crucial files.
+						{{ formatMessage(localized.loadingHelp) }}
 					</p>
-					<p>You may be able to fix it through one of the following ways:</p>
+					<p>{{ formatMessage(localized.tryFollowing) }}</p>
 					<ul>
-						<li>Ensuring you are connected to the internet, then try restarting the app.</li>
-						<li>Redownloading the app.</li>
+						<li>{{ formatMessage(localized.checkConnection) }}</li>
+						<li>{{ formatMessage(localized.redownload) }}</li>
 					</ul>
 				</template>
 				<template v-else-if="errorType === 'no_loader_version'">
-					<p>The Modrinth App failed to find the loader version for this instance.</p>
-					<p>To resolve this, you need to repair the instance. Click the button below to do so.</p>
+					<p>{{ formatMessage(localized.missingLoader) }}</p>
+					<p>{{ formatMessage(localized.repairHelp) }}</p>
 					<div class="cta-button">
 						<button class="btn btn-primary" :disabled="loadingRepair" @click="repairInstance">
-							<HammerIcon /> Repair instance
+							<HammerIcon /> {{ formatMessage(localized.repair) }}
 						</button>
 					</div>
 				</template>
@@ -299,18 +401,20 @@ async function inspectDebugInfo(text) {
 				<template v-if="hasDebugInfo">
 					<div class="w-full h-[1px] bg-surface-5 mb-3"></div>
 					<p>
-						If nothing is working and you need help, visit
-						<a :href="supportLink">our support page</a>
-						and start a chat using the widget in the bottom right and we will be more than happy to
-						assist! Make sure to provide the following debug information to the agent:
+						<IntlFormatted :message-id="localized.supportHelp"
+							><template #link="{ children }"
+								><a :href="supportLink"><component :is="() => children" /></a></template
+						></IntlFormatted>
 					</p>
 				</template>
 			</div>
 			<div class="flex items-center gap-2">
 				<ButtonLink :href="supportLink" @click="errorModal.hide()"
-					><ChatIcon /> Get support</ButtonLink
+					><ChatIcon /> {{ formatMessage(localized.getSupport) }}</ButtonLink
 				>
-				<Button v-if="closable" @click="errorModal.hide()"><XIcon /> Close</Button>
+				<Button v-if="closable" @click="errorModal.hide()"
+					><XIcon /> {{ formatMessage(localized.close) }}</Button
+				>
 			</div>
 			<template v-if="hasDebugInfo">
 				<div class="flex flex-col gap-2">
@@ -323,7 +427,7 @@ async function inspectDebugInfo(text) {
 						>
 							<span class="flex items-center gap-2 text-contrast font-extrabold m-0">
 								<WrenchIcon class="h-4 w-4" />
-								Debug information
+								{{ formatMessage(localized.debugInfo) }}
 							</span>
 							<DropdownIcon
 								class="h-5 w-5 text-secondary transition-transform"
@@ -367,7 +471,8 @@ async function inspectDebugInfo(text) {
 }
 
 .dark-mode,
-.oled-mode {
+.oled-mode,
+.void-mode {
 	--color-orange-bg: rgba(224, 131, 37, 0.2);
 }
 </style>

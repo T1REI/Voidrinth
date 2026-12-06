@@ -1,6 +1,8 @@
 import type { NewsArticle } from '@modrinth/ui'
 import { queryOptions } from '@tanstack/vue-query'
 
+export type NewsSource = 'modrinth' | 'voidrinth'
+type LauncherNewsArticle = NewsArticle & { source: NewsSource }
 type NewsFeedArticle = Omit<NewsArticle, 'path'> & { link: string }
 
 export const newsKeys = {
@@ -10,13 +12,17 @@ export const newsKeys = {
 export function newsArticlesQueryOptions() {
 	return queryOptions({
 		queryKey: newsKeys.articles,
-		queryFn: async ({ signal }): Promise<NewsArticle[]> => {
+		queryFn: async ({ signal }): Promise<LauncherNewsArticle[]> => {
 			const response = await fetch('https://modrinth.com/news/feed/articles.json', { signal })
 			if (!response.ok) {
 				throw new Error(`Failed to fetch news articles: HTTP ${response.status}`)
 			}
 			const feed: { articles?: NewsFeedArticle[] } | null = await response.json()
-			return (feed?.articles ?? []).map((article) => ({ ...article, path: article.link }))
+			return (feed?.articles ?? []).map((article) => ({
+				...article,
+				path: article.link,
+				source: 'modrinth',
+			}))
 		},
 		staleTime: Infinity,
 		retry: false,

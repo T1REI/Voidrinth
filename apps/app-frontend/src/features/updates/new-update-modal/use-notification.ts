@@ -27,10 +27,6 @@ const messages = defineMessages({
 		id: 'app.server-sharing-update.notification.description',
 		defaultMessage: 'Invite friends to play with an instance managed by your server.',
 	},
-	purchaseDescription: {
-		id: 'app.server-sharing-update.notification.purchase-description',
-		defaultMessage: 'Get a server and invite friends to play with an instance managed by it.',
-	},
 	view: {
 		id: 'app.server-sharing-update.notification.view-update',
 		defaultMessage: 'View update',
@@ -86,7 +82,8 @@ export function useNewUpdateNotification(showModal: () => void) {
 				auth.user.value?.id !== userId ||
 				auth.session_token.value !== session ||
 				!canNotify() ||
-				!target
+				!target ||
+				target.kind === 'purchase'
 			) {
 				return
 			}
@@ -97,9 +94,7 @@ export function useNewUpdateNotification(showModal: () => void) {
 			const notification = popupNotificationManager.addPopupNotification({
 				contentType: 'standard',
 				title: formatMessage(messages.title),
-				text: formatMessage(
-					target.kind === 'purchase' ? messages.purchaseDescription : messages.description,
-				),
+				text: formatMessage(messages.description),
 				type: 'info',
 				hideIcon: true,
 				autoCloseMs: null,

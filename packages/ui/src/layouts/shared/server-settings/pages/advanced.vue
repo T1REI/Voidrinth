@@ -37,7 +37,7 @@
 								@click="handleSftpLaunchClick"
 							>
 								<ExternalIcon class="h-5 w-5" />
-								Launch SFTP
+								{{ formatMessage(surfaceMessages.launchSftp) }}
 							</ButtonLink>
 						</div>
 					</div>
@@ -46,7 +46,9 @@
 						class="flex flex-col gap-2.5 rounded-2xl border border-solid border-surface-5 p-4"
 						:class="isApp ? 'bg-surface-3' : 'bg-surface-2'"
 					>
-						<span class="text-lg font-semibold text-contrast">Server Address</span>
+						<span class="text-lg font-semibold text-contrast">{{
+							formatMessage(surfaceMessages.serverAddress)
+						}}</span>
 						<Button
 							v-tooltip="sftpCopyTooltip('Copy SFTP server address')"
 							native-type="button"
@@ -117,7 +119,9 @@
 				<div class="flex flex-col gap-2.5">
 					<div class="flex min-h-10 items-center justify-between gap-4">
 						<label for="startup-command-field" class="mb-0.5 flex flex-col gap-2">
-							<span class="text-lg font-semibold text-contrast">Startup command</span>
+							<span class="text-lg font-semibold text-contrast">{{
+								formatMessage(surfaceMessages.startupCommand)
+							}}</span>
 						</label>
 						<Button
 							v-if="startupCommand !== defaultStartupCommand"
@@ -151,13 +155,15 @@
 							<SpinnerIcon class="h-6 w-6 animate-spin text-secondary" />
 						</div>
 					</div>
-					<span> The command that runs when your server is started. </span>
+					<span> {{ formatMessage(surfaceMessages.theCommandThatRunsWhenYourServerIs) }} </span>
 				</div>
 
 				<!-- Java version section -->
 				<div class="flex flex-col gap-2.5">
 					<div class="flex flex-col gap-2">
-						<span class="text-lg font-semibold text-contrast">Java version</span>
+						<span class="text-lg font-semibold text-contrast">{{
+							formatMessage(surfaceMessages.javaVersion)
+						}}</span>
 					</div>
 					<div class="relative max-w-xs">
 						<Combobox
@@ -189,13 +195,15 @@
 							<SpinnerIcon class="h-5 w-5 animate-spin text-secondary" />
 						</div>
 					</div>
-					<span> The Java version your server runs on. </span>
+					<span> {{ formatMessage(surfaceMessages.theJavaVersionYourServerRunsOn) }} </span>
 				</div>
 
 				<!-- Java runtime section -->
 				<div class="flex flex-col gap-2.5">
 					<div class="flex flex-col gap-2">
-						<span class="text-lg font-semibold text-contrast">Java runtime</span>
+						<span class="text-lg font-semibold text-contrast">{{
+							formatMessage(surfaceMessages.javaRuntime)
+						}}</span>
 					</div>
 					<div class="relative max-w-xs">
 						<Combobox
@@ -215,7 +223,7 @@
 							<SpinnerIcon class="h-5 w-5 animate-spin text-secondary" />
 						</div>
 					</div>
-					<span> The Java runtime your server will use. </span>
+					<span> {{ formatMessage(surfaceMessages.theJavaRuntimeYourServerWillUse) }} </span>
 				</div>
 			</div>
 		</div>
@@ -526,4 +534,30 @@ function resetToDefault() {
 	if (!canUseAdvancedSettings.value) return
 	startupCommand.value = defaultStartupCommand.value
 }
+
+const surfaceMessages = defineMessages({
+	theCommandThatRunsWhenYourServerIs: {
+		id: 'server.settings.advanced.the-command-that-runs-when-your-server-is',
+		defaultMessage: 'The command that runs when your server is started.',
+	},
+	theJavaRuntimeYourServerWillUse: {
+		id: 'server.settings.advanced.the-java-runtime-your-server-will-use',
+		defaultMessage: 'The Java runtime your server will use.',
+	},
+	theJavaVersionYourServerRunsOn: {
+		id: 'server.settings.advanced.the-java-version-your-server-runs-on',
+		defaultMessage: 'The Java version your server runs on.',
+	},
+	startupCommand: {
+		id: 'server.settings.advanced.startup-command',
+		defaultMessage: 'Startup command',
+	},
+	serverAddress: {
+		id: 'server.settings.advanced.server-address',
+		defaultMessage: 'Server Address',
+	},
+	javaVersion: { id: 'server.settings.advanced.java-version', defaultMessage: 'Java version' },
+	javaRuntime: { id: 'server.settings.advanced.java-runtime', defaultMessage: 'Java runtime' },
+	launchSftp: { id: 'server.settings.advanced.launch-sftp', defaultMessage: 'Launch SFTP' },
+})
 </script>

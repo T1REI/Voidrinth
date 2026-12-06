@@ -212,11 +212,27 @@ const messages = defineMessages({
 		defaultMessage: "<link>Add friends</link> to see what they're playing!",
 	},
 })
+
+const localized = defineMessages({
+	title: { id: 'app.friends.requests.title', defaultMessage: 'Friend requests' },
+	empty: {
+		id: 'app.friends.requests.empty',
+		defaultMessage: 'You have no pending friend requests.',
+	},
+	incoming: {
+		id: 'app.friends.requests.incoming',
+		defaultMessage: 'Friend request from {username}',
+	},
+	outgoing: {
+		id: 'app.friends.requests.outgoing',
+		defaultMessage: 'Friend request sent to {username}',
+	},
+})
 </script>
 
 <template>
-	<ModalWrapper ref="friendInvitesModal" header="View friend requests">
-		<p v-if="incomingRequests.length === 0">You have no pending friend requests :C</p>
+	<ModalWrapper ref="friendInvitesModal" :header="formatMessage(localized.title)">
+		<p v-if="incomingRequests.length === 0">{{ formatMessage(localized.empty) }}</p>
 		<div v-else class="flex flex-col gap-4 min-w-[40rem]">
 			<div v-for="friend in incomingRequests" :key="friend.username" class="flex gap-2">
 				<Avatar :src="friend.avatar" class="w-12 h-12 rounded-full" size="2.25rem" circle />
@@ -224,10 +240,10 @@ const messages = defineMessages({
 					<div>
 						<p class="m-0">
 							<template v-if="friend.id === userCredentials?.user_id">
-								<span class="text-contrast">{{ friend.username }}</span> sent you a friend request
+								{{ formatMessage(localized.incoming, { username: friend.username }) }}
 							</template>
 							<template v-else>
-								You sent <span class="font-bold">{{ friend.username }}</span> a friend request
+								{{ formatMessage(localized.outgoing, { username: friend.username }) }}
 							</template>
 						</p>
 						<p class="m-0 text-sm text-secondary">

@@ -13,11 +13,13 @@ import dayjs from 'dayjs'
 import { computed, inject, ref, watch } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 
+import VoidArt from '@/app/shell/void-art/void-art.vue'
 import LibrarySection from '@/components/ui/library/index.vue'
 import { libraryScrollTop } from '@/components/ui/library/view-state'
 import WelcomeScreen from '@/components/ui/WelcomeScreen.vue'
 import RecentWorldsList from '@/components/ui/world/RecentWorldsList.vue'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
+import { useTheme } from '@/composables/use-theme'
 import { useHiddenInstances } from '@/features/library/hidden-instances/use-hidden-instances'
 import { prefetchSharedInstanceLibrary } from '@/features/library/shared-instances/queries'
 import { traceStartupStep } from '@/helpers/startup-debug'
@@ -36,6 +38,7 @@ const { hasCreatedInstance, isReady } = injectOnboardingChecklist()
 const showCreationModal = inject<() => void>('showCreationModal')
 const pageOptions = ref<InstanceType<typeof ContextMenu>>()
 const appSettings = useAppSettings()
+const theme = useTheme()
 const { hiddenIds: hiddenInstanceIds } = useHiddenInstances()
 const auth = injectAuth()
 const modrinthClient = injectModrinthClient()
@@ -62,7 +65,7 @@ const messages = defineMessages({
 useRootBreadcrumb({
 	slot: 'root',
 	id: 'home',
-	label: formatMessage(messages.home),
+	label: () => formatMessage(messages.home),
 	to: '/',
 	visual: { type: 'icon', component: PlayIcon },
 })
@@ -122,9 +125,10 @@ function openPageContextMenu(event: MouseEvent) {
 	<div
 		v-else-if="isReady"
 		data-library-page-background
-		class="flex flex-col gap-3 p-6"
+		class="relative isolate flex min-h-full flex-col gap-3 p-6"
 		@contextmenu="openPageContextMenu"
 	>
+		<VoidArt v-if="theme.active === 'void'" variant="library" />
 		<RecentWorldsList
 			v-if="recentInstances?.length > 0 && appSettings.showJumpIn"
 			:recent-instances="recentInstances"

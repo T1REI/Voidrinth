@@ -1,7 +1,9 @@
 <template>
 	<Teleport v-if="!saveBanner || saveBanner.target.value" :to="saveBanner?.target.value ?? 'body'">
 		<FloatingActionBar :shown="props.isVisible" :inline="!!saveBanner">
-			<p class="m-0 font-semibold text-sm md:text-base">You have unsaved changes.</p>
+			<p class="m-0 font-semibold text-sm md:text-base">
+				{{ formatMessage(surfaceMessages.youHaveUnsavedChanges) }}
+			</p>
 			<div class="ml-auto flex gap-2">
 				<Button type="quiet" :disabled="props.isUpdating || saved" @click="handleReset"
 					><HistoryIcon /> Reset</Button
@@ -36,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import { CheckIcon, HistoryIcon, SaveIcon, SpinnerIcon } from '@modrinth/assets'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
@@ -129,4 +132,11 @@ const saveAndPower = async () => {
 	}
 	await client.archon.servers_v0.power(props.serverId, isStopped.value ? 'Start' : 'Restart')
 }
+
+const surfaceMessages = defineMessages({
+	youHaveUnsavedChanges: {
+		id: 'server.save.you-have-unsaved-changes',
+		defaultMessage: 'You have unsaved changes.',
+	},
+})
 </script>

@@ -437,6 +437,66 @@ html {
 	--color-gradient-button-bg: linear-gradient(180deg, #1b1b20 0%, #25262b 100%);
 }
 
+.void-mode {
+	@extend .dark-mode;
+	--surface-1: #0e1018;
+	--surface-1-5: #12141e;
+	--surface-2: #151824;
+	--surface-2-5: #191d2b;
+	--surface-3: #1d2232;
+	--surface-4: #272d40;
+	--surface-5: #39425a;
+
+	--color-text-primary: #eff1fb;
+	--color-text-default: #c8cde0;
+	--color-text-tertiary: #9da7bf;
+	--color-brand: #b6b4ff;
+	--color-accent-contrast: #171730;
+	--color-focus-ring: #c6c7ff;
+	--color-brand-highlight: color-mix(in srgb, var(--color-brand) 17%, transparent);
+	--color-brand-shadow: color-mix(in srgb, var(--color-brand) 43%, transparent);
+	--color-button-border: color-mix(in srgb, var(--color-text-tertiary) 22%, transparent);
+	--color-divider-dark: #5d6884;
+
+	--color-green-50: #edf9f5;
+	--color-green-100: #dcf3ea;
+	--color-green-200: #bce7d6;
+	--color-green-300: #a4dbc7;
+	--color-green-400: #8ad1ba;
+	--color-green-500: #79c4ab;
+	--color-green-600: #58a68e;
+	--color-green-700: #3e8471;
+	--color-green-800: #2e6154;
+	--color-green-900: #22463e;
+	--color-green-950: #172f2a;
+	--color-green-highlight: color-mix(in srgb, var(--color-green) 19%, transparent);
+	--color-green-bg: color-mix(in srgb, var(--color-green) 12%, transparent);
+	--color-red: #f096a8;
+	--color-orange: #e6b378;
+	--color-blue: #91bcf3;
+	--color-purple: #c4a9eb;
+	--color-gray: var(--color-text-tertiary);
+	--color-red-highlight: color-mix(in srgb, var(--color-red) 20%, transparent);
+	--color-orange-highlight: color-mix(in srgb, var(--color-orange) 20%, transparent);
+	--color-blue-highlight: color-mix(in srgb, var(--color-blue) 20%, transparent);
+	--color-purple-highlight: color-mix(in srgb, var(--color-purple) 20%, transparent);
+	--color-gray-highlight: color-mix(in srgb, var(--color-gray) 20%, transparent);
+	--color-red-bg: color-mix(in srgb, var(--color-red) 12%, transparent);
+	--color-orange-bg: color-mix(in srgb, var(--color-orange) 12%, transparent);
+	--color-blue-bg: color-mix(in srgb, var(--color-blue) 12%, transparent);
+	--color-purple-bg: color-mix(in srgb, var(--color-purple) 12%, transparent);
+	--color-gradient-button-bg: linear-gradient(180deg, #303851, #252c40);
+	--loading-bar-gradient: linear-gradient(90deg, #8b8aea, var(--color-brand));
+
+	--brand-gradient-bg: linear-gradient(160deg, var(--surface-2-5), var(--surface-2));
+	--brand-gradient-strong-bg: linear-gradient(130deg, #272947, var(--surface-2));
+	--brand-gradient-button: color-mix(in srgb, var(--color-brand) 8%, var(--surface-2));
+	--brand-gradient-border: color-mix(in srgb, var(--color-brand) 18%, var(--surface-2));
+	--brand-gradient-fade-out-color: linear-gradient(transparent, var(--surface-2) 80%);
+	--shadow-card: 0 4px 16px rgb(4 6 15 / 30%);
+	--welcome-ambient: color-mix(in srgb, var(--color-brand) 9%, transparent);
+}
+
 .retro-mode {
 	@extend .dark-mode;
 	--surface-1: #191917;

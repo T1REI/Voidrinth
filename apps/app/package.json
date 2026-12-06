@@ -1,8 +1,9 @@
 {
-	"name": "@modrinth/app",
+	"name": "@voidrinth/app",
+	"version": "0.1.0",
 	"scripts": {
 		"tauri": "tauri",
-		"build": "tauri build",
+		"build": "tauri build --target x86_64-pc-windows-msvc -- --locked",
 		"dev": "tauri dev --features export-app-events",
 		"lint": "cargo clippy --all-targets --features updater",
 		"lint:ancillary": "prettier --check .",
@@ -14,6 +15,6 @@
 		"@tauri-apps/cli": "2.12.0"
 	},
 	"dependencies": {
-		"@modrinth/app-frontend": "workspace:*"
+		"@voidrinth/app-frontend": "workspace:*"
 	}
 }

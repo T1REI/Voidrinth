@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SearchIcon } from '@modrinth/assets'
-import { Button, Input, Toggle } from '@modrinth/ui'
+import { Button, defineMessages, Input, Toggle, useVIntl } from '@modrinth/ui'
 import Fuse from 'fuse.js'
 import { computed, ref, watch } from 'vue'
 
@@ -43,6 +43,16 @@ watch(
 	},
 	{ deep: true },
 )
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	search: { id: 'app.feature-flags.search', defaultMessage: 'Search flags...' },
+	reset: { id: 'app.feature-flags.reset', defaultMessage: 'Reset to default' },
+	noResults: {
+		id: 'app.feature-flags.no-results',
+		defaultMessage: 'No flags found matching “{query}”',
+	},
+})
 </script>
 <template>
 	<div class="flex flex-col gap-2.5">
@@ -50,7 +60,7 @@ watch(
 			v-model="searchQuery"
 			type="search"
 			:icon="SearchIcon"
-			placeholder="Search flags..."
+			:placeholder="formatMessage(localized.search)"
 			wrapper-class="w-full"
 		/>
 		<div v-for="option in filteredFlags" :key="option" class="flex items-center justify-between">
@@ -65,7 +75,7 @@ watch(
 					:disabled="appSettings.getFeatureFlag(option) === DEFAULT_FEATURE_FLAGS[option]"
 					@click="setFeatureFlag(option, DEFAULT_FEATURE_FLAGS[option])"
 				>
-					Reset to default
+					{{ formatMessage(localized.reset) }}
 				</Button>
 				<Toggle
 					id="advanced-rendering"
@@ -75,7 +85,7 @@ watch(
 			</div>
 		</div>
 		<p v-if="filteredFlags.length === 0" class="text-center text-secondary">
-			No flags found matching "{{ searchQuery }}"
+			{{ formatMessage(localized.noResults, { query: searchQuery }) }}
 		</p>
 	</div>
 </template>

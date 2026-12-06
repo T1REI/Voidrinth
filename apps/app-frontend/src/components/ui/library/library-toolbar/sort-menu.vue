@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpDownIcon, LayoutGridIcon } from '@modrinth/assets'
 import { Combobox, type ComboboxOption, defineMessages, useVIntl } from '@modrinth/ui'
+import { computed } from 'vue'
 
 import {
 	type LibraryGroupBy,
@@ -48,14 +49,12 @@ const groupLabels = {
 	None: messages.noGrouping,
 }
 
-const sortOptions: ComboboxOption<LibrarySort>[] = librarySortOptions.map((option) => ({
-	value: option,
-	label: formatMessage(sortLabels[option]),
-}))
-const groupOptions: ComboboxOption<LibraryGroupBy>[] = libraryGroupOptions.map((option) => ({
-	value: option.value,
-	label: formatMessage(groupLabels[option.value]),
-}))
+const sortOptions = computed<ComboboxOption<LibrarySort>[]>(() =>
+	librarySortOptions.map((option) => ({ value: option, label: formatMessage(sortLabels[option]) })),
+)
+const groupOptions = computed<ComboboxOption<LibraryGroupBy>[]>(() =>
+	libraryGroupOptions.map(({ value }) => ({ value, label: formatMessage(groupLabels[value]) })),
+)
 </script>
 
 <template>

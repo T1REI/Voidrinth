@@ -81,6 +81,7 @@ pub async fn create_group(name: String) -> crate::Result<InstanceGroup> {
     let state = State::get().await?;
     let id = Uuid::new_v4().to_string();
     instance_rows::create_instance_group(&id, name, &state.pool).await?;
+    emit_instance_groups_changed(&[]).await?;
 
     Ok(InstanceGroup {
         id,
@@ -90,7 +91,8 @@ pub async fn create_group(name: String) -> crate::Result<InstanceGroup> {
 
 pub async fn set_group_order(group_ids: Vec<String>) -> crate::Result<()> {
     let state = State::get().await?;
-    instance_rows::set_instance_group_order(&group_ids, &state.pool).await
+    instance_rows::set_instance_group_order(&group_ids, &state.pool).await?;
+    emit_instance_groups_changed(&[]).await
 }
 
 pub async fn set_group_memberships(

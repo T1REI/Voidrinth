@@ -95,6 +95,10 @@ const messages = defineMessages({
 		defaultMessage: 'Friend actions',
 	},
 })
+
+const localized = defineMessages({
+	moreOptions: { id: 'app.friends.section.more-options', defaultMessage: 'More options' },
+})
 </script>
 
 <template>
@@ -152,7 +156,7 @@ const messages = defineMessages({
 					<TeleportOverflowMenu
 						v-if="friend.accepted"
 						type="quiet"
-						label="More options"
+						:label="formatMessage(localized.moreOptions)"
 						class="opacity-0 group-hover:opacity-100 transition-opacity"
 						:options="[
 							{

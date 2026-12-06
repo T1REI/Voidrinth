@@ -1,54 +1,27 @@
-<picture>
-	<source media="(prefers-color-scheme: light)" srcset=".github/assets/monorepo_cover_light.png">
-	<img alt="Modrinth Monorepo Cover" src=".github/assets/monorepo_cover.png">
-</picture>
+<p align="center">
+  <img src=".github/assets/voidrinth-banner.png" alt="Voidrinth — the fork of Modrinth, built by the community, for the community" width="100%">
+</p>
 
-![Issues](https://img.shields.io/github/issues-raw/Modrinth/code?color=c78aff&label=issues&style=for-the-badge)
-![Pull Requests](https://img.shields.io/github/issues-pr-raw/Modrinth/code?color=c78aff&label=PRs&style=for-the-badge)
-![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=c78aff&label=contributors&style=for-the-badge)
-![Lines of Code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge?style=flat&logoColor=white&color=c78aff&style=for-the-badge)
-![Commit Activity](https://img.shields.io/github/commit-activity/m/Modrinth/code?color=c78aff&label=commits&style=for-the-badge)
-![Last Commit](https://img.shields.io/github/last-commit/Modrinth/code?color=c78aff&label=last%20commit&style=for-the-badge)
+<p align="center">
+  <a href="apps/app/LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-green" alt="GPL 3.0 launcher license"></a>
+  <a href="https://github.com/T1REI/Voidrinth/releases/latest"><img src="https://img.shields.io/github/v/release/T1REI/Voidrinth" alt="Latest release"></a>
+  <a href="https://github.com/T1REI/Voidrinth/releases"><img src="https://img.shields.io/github/downloads/T1REI/Voidrinth/total" alt="Release downloads"></a>
+</p>
 
-## Modrinth Monorepo
+<p align="center">
+  <a href="https://github.com/T1REI/Voidrinth/releases/latest"><strong>Download for Windows x64</strong></a>
+  · <a href="apps/app/README.md">Build from source</a>
+</p>
 
-Welcome to the Modrinth Monorepo, the primary codebase for the Modrinth website, app, API and documentation. It contains ![Lines of code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge%3Fformat%3Dhuman&logoColor=white&color=black&label=) lines of code and has ![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=black&label=) contributors!
+Voidrinth is a community fork of [Modrinth App](https://github.com/modrinth/code) for modded Minecraft on Windows. It keeps the Modrinth catalog and removes ads from the launcher.
 
-If you're not a developer and you've stumbled upon this repository, you can access the web interface on the [Modrinth website](https://modrinth.com) and download the latest release of the app [here](https://modrinth.com/app).
+- **Play your way.** Use Microsoft, Ely.by, or an offline profile.
+- **Bring your library.** Open **Settings → Resources → Import from Modrinth** to copy your instances, worlds, groups, and settings.
+- **Make it yours.** Switch to the Void theme or use the Russian interface, with about 97% desktop coverage.
+- **Connect your tools.** Use local MCP to manage instances, mods, resource packs, shaders, and world backups.
 
-## Development
+We plan to follow Modrinth App releases closely and build new features with the community.
 
-This repository contains several projects. For detailed development information, please refer to their respective guides:
+---
 
-| Project       | Directory              | Guide                                                     |
-| ------------- | ---------------------- | --------------------------------------------------------- |
-| Website       | `apps/frontend`        | [Guide](https://docs.modrinth.com/contributing/knossos/)  |
-| App           | `apps/app`             | [Guide](https://docs.modrinth.com/contributing/theseus/)  |
-| API           | `apps/labrinth`        | [Guide](https://docs.modrinth.com/contributing/labrinth/) |
-| Documentation | `apps/docs`            | [Guide](https://docs.modrinth.com/contributing/docs/)     |
-
-Shared libraries live in `packages/`.
-
-## Contributing
-
-We welcome contributions! Before submitting any contributions, please read our [contributing guidelines](https://docs.modrinth.com/contributing/getting-started/).
-
-If you plan to fork this repository for your own purposes, please review our [copying guidelines](COPYING.md).
-
-## Sponsors
-
-[![CI powered by Namespace](https://namespace.so/oss/badge.svg)](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth)
-
-Thanks to [Namespace](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth) for sponsoring Modrinth's CI.
-
-## Security
-
-If you discover a security vulnerability within our codebase, please follow our [responsible disclosure guidelines](https://modrinth.com/legal/security).
-
-## Support
-
-If you need help with the Modrinth web interface or app, please visit our [support page](https://support.modrinth.com). For general inquiries, you can also join our [Discord server](https://discord.modrinth.com).
-
-## License
-
-All packages in this repository are licensed under their respective licenses. See the [copying guidelines](COPYING.md) for details, including restrictions on Modrinth branding.
+Voidrinth is an unofficial fork. Thanks to the Modrinth team and contributors. The launcher is [GPL 3.0](apps/app/LICENSE); other workspace packages have [their own licenses](COPYING.md).

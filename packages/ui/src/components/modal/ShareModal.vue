@@ -1,4 +1,5 @@
 <script setup>
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import {
 	ClipboardCopyIcon,
 	ExternalIcon,
@@ -148,6 +149,13 @@ const postOnReddit = computed(
 defineExpose({
 	show,
 })
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	copyQr: { id: 'share-modal.copy-qr', defaultMessage: 'Copy QR code' },
+	copyText: { id: 'share-modal.copy-text', defaultMessage: 'Copy Text' },
+	openTab: { id: 'share-modal.open-tab', defaultMessage: 'Open in new tab' },
+})
 </script>
 
 <template>
@@ -163,7 +171,7 @@ defineExpose({
 					<IconButton
 						v-tooltip="'Copy QR code'"
 						type="quiet"
-						label="Copy QR code"
+						:label="formatMessage(localized.copyQr)"
 						class="absolute top-0 right-0 m-2"
 						@click="copyImage"
 					>
@@ -173,9 +181,9 @@ defineExpose({
 				<Textarea v-else v-model="content" resize="vertical" wrapper-class="h-full w-[30rem]">
 					<template #right>
 						<IconButton
-							v-tooltip="'Copy Text'"
+							v-tooltip="formatMessage(localized.copyText)"
 							type="quiet"
-							label="Copy Text"
+							:label="formatMessage(localized.copyText)"
 							native-type="button"
 							class="absolute top-0 right-0 m-2"
 							@click="copyText"
@@ -207,10 +215,10 @@ defineExpose({
 						:href="url"
 						target="_blank"
 						rel="noopener noreferrer"
-						aria-label="Open in new tab"
+						:aria-label="formatMessage(localized.openTab)"
 						class="w-full"
 					>
-						Open in new tab
+						{{ formatMessage(localized.openTab) }}
 						<ExternalIcon aria-hidden="true" />
 					</ButtonLink>
 					<div v-if="socialButtons" class="flex flex-row gap-1">

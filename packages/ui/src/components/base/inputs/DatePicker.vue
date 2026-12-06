@@ -35,7 +35,7 @@
 				type="text"
 			/>
 			<template v-if="hasClearButton" #trailing>
-				<InputClearButton label="Clear date" @click.stop="clearValue" />
+				<InputClearButton :label="formatMessage(localized.clear)" @click.stop="clearValue" />
 			</template>
 		</InputFrame>
 		<input
@@ -55,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import 'flatpickr/dist/flatpickr.css'
 
 import { CalendarIcon } from '@modrinth/assets'
@@ -1548,6 +1549,11 @@ defineExpose({
 	open: () => picker.value?.open(),
 	close: () => picker.value?.close(),
 	clear: clearValue,
+})
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	clear: { id: 'date-picker.clear', defaultMessage: 'Clear date' },
 })
 </script>
 

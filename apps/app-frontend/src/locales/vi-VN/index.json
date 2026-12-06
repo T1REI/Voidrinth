@@ -1581,7 +1581,7 @@
     "message": "Xuất tệp ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Voidrinth screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1878,7 +1878,7 @@
     "message": "Một số bản cài đặt của bạn không thể dùng cài đặt này"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Cài đặt này được quản lý bởi cài đặt khởi chạy của Modrinth."
+    "message": "Cài đặt này được quản lý bởi cài đặt khởi chạy của Voidrinth."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Nhập giá trị"
@@ -2901,7 +2901,7 @@
     "message": "Các cài đặt này đã được thay đổi ở nơi khác"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Các cài đặt do mod thêm sẽ xuất hiện tại đây sau khi Modrinth tìm thấy chúng trong một bản cài đặt."
+    "message": "Các cài đặt do mod thêm sẽ xuất hiện tại đây sau khi Voidrinth tìm thấy chúng trong một bản cài đặt."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Dùng cùng các tùy chọn trò chơi trên các bản cài đặt."
@@ -3369,7 +3369,7 @@
     "message": "Nhấn <shortcut>N</shortcut> để tạo nhanh một bản cài đặt"
   },
   "app.welcome-screen.title": {
-    "message": "Chào mừng đến với Modrinth"
+    "message": "Chào mừng đến với Voidrinth"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"

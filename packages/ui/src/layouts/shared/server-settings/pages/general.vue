@@ -7,7 +7,9 @@
 						<!-- Server name -->
 						<div class="flex flex-col gap-2.5">
 							<label for="server-name-field" class="flex flex-col gap-2 self-start">
-								<span class="text-lg font-semibold text-contrast">Server name</span>
+								<span class="text-lg font-semibold text-contrast">{{
+									formatMessage(surfaceMessages.serverName)
+								}}</span>
 							</label>
 							<div class="flex flex-col gap-2.5">
 								<Input
@@ -19,9 +21,11 @@
 									:disabled="!canUseAdvancedSettings"
 									@keyup.enter="!serverName && saveGeneral"
 								/>
-								<span>This name is only visible on Modrinth.</span>
+								<span>{{ formatMessage(surfaceMessages.thisNameIsOnlyVisibleOnModrinth) }}</span>
 								<div class="text-red font-medium">
-									<span v-if="!isValidServerName"> Server name cannot be empty. </span>
+									<span v-if="!isValidServerName">
+										{{ formatMessage(surfaceMessages.serverNameCannotBeEmpty) }}
+									</span>
 								</div>
 							</div>
 						</div>
@@ -50,26 +54,32 @@
 							>
 								<template #suffix>.modrinth.gg</template>
 							</Input>
-							<span>Your friends can connect to your server using this address.</span>
+							<span>{{
+								formatMessage(surfaceMessages.yourFriendsCanConnectToYourServerUsing)
+							}}</span>
 							<div v-if="showSubdomainErrors" class="text-red font-medium">
 								<span v-if="!isValidLengthSubdomain">
-									Subdomain must be at least 5 characters long.
+									{{ formatMessage(surfaceMessages.subdomainMustBeAtLeast_5CharactersLong) }}
 								</span>
 								<span v-if="!isValidCharsSubdomain">
-									Subdomain can only contain alphanumeric characters and dashes.
+									{{
+										formatMessage(
+											surfaceMessages.subdomainCanOnlyContainAlphanumericCharactersAndDashes,
+										)
+									}}
 								</span>
 							</div>
 							<span v-else-if="subdomainAvailability === 'checking'" class="text-secondary">
-								Checking availability...
+								{{ formatMessage(surfaceMessages.checkingAvailability) }}
 							</span>
 							<span
 								v-else-if="subdomainAvailability === 'available'"
 								class="text-green font-medium"
 							>
-								This subdomain is available.
+								{{ formatMessage(surfaceMessages.thisSubdomainIsAvailable) }}
 							</span>
 							<span v-else-if="subdomainAvailability === 'taken'" class="text-red font-medium">
-								This subdomain is already in use.
+								{{ formatMessage(surfaceMessages.thisSubdomainIsAlreadyInUse) }}
 							</span>
 						</div>
 					</div>
@@ -127,7 +137,7 @@
 								v-if="!prefConfig.implemented"
 								class="hidden items-center gap-1 rounded-full bg-surface-2 p-1 px-1.5 text-xs font-semibold sm:flex"
 							>
-								Coming Soon
+								{{ formatMessage(surfaceMessages.comingSoon) }}
 							</div>
 						</div>
 						<span>{{ prefConfig.description }}</span>
@@ -619,4 +629,41 @@ const resetGeneral = () => {
 	updateChannel.value = worldUpdateChannel.value
 	autoRestartOnCrash.value = serverAutoRestartOnCrash.value
 }
+
+const surfaceMessages = defineMessages({
+	subdomainCanOnlyContainAlphanumericCharactersAndDashes: {
+		id: 'server.settings.general.subdomain-can-only-contain-alphanumeric-characters-and-dashes',
+		defaultMessage: 'Subdomain can only contain alphanumeric characters and dashes.',
+	},
+	yourFriendsCanConnectToYourServerUsing: {
+		id: 'server.settings.general.your-friends-can-connect-to-your-server-using',
+		defaultMessage: 'Your friends can connect to your server using this address.',
+	},
+	subdomainMustBeAtLeast_5CharactersLong: {
+		id: 'server.settings.general.subdomain-must-be-at-least-5-characters-long',
+		defaultMessage: 'Subdomain must be at least 5 characters long.',
+	},
+	thisNameIsOnlyVisibleOnModrinth: {
+		id: 'server.settings.general.this-name-is-only-visible-on-modrinth',
+		defaultMessage: 'This name is only visible on Modrinth.',
+	},
+	thisSubdomainIsAlreadyInUse: {
+		id: 'server.settings.general.this-subdomain-is-already-in-use',
+		defaultMessage: 'This subdomain is already in use.',
+	},
+	serverNameCannotBeEmpty: {
+		id: 'server.settings.general.server-name-cannot-be-empty',
+		defaultMessage: 'Server name cannot be empty.',
+	},
+	thisSubdomainIsAvailable: {
+		id: 'server.settings.general.this-subdomain-is-available',
+		defaultMessage: 'This subdomain is available.',
+	},
+	checkingAvailability: {
+		id: 'server.settings.general.checking-availability',
+		defaultMessage: 'Checking availability...',
+	},
+	serverName: { id: 'server.settings.general.server-name', defaultMessage: 'Server name' },
+	comingSoon: { id: 'server.settings.general.coming-soon', defaultMessage: 'Coming Soon' },
+})
 </script>

@@ -149,6 +149,10 @@ function getProjectCardTags(result: Labrinth.Search.v3.ResultSearchProject, disp
 
 	return Array.from(tags)
 }
+
+const localized = defineMessages({
+	mode: { id: 'browse.display.mode', defaultMessage: 'Change display mode' },
+})
 </script>
 
 <template>
@@ -245,7 +249,7 @@ function getProjectCardTags(result: Labrinth.Search.v3.ResultSearchProject, disp
 
 		<IconButton
 			v-if="ctx.cycleDisplayMode"
-			label="Change display mode"
+			:label="formatMessage(localized.mode)"
 			@click="ctx.cycleDisplayMode!()"
 		>
 			<slot name="display-mode-icon" />

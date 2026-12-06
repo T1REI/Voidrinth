@@ -1,4 +1,5 @@
 <template>
+	<AccountPickerModal ref="picker" @selected="refreshAfterChange" />
 	<div
 		v-if="accounts.length === 0"
 		class="flex flex-col gap-3 bg-button-bg border border-solid border-surface-5 rounded-xl p-3 mt-2"
@@ -7,7 +8,7 @@
 		<Button type="colored" color="brand" :disabled="loginDisabled" @click="login()">
 			<LogInIcon v-if="!loginDisabled" />
 			<SpinnerIcon v-else class="animate-spin" />
-			{{ formatMessage(messages.signInToMinecraft) }}
+			{{ formatMessage(messages.addAccount) }}
 		</Button>
 	</div>
 	<Accordion
@@ -19,6 +20,7 @@
 		<template #title>
 			<div class="flex gap-2 w-full min-w-0">
 				<Avatar
+					v-if="!selectedAccount?.offline && !selectedAccount?.ely_by"
 					size="36px"
 					:src="
 						selectedAccount
@@ -26,11 +28,14 @@
 							: 'https://launcher-files.modrinth.com/assets/steve_head.png'
 					"
 				/>
+				<UserIcon v-else class="size-9 shrink-0 rounded-xl bg-surface-4 p-2 text-brand" />
 				<div class="flex flex-col items-start w-full min-w-0">
 					<span class="truncate w-full text-left">{{
 						selectedAccount ? selectedAccount.profile.name : formatMessage(messages.selectAccount)
 					}}</span>
-					<span class="text-secondary text-xs">{{ formatMessage(messages.minecraftAccount) }}</span>
+					<span class="text-secondary text-xs">{{
+						formatMessage(accountType(selectedAccount))
+					}}</span>
 				</div>
 			</div>
 		</template>
@@ -46,17 +51,24 @@
 							class="w-5 h-5 text-brand shrink-0"
 						/>
 						<RadioButtonIcon v-else class="w-5 h-5 text-secondary shrink-0" />
-						<Avatar :src="getAccountAvatarUrl(account)" size="24px" />
-						<p
-							class="m-0 truncate min-w-0"
+						<UserIcon
+							v-if="account.offline || account.ely_by"
+							class="size-6 shrink-0 rounded-md bg-surface-4 p-1 text-brand"
+						/>
+						<Avatar v-else :src="getAccountAvatarUrl(account)" size="24px" />
+						<span
+							class="flex min-w-0 flex-col text-left"
 							:class="
 								selectedAccount && selectedAccount.profile.id === account.profile.id
 									? 'text-contrast font-semibold'
 									: 'text-primary'
 							"
 						>
-							{{ account.profile.name }}
-						</p>
+							<span class="truncate">{{ account.profile.name }}</span>
+							<span class="truncate text-xs font-normal text-secondary">{{
+								formatMessage(accountType(account))
+							}}</span>
+						</span>
 					</button>
 					<IconButton
 						v-tooltip="formatMessage(messages.removeAccount)"
@@ -93,6 +105,7 @@ import {
 	RadioButtonIcon,
 	SpinnerIcon,
 	TrashIcon,
+	UserIcon,
 } from '@modrinth/assets'
 import {
 	Accordion,
@@ -103,21 +116,19 @@ import {
 	injectNotificationManager,
 	useVIntl,
 } from '@modrinth/ui'
-import type { Ref } from 'vue'
 import { computed, onUnmounted, ref } from 'vue'
 
 import { useAppEvent } from '@/composables/use-app-event'
-import { handleSevereError } from '@/composables/use-error.js'
-import {
-	get_default_user,
-	login as login_flow,
-	remove_user,
-	set_default_user,
-	users,
-} from '@/helpers/auth'
+import { remove_user, set_default_user } from '@/helpers/auth'
 import type { Skin } from '@/helpers/skins'
 import { get_available_skins } from '@/helpers/skins'
+import {
+	type MinecraftAccount,
+	listMinecraftAccounts,
+} from '@/platform/app-lib/minecraft-accounts/commands'
 import { renderSkinHead } from '@/platform/app-lib/skins/commands'
+
+import AccountPickerModal from './account-picker-modal.vue'
 
 const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
@@ -126,19 +137,14 @@ const emit = defineEmits<{
 	change: []
 }>()
 
-type MinecraftCredential = {
-	profile: {
-		id: string
-		name: string
-	}
-}
-
-const accounts: Ref<MinecraftCredential[]> = ref([])
+const accounts = ref<MinecraftAccount[]>([])
+const picker = ref<InstanceType<typeof AccountPickerModal>>()
 const loginDisabled = ref(false)
-const defaultUser = ref<string | undefined>()
 const equippedSkin = ref<Skin | null>(null)
 const equippedHeadUrl = ref<string>()
+const selectedAccount = computed(() => accounts.value.find((account) => account.active))
 let headRequest = 0
+let refreshRequest = 0
 
 async function updateHeadUrl(skin: Skin | null) {
 	const request = ++headRequest
@@ -150,22 +156,26 @@ async function updateHeadUrl(skin: Skin | null) {
 
 onUnmounted(() => {
 	headRequest++
+	refreshRequest++
 })
 
 async function refreshValues() {
-	defaultUser.value = await get_default_user().catch(handleError)
-	const userList = await users().catch(handleError)
-	accounts.value = Array.isArray(userList) ? [...userList] : []
-	accounts.value.sort((a, b) => (a.profile?.name ?? '').localeCompare(b.profile?.name ?? ''))
+	const request = ++refreshRequest
+	const userList = await listMinecraftAccounts().catch(handleError)
+	if (!userList || request !== refreshRequest) return
+	accounts.value = userList.sort((a, b) => a.profile.name.localeCompare(b.profile.name))
+	equippedSkin.value = null
+	void updateHeadUrl(null)
+	if (!selectedAccount.value || selectedAccount.value.offline || selectedAccount.value.ely_by) return
 
 	try {
 		const skins = await get_available_skins()
+		if (request !== refreshRequest) return
 		equippedSkin.value = skins.find((skin) => skin.is_equipped) ?? null
 
 		await updateHeadUrl(equippedSkin.value)
 	} catch {
-		equippedSkin.value = null
-		void updateHeadUrl(null)
+		// An unavailable skin service should not prevent switching accounts.
 	}
 }
 
@@ -193,10 +203,6 @@ defineExpose({
 
 await refreshValues()
 
-const selectedAccount = computed(() =>
-	accounts.value.find((account) => account.profile.id === defaultUser.value),
-)
-
 const avatarUrl = computed(() => {
 	if (equippedSkin.value?.texture_key) {
 		const cachedUrl = equippedHeadUrl.value
@@ -211,7 +217,7 @@ const avatarUrl = computed(() => {
 	return 'https://launcher-files.modrinth.com/assets/steve_head.png'
 })
 
-function getAccountAvatarUrl(account: MinecraftCredential) {
+function getAccountAvatarUrl(account: MinecraftAccount) {
 	if (
 		account.profile.id === selectedAccount.value?.profile?.id &&
 		equippedSkin.value?.texture_key
@@ -224,31 +230,30 @@ function getAccountAvatarUrl(account: MinecraftCredential) {
 	return `https://mc-heads.net/avatar/${account.profile.id}/128`
 }
 
-async function setAccount(account: MinecraftCredential) {
-	defaultUser.value = account.profile.id
-	await set_default_user(account.profile.id).catch(handleError)
+async function refreshAfterChange() {
 	await refreshValues()
 	emit('change')
 }
 
-async function login() {
-	loginDisabled.value = true
-	const loggedIn = await login_flow().catch(handleSevereError)
-
-	if (loggedIn) {
-		await setAccount(loggedIn)
+async function setAccount(account: MinecraftAccount) {
+	try {
+		await set_default_user(account.profile.id)
+		await refreshAfterChange()
+	} catch (error) {
+		handleError(error as Error)
 	}
+}
 
-	loginDisabled.value = false
+async function login() {
+	if (!loginDisabled.value) picker.value?.show()
 }
 
 async function logout(id: string) {
-	await remove_user(id).catch(handleError)
-	await refreshValues()
-	if (!selectedAccount.value && accounts.value.length > 0) {
-		await setAccount(accounts.value[0])
-	} else {
-		emit('change')
+	try {
+		await remove_user(id)
+		await refreshAfterChange()
+	} catch (error) {
+		handleError(error as Error)
 	}
 }
 
@@ -257,6 +262,11 @@ useAppEvent('process', async (e) => {
 		await refreshValues()
 	}
 })
+
+function accountType(account?: Pick<MinecraftAccount, 'ely_by' | 'offline'> | null) {
+	if (account?.ely_by) return messages.ely
+	return account?.offline ? messages.offline : messages.microsoft
+}
 
 const messages = defineMessages({
 	notSignedIn: {
@@ -275,13 +285,14 @@ const messages = defineMessages({
 		id: 'minecraft-account.select-account',
 		defaultMessage: 'Select account',
 	},
-	minecraftAccount: {
-		id: 'minecraft-account.label',
-		defaultMessage: 'Minecraft account',
+	microsoft: {
+		id: 'minecraft-account.type.microsoft',
+		defaultMessage: 'Microsoft account',
 	},
-	signInToMinecraft: {
-		id: 'minecraft-account.sign-in',
-		defaultMessage: 'Sign in to Minecraft',
+	ely: { id: 'minecraft-account.type.ely', defaultMessage: 'Ely.by' },
+	offline: {
+		id: 'minecraft-account.type.offline',
+		defaultMessage: 'Offline profile',
 	},
 })
 </script>

@@ -162,7 +162,7 @@
     "message": "ซ่อนป้ายชื่อ"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "ย่อ Modrinth App เมื่อ Minecraft เริ่มทำงาน"
+    "message": "ย่อ Voidrinth เมื่อ Minecraft เริ่มทำงาน"
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "ย่อแอปให้เล็กสุด"
@@ -708,7 +708,7 @@
     "message": "เพิ่มชุดเซิร์ฟเวอร์ก่อนแก้ไขข้อมูลที่ซิงก์แล้ว"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "การตั้งค่าที่มาจากม็อดจะปรากฏในส่วนนี้หลังจากที่ Modrinth ค้นพบมันจากชุดเซิร์ฟเวอร์ใดชุดหนึ่งของคุณ"
+    "message": "การตั้งค่าที่มาจากม็อดจะปรากฏในส่วนนี้หลังจากที่ Voidrinth ค้นพบมันจากชุดเซิร์ฟเวอร์ใดชุดหนึ่งของคุณ"
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "ใช้ตัวเลือกเกมเดียวกันกับทุกชุดเซิร์ฟเวอร์"

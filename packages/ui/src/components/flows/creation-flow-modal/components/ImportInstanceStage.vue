@@ -82,7 +82,7 @@
 				</Button>
 			</div>
 			<div v-else class="flex items-center gap-2">
-				<IconButton label="Browse for launcher path" @click="browseForLauncherPath">
+				<IconButton :label="formatMessage(localized.browseLauncher)" @click="browseForLauncherPath">
 					<FolderSearchIcon />
 				</IconButton>
 				<Input
@@ -338,4 +338,11 @@ async function addLauncherPath() {
 	newLauncherPath.value = ''
 	showAddPath.value = false
 }
+
+const localized = defineMessages({
+	browseLauncher: {
+		id: 'creation-flow.import.browse-launcher',
+		defaultMessage: 'Browse for launcher path',
+	},
+})
 </script>

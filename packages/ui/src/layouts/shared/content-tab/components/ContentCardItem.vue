@@ -215,6 +215,10 @@ const installTooltip = computed(() => {
 	if (props.installProgress == null) return formatMessage(commonMessages.installingLabel)
 	return `${formatMessage(commonMessages.installingLabel)} (${Math.round(props.installProgress)}%)`
 })
+
+const localized = defineMessages({
+	moreOptions: { id: 'content.card.more-options', defaultMessage: 'More options' },
+})
 </script>
 
 <template>
@@ -588,7 +592,7 @@ const installTooltip = computed(() => {
 			<TeleportOverflowMenu
 				v-if="overflowOptions?.length"
 				type="quiet"
-				label="More options"
+				:label="formatMessage(localized.moreOptions)"
 				:options="overflowOptions"
 				:disabled="isDisabled"
 			>

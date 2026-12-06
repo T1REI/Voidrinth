@@ -447,6 +447,7 @@ impl Settings {
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Theme {
+    Void,
     Dark,
     Light,
     Oled,
@@ -457,6 +458,7 @@ pub enum Theme {
 impl Theme {
     pub fn as_str(&self) -> &'static str {
         match self {
+            Theme::Void => "void",
             Theme::Dark => "dark",
             Theme::Light => "light",
             Theme::Oled => "oled",
@@ -467,6 +469,7 @@ impl Theme {
 
     pub fn from_string(string: &str) -> Theme {
         match string {
+            "void" => Theme::Void,
             "dark" => Theme::Dark,
             "light" => Theme::Light,
             "oled" => Theme::Oled,

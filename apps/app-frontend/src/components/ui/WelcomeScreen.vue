@@ -3,7 +3,7 @@ import { CircleSlashIcon, ImportIcon, PlusIcon } from '@modrinth/assets'
 import { Button, defineMessages, IntlFormatted, SplitButton, useVIntl } from '@modrinth/ui'
 import { computed, inject, onMounted, onUnmounted, ref } from 'vue'
 
-import modrinthSocialIcon from '../../assets/welcome/modrinth-social-icon.png'
+import VoidArt from '@/app/shell/void-art/void-art.vue'
 
 const showCreationModal = inject<() => void>('showCreationModal')
 const showImportModal = inject<() => void>('showImportModal')
@@ -17,7 +17,7 @@ const { formatMessage } = useVIntl()
 const messages = defineMessages({
 	welcomeTitle: {
 		id: 'app.welcome-screen.title',
-		defaultMessage: 'Welcome to Modrinth',
+		defaultMessage: 'Welcome to Voidrinth',
 	},
 	welcomeDescription: {
 		id: 'app.welcome-screen.description',
@@ -102,25 +102,21 @@ onUnmounted(() => {
 </script>
 
 <template>
-	<div class="flex flex-col min-h-full px-6 pb-6 pt-16">
-		<div class="relative flex grow items-center justify-center">
-			<div class="relative isolate flex flex-col items-center gap-6">
-				<div
-					class="dot-pattern pointer-events-none absolute left-1/2 -top-52 -z-10 h-[29.875rem] w-[min(25.9375rem,80vw)] -translate-x-1/2 rounded-2xl [@media(max-height:700px)]:h-[23rem]"
-					aria-hidden="true"
-				/>
-				<div class="size-[6.25rem]">
-					<img :src="modrinthSocialIcon" alt="" class="pointer-events-none size-full" />
-				</div>
+	<div class="welcome-screen flex min-h-full flex-col px-4 pb-6 pt-6 sm:px-6">
+		<div class="welcome-main flex grow items-center justify-center">
+			<div class="flex w-full flex-col items-center gap-5">
+				<VoidArt class="welcome-art" />
 				<div class="flex flex-col items-center gap-2">
-					<h1 class="m-0 flex items-center gap-2 text-2xl font-semibold leading-8 text-contrast">
+					<h1
+						class="m-0 flex items-center gap-2 text-center text-[clamp(1.5rem,3.5vw,2.75rem)] font-semibold leading-tight tracking-tight text-contrast"
+					>
 						{{ formatMessage(messages.welcomeTitle) }}
 					</h1>
 					<p class="m-0 text-center text-base leading-6 text-primary">
 						{{ formatMessage(messages.welcomeDescription) }}
 					</p>
 				</div>
-				<div class="flex w-72 flex-col items-center gap-4">
+				<div class="flex max-w-full flex-col items-center gap-4">
 					<SplitButton
 						type="colored"
 						color="brand"
@@ -134,7 +130,9 @@ onUnmounted(() => {
 						<PlusIcon />
 						{{ formatMessage(messages.createInstance) }}
 					</SplitButton>
-					<span class="flex items-center gap-1 text-sm leading-5 text-secondary">
+					<span
+						class="flex flex-wrap justify-center items-center gap-1 text-center text-sm leading-5 text-secondary"
+					>
 						<IntlFormatted :message-id="messages.quickCreateHint">
 							<template #shortcut="{ children }">
 								<kbd
@@ -149,10 +147,10 @@ onUnmounted(() => {
 			</div>
 		</div>
 		<div
-			class="flex flex-col h-max items-center justify-end gap-4 text-sm leading-5 text-secondary"
+			class="welcome-import mx-auto flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2 px-3 py-2 text-sm leading-5 text-secondary"
 		>
-			<span class="whitespace-nowrap">{{ formatMessage(messages.importPrompt) }}</span>
-			<Button size="lg" class="!font-medium" :disabled="offline" @click="showImportModal?.()">
+			<span>{{ formatMessage(messages.importPrompt) }}</span>
+			<Button size="sm" class="!font-medium" :disabled="offline" @click="showImportModal?.()">
 				<ImportIcon />
 				{{ formatMessage(messages.importFromLauncher) }}
 			</Button>
@@ -161,17 +159,21 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.dot-pattern {
-	background-image: radial-gradient(
-		circle,
-		color-mix(in srgb, var(--color-text-primary) 25%, transparent) 0.5px,
-		transparent 0.75px
+.welcome-screen {
+	gap: clamp(1rem, 4vh, 2.5rem);
+	background: radial-gradient(
+		ellipse at 50% 30%,
+		var(--welcome-ambient, transparent),
+		transparent 60%
 	);
-	background-size: 0.5625rem 0.5625rem;
-	opacity: 0.8;
-	-webkit-mask-image: radial-gradient(ellipse at center, black 10%, transparent 68%);
-	mask-image: radial-gradient(ellipse at center, black 10%, transparent 68%);
-	-webkit-mask-repeat: no-repeat;
-	mask-repeat: no-repeat;
+}
+
+.welcome-art {
+	width: min(100%, 38rem);
+	height: clamp(8rem, 30vh, 14rem);
+}
+
+.welcome-import {
+	border-top: 1px solid var(--color-button-border);
 }
 </style>

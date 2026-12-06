@@ -16,8 +16,22 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             get_default_user,
             set_default_user,
             get_users,
+            create_offline_user,
+            sign_in_ely,
         ])
         .build()
+}
+
+#[tauri::command]
+pub async fn sign_in_ely(
+    username: String,
+    password: String,
+    otp: Option<String>,
+) -> Result<minecraft_auth::ElySignInOutcome> {
+    Ok(
+        minecraft_auth::sign_in_ely(&username, &password, otp.as_deref())
+            .await?,
+    )
 }
 
 /// Checks if the authentication servers are reachable.
@@ -134,7 +148,11 @@ async fn sign_in<R: Runtime>(
                 window.url()?.query_pairs().find(|x| x.0 == "code")
         {
             window.close()?;
-            let previous_users = minecraft_auth::users().await?;
+            let previous_users = minecraft_auth::users()
+                .await?
+                .into_iter()
+                .filter(Credentials::is_microsoft)
+                .collect::<Vec<_>>();
             let credentials =
                 minecraft_auth::finish_login(&code.clone(), flow).await?;
 
@@ -174,8 +192,38 @@ pub async fn set_default_user(user: uuid::Uuid) -> Result<()> {
     Ok(minecraft_auth::set_default_user(user).await?)
 }
 
-/// Get a copy of the list of all user credentials
+#[derive(serde::Serialize)]
+pub struct MinecraftAccount {
+    profile: MinecraftAccountProfile,
+    offline: bool,
+    ely_by: bool,
+    active: bool,
+}
+
+#[derive(serde::Serialize)]
+struct MinecraftAccountProfile {
+    id: uuid::Uuid,
+    name: String,
+}
+
 #[tauri::command]
-pub async fn get_users() -> Result<Vec<Credentials>> {
-    Ok(minecraft_auth::users().await?)
+pub async fn get_users() -> Result<Vec<MinecraftAccount>> {
+    Ok(minecraft_auth::users()
+        .await?
+        .into_iter()
+        .map(|user| MinecraftAccount {
+            profile: MinecraftAccountProfile {
+                id: user.offline_profile.id,
+                name: user.offline_profile.name,
+            },
+            offline: user.offline,
+            ely_by: user.ely_by,
+            active: user.active,
+        })
+        .collect())
+}
+
+#[tauri::command]
+pub async fn create_offline_user(name: String) -> Result<Option<uuid::Uuid>> {
+    Ok(minecraft_auth::create_offline_user(&name).await?)
 }

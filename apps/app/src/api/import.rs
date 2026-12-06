@@ -11,6 +11,9 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             get_importable_instances,
             is_valid_importable_instance,
             get_default_launcher_path,
+            detect_modrinth,
+            inspect_modrinth,
+            import_modrinth,
         ])
         .build()
 }
@@ -46,4 +49,22 @@ pub async fn get_default_launcher_path(
     launcher_type: ImportLauncherType,
 ) -> Result<Option<PathBuf>> {
     Ok(import::get_default_launcher_path(launcher_type))
+}
+
+#[tauri::command]
+pub async fn detect_modrinth()
+-> Option<theseus::modrinth_import::ModrinthSource> {
+    theseus::modrinth_import::detect().await
+}
+
+#[tauri::command]
+pub async fn inspect_modrinth(
+    path: PathBuf,
+) -> Result<theseus::modrinth_import::ModrinthSource> {
+    Ok(theseus::modrinth_import::inspect(path).await?)
+}
+
+#[tauri::command]
+pub async fn import_modrinth(path: PathBuf) -> Result<()> {
+    Ok(theseus::modrinth_import::import(path).await?)
 }

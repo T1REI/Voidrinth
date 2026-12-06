@@ -27,13 +27,13 @@
 				class="flex min-w-0 flex-col gap-2"
 			>
 				<Button :disabled="isIconActionDisabled" @click="triggerFileInput">
-					<UploadIcon /> Upload icon
+					<UploadIcon /> {{ formatMessage(surfaceMessages.uploadIcon) }}
 				</Button>
 				<Button :disabled="isIconActionDisabled" @click="openIconEditor">
 					<PaletteIcon /> {{ editorConfig ? 'Edit created icon' : 'Create an icon' }}
 				</Button>
 				<Button :disabled="isIconActionDisabled" @click="resetIcon">
-					<TransferIcon /> Reset icon
+					<TransferIcon /> {{ formatMessage(surfaceMessages.resetIcon) }}
 				</Button>
 			</div>
 		</div>
@@ -87,17 +87,20 @@
 					/>
 					<EditIcon v-else aria-hidden="true" class="h-10 w-10 text-primary" />
 				</div>
-				<template #upload> <UploadIcon /> Upload icon </template>
+				<template #upload>
+					<UploadIcon /> {{ formatMessage(surfaceMessages.uploadIcon) }}
+				</template>
 				<template #create>
 					<PaletteIcon /> {{ editorConfig ? 'Edit created icon' : 'Create an icon' }}
 				</template>
-				<template #sync> <TransferIcon /> Reset icon </template>
+				<template #sync> <TransferIcon /> {{ formatMessage(surfaceMessages.resetIcon) }} </template>
 			</TeleportOverflowMenu>
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import { type Archon, ModrinthApiError } from '@modrinth/api-client'
 import { EditIcon, PaletteIcon, SpinnerIcon, TransferIcon, UploadIcon } from '@modrinth/assets'
 import { useQueryClient } from '@tanstack/vue-query'
@@ -289,4 +292,9 @@ const triggerFileInput = () => {
 	window.addEventListener('focus', handleWindowFocus, { once: true })
 	input.click()
 }
+
+const surfaceMessages = defineMessages({
+	uploadIcon: { id: 'server.icon.upload-icon', defaultMessage: 'Upload icon' },
+	resetIcon: { id: 'server.icon.reset-icon', defaultMessage: 'Reset icon' },
+})
 </script>

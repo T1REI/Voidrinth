@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            UPDATE minecraft_users\n            SET username = $1, access_token = $2, refresh_token = $3, expires = $4\n            WHERE uuid = $5 AND offline = FALSE\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "d2320174df40e73aeca41682c3add441819b12d36ccafd9414fbcc731e24f01e"
+}

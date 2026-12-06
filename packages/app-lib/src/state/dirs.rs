@@ -1,4 +1,5 @@
 //! Theseus directory information
+pub mod modrinth_import;
 pub(crate) mod move_app_directory;
 use crate::ErrorKind;
 use crate::state::{Settings, State};
@@ -34,7 +35,12 @@ impl DirectoryInfo {
     // Get the settings directory
     // init() is not needed for this function
     pub fn initial_settings_dir_path(app_identifier: &str) -> Option<PathBuf> {
-        Self::env_path("THESEUS_CONFIG_DIR")
+        let base = Self::base_settings_dir(app_identifier)?;
+        Some(modrinth_import::active_profile().unwrap_or(base))
+    }
+
+    pub(crate) fn base_settings_dir(app_identifier: &str) -> Option<PathBuf> {
+        Self::env_path("VOIDRINTH_CONFIG_DIR")
             .or_else(|| Some(dirs::data_dir()?.join(app_identifier)))
     }
 
@@ -52,7 +58,7 @@ impl DirectoryInfo {
         fs::create_dir_all(&settings_dir)
             .await
             .context(ErrorKind::FSError(
-                "error creating Theseus config directory".to_string(),
+                "error creating Voidrinth config directory".to_string(),
             ))?;
 
         let config_dir =

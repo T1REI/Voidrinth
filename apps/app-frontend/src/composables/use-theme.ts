@@ -1,8 +1,8 @@
 import { prepareThemeColorTransition } from '@modrinth/ui'
 import { computed, reactive, ref, watch } from 'vue'
 
-export const THEME_OPTIONS = ['dark', 'light', 'oled', 'retro', 'system'] as const
-export const DARK_THEMES = ['dark', 'oled', 'retro'] as const
+export const THEME_OPTIONS = ['void', 'dark', 'light', 'oled', 'retro', 'system'] as const
+export const DARK_THEMES = ['void', 'dark', 'oled', 'retro'] as const
 
 export type ColorTheme = (typeof THEME_OPTIONS)[number]
 export type DarkTheme = (typeof DARK_THEMES)[number]
@@ -32,7 +32,7 @@ function loadPreferredTheme(): ColorTheme {
 		}
 	}
 
-	return 'dark'
+	return 'void'
 }
 
 function loadPreferredDarkTheme(): DarkTheme {
@@ -45,7 +45,7 @@ function loadPreferredDarkTheme(): DarkTheme {
 		// storage blocked or full
 	}
 
-	return 'dark'
+	return 'void'
 }
 
 const preferred = ref<ColorTheme>(loadPreferredTheme())
@@ -108,19 +108,22 @@ watch(
 	{ immediate: true },
 )
 
+function resolveAccountTheme(appearance: { auto: boolean; theme: string }): ColorTheme {
+	if (appearance.auto) return 'system'
+	if (appearance.theme === 'dark' && preferred.value === 'void') return 'void'
+	if (isDarkTheme(appearance.theme) || appearance.theme === 'light') return appearance.theme
+	return preferred.value
+}
+
 function applyAccountAppearance(appearance: { auto: boolean; theme: string }): void {
-	if (isDarkTheme(appearance.theme)) {
+	if (
+		isDarkTheme(appearance.theme) &&
+		!(appearance.theme === 'dark' && preferredDark.value === 'void')
+	) {
 		preferredDark.value = appearance.theme
 	}
 
-	if (appearance.auto) {
-		preferred.value = 'system'
-		return
-	}
-
-	if ((THEME_OPTIONS as readonly string[]).includes(appearance.theme)) {
-		preferred.value = appearance.theme as ColorTheme
-	}
+	preferred.value = resolveAccountTheme(appearance)
 }
 
 const theme = reactive({
@@ -132,6 +135,7 @@ const theme = reactive({
 	advancedRendering,
 	options: THEME_OPTIONS,
 	applyAccountAppearance,
+	resolveAccountTheme,
 })
 
 export function useTheme() {

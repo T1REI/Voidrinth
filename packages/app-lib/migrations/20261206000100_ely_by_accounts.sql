@@ -1,0 +1,1 @@
+ALTER TABLE minecraft_users ADD COLUMN ely_by INTEGER NOT NULL DEFAULT 0;

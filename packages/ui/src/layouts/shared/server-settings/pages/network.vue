@@ -2,7 +2,11 @@
 	<div>
 		<Teleport to="body">
 			<div class="relative z-[100]">
-				<NewModal ref="editAllocationModal" header="Edit allocation" width="550px">
+				<NewModal
+					ref="editAllocationModal"
+					:header="formatMessage(surfaceMessages.editAllocation)"
+					width="550px"
+				>
 					<form class="flex w-full flex-col gap-2" @submit.prevent="editAllocation">
 						<label for="edit-allocation-name" class="font-semibold text-contrast"> Name </label>
 						<Input
@@ -13,7 +17,7 @@
 							wrapper-class="w-full"
 							:maxlength="32"
 							:disabled="!canUseAdvancedSettings"
-							placeholder="e.g. Secondary allocation"
+							:placeholder="formatMessage(surfaceMessages.eGSecondaryAllocation)"
 						/>
 						<div class="mb-1 mt-4 flex justify-end gap-2.5">
 							<Button @click="editAllocationModal?.hide()">Cancel</Button>
@@ -24,7 +28,7 @@
 								:disabled="!editAllocationName || creatingAllocation || !canUseAdvancedSettings"
 								native-type="submit"
 							>
-								<SaveIcon /> Update allocation
+								<SaveIcon /> {{ formatMessage(surfaceMessages.updateAllocation) }}
 							</Button>
 						</div>
 					</form>
@@ -32,7 +36,7 @@
 
 				<ConfirmModal
 					ref="confirmDeleteModal"
-					title="Deleting allocation"
+					:title="formatMessage(surfaceMessages.deletingAllocation)"
 					:description="`You are deleting the allocation ${allocationToDelete}. This cannot be reserved again. Are you sure you want to proceed?`"
 					proceed-label="Delete"
 					@proceed="confirmDeleteAllocation"
@@ -51,10 +55,12 @@
 							<div class="grid place-content-center rounded-full bg-bg-orange p-4">
 								<IssuesIcon class="size-12 text-orange" />
 							</div>
-							<h1 class="m-0 mb-2 w-fit text-4xl font-semibold">Failed to load network settings</h1>
+							<h1 class="m-0 mb-2 w-fit text-4xl font-semibold">
+								{{ formatMessage(surfaceMessages.failedToLoadNetworkSettings) }}
+							</h1>
 						</div>
 						<p class="text-md text-secondary">
-							We couldn't load your server's network settings. Here's what we know:
+							{{ formatMessage(surfaceMessages.weCouldnTLoadYourServerSNetwork) }}
 							<span class="break-all font-mono">{{
 								allocationsError?.message ?? 'Unknown error'
 							}}</span>
@@ -83,7 +89,7 @@
 								wrapper-class="w-full sm:w-auto sm:grow sm:max-w-[400px]"
 								:maxlength="32"
 								:disabled="!canUseAdvancedSettings"
-								placeholder="e.g. Secondary allocation"
+								:placeholder="formatMessage(surfaceMessages.eGSecondaryAllocation)"
 							/>
 
 							<Button
@@ -95,7 +101,7 @@
 								@click="addNewAllocation"
 							>
 								<PlusIcon />
-								<span>Create allocation</span>
+								<span>{{ formatMessage(surfaceMessages.createAllocation) }}</span>
 							</Button>
 						</div>
 
@@ -194,15 +200,18 @@
 							</template>
 						</Table>
 						<span>
-							Create additional ports for internet-facing features like map viewers or voice chat
-							mods.
+							{{
+								formatMessage(surfaceMessages.createAdditionalPortsForInternetFacingFeaturesLike)
+							}}
 						</span>
 					</div>
 
 					<!-- DNS records section -->
 					<div class="flex flex-col gap-2.5">
 						<label for="user-domain" class="flex flex-col gap-2">
-							<span class="text-lg font-semibold text-contrast">DNS records</span>
+							<span class="text-lg font-semibold text-contrast">{{
+								formatMessage(surfaceMessages.dnsRecords)
+							}}</span>
 						</label>
 						<div class="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
 							<Input
@@ -291,7 +300,7 @@
 						</Table>
 
 						<span>
-							Set up your personal domain to connect to your server via custom DNS records.
+							{{ formatMessage(surfaceMessages.setUpYourPersonalDomainToConnectTo) }}
 						</span>
 					</div>
 				</div>
@@ -301,6 +310,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import {
 	CopyIcon,
 	IssuesIcon,
@@ -533,4 +543,46 @@ const copyText = (text: string) => {
 		text: `${text} has been copied to your clipboard`,
 	})
 }
+
+const { formatMessage } = useVIntl()
+const surfaceMessages = defineMessages({
+	createAdditionalPortsForInternetFacingFeaturesLike: {
+		id: 'server.settings.network.create-additional-ports-for-internet-facing-features-like',
+		defaultMessage:
+			'Create additional ports for internet-facing features like map viewers or voice chat mods.',
+	},
+	setUpYourPersonalDomainToConnectTo: {
+		id: 'server.settings.network.set-up-your-personal-domain-to-connect-to',
+		defaultMessage: 'Set up your personal domain to connect to your server via custom DNS records.',
+	},
+	weCouldnTLoadYourServerSNetwork: {
+		id: 'server.settings.network.we-couldn-t-load-your-server-s-network',
+		defaultMessage: "We couldn't load your server's network settings. Here's what we know:",
+	},
+	failedToLoadNetworkSettings: {
+		id: 'server.settings.network.failed-to-load-network-settings',
+		defaultMessage: 'Failed to load network settings',
+	},
+	eGSecondaryAllocation: {
+		id: 'server.settings.network.e-g-secondary-allocation',
+		defaultMessage: 'e.g. Secondary allocation',
+	},
+	deletingAllocation: {
+		id: 'server.settings.network.deleting-allocation',
+		defaultMessage: 'Deleting allocation',
+	},
+	updateAllocation: {
+		id: 'server.settings.network.update-allocation',
+		defaultMessage: 'Update allocation',
+	},
+	createAllocation: {
+		id: 'server.settings.network.create-allocation',
+		defaultMessage: 'Create allocation',
+	},
+	editAllocation: {
+		id: 'server.settings.network.edit-allocation',
+		defaultMessage: 'Edit allocation',
+	},
+	dnsRecords: { id: 'server.settings.network.dns-records', defaultMessage: 'DNS records' },
+})
 </script>

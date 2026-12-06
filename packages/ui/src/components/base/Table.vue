@@ -73,7 +73,7 @@
 						<td :colspan="columnSpan" class="border-solid border-0 border-t border-surface-4 p-0">
 							<slot name="empty-state">
 								<div class="text-secondary flex h-64 items-center justify-center">
-									No data available.
+									{{ formatMessage(localized.empty) }}
 								</div>
 							</slot>
 						</td>
@@ -133,7 +133,7 @@
 						<td :colspan="columnSpan" class="border-solid border-0 border-t border-surface-4 p-0">
 							<slot name="empty-state">
 								<div class="text-secondary flex h-64 items-center justify-center">
-									No data available.
+									{{ formatMessage(localized.empty) }}
 								</div>
 							</slot>
 						</td>
@@ -212,6 +212,7 @@
 	lang="ts"
 	generic="K extends string = string, T extends Record<string, unknown> = Record<K, unknown>"
 >
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { ChevronDownIcon, ChevronUpIcon } from '@modrinth/assets'
 import { computed, ref, toRef, useSlots } from 'vue'
 
@@ -490,4 +491,9 @@ function handleSort(columnKey: string) {
 function getOppositeSortDirection(direction: SortDirection): SortDirection {
 	return direction === 'asc' ? 'desc' : 'asc'
 }
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	empty: { id: 'table.empty', defaultMessage: 'No data available.' },
+})
 </script>

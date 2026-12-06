@@ -47,7 +47,7 @@
 		>
 			<slot name="game-versions">
 				<FilterIcon class="h-5 w-5 text-secondary" />
-				Game versions
+				{{ formatMessage(surfaceMessages.gameVersions) }}
 			</slot>
 			<template v-if="hasAnySnapshots" #footer>
 				<Checkbox v-model="showSnapshots" class="mx-1" :label="`Show all versions`" />
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import type { Labrinth } from '@modrinth/api-client'
 import { FilterIcon } from '@modrinth/assets'
 import { formatLoader, useVIntl } from '@modrinth/ui'
@@ -156,5 +157,9 @@ function updateFilters() {
 defineExpose({
 	selectedGameVersions,
 	selectedPlatforms,
+})
+
+const surfaceMessages = defineMessages({
+	gameVersions: { id: 'server.content.filter.game-versions', defaultMessage: 'Game versions' },
 })
 </script>

@@ -1,10 +1,12 @@
 //! Authentication flow interface
 
-use anyhow::Context;
 use reqwest::StatusCode;
 
 use crate::State;
 use crate::analytics::{self, AppEventType, MicrosoftSignInFailureReason};
+pub use crate::state::ely_by::{
+    SignInOutcome as ElySignInOutcome, sign_in as sign_in_ely,
+};
 use crate::state::{
     Credentials, MinecraftAuthenticationError, MinecraftLoginFlow,
 };
@@ -54,22 +56,28 @@ pub async fn finish_login(
 #[tracing::instrument]
 pub async fn get_default_user() -> crate::Result<Option<uuid::Uuid>> {
     let state = State::get().await?;
-    let user = Credentials::get_default_credential(&state.pool).await?;
+    let user = Credentials::get_active(&state.pool).await?;
     Ok(user.map(|user| user.offline_profile.id))
 }
 
 #[tracing::instrument]
 pub async fn set_default_user(user: uuid::Uuid) -> crate::Result<()> {
     let state = State::get().await?;
-    let users = Credentials::get_all(&state.pool).await?;
-    let (_, mut user) = users
-        .remove(&user)
-        .context(format!("tried to get nonexistent user with ID {user}"))?;
+    Credentials::activate(user, &state.pool).await
+}
 
-    user.active = true;
-    user.upsert(&state.pool).await?;
-
-    Ok(())
+pub async fn create_offline_user(
+    name: &str,
+) -> crate::Result<Option<uuid::Uuid>> {
+    let state = State::get().await?;
+    let user = Credentials::create_offline(name, &state.pool).await?;
+    if user.is_some()
+        && let Err(error) =
+            crate::onboarding_checklist::mark_logged_into_minecraft().await
+    {
+        tracing::warn!("Failed to update Minecraft onboarding: {error}");
+    }
+    Ok(user)
 }
 
 /// Remove a user account from the database
@@ -77,26 +85,34 @@ pub async fn set_default_user(user: uuid::Uuid) -> crate::Result<()> {
 pub async fn remove_user(uuid: uuid::Uuid) -> crate::Result<()> {
     let state = State::get().await?;
 
-    let users = Credentials::get_all(&state.pool).await?;
+    let mut transaction = state.pool.begin_with("BEGIN IMMEDIATE").await?;
+    let users = Credentials::get_all(&mut *transaction).await?;
+    let Some((uuid, user)) = users.remove(&uuid) else {
+        return Ok(());
+    };
 
-    if let Some((uuid, user)) = users.remove(&uuid) {
-        Credentials::remove(uuid, &state.pool).await?;
+    Credentials::remove(uuid, &mut *transaction).await?;
+    if user.active {
+        let next = users
+            .iter()
+            .min_by_key(|entry| (entry.offline, *entry.key()))
+            .map(|entry| *entry.key());
+        if let Some(next) = next {
+            Credentials::activate(next, &mut *transaction).await?;
+        }
+    }
+    transaction.commit().await?;
 
+    if user.is_microsoft() {
+        let remaining =
+            users.iter().filter(|entry| entry.is_microsoft()).count();
         analytics::add_event(
             "Generic",
             AppEventType::MicrosoftSignOut {
-                num_accounts_left: u32::try_from(users.len())
-                    .unwrap_or(u32::MAX),
+                num_accounts_left: u32::try_from(remaining).unwrap_or(u32::MAX),
                 was_active_account: user.active,
             },
         );
-
-        if user.active
-            && let Some((_, mut user)) = users.into_iter().next()
-        {
-            user.active = true;
-            user.upsert(&state.pool).await?;
-        }
     }
 
     Ok(())

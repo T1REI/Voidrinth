@@ -1,38 +1,16 @@
 <script setup lang="ts">
-import { RefreshCwIcon, Settings2Icon } from '@modrinth/assets'
-import {
-	Button,
-	defineMessages,
-	injectNotificationManager,
-	injectPageContext,
-	Toggle,
-	useVIntl,
-} from '@modrinth/ui'
+import { RefreshCwIcon } from '@modrinth/assets'
+import { Button, defineMessages, injectNotificationManager, Toggle, useVIntl } from '@modrinth/ui'
 import { ref, watch } from 'vue'
 
-import { open_ads_consent_preferences } from '@/helpers/ads.js'
 import { get, set } from '@/helpers/settings.ts'
 import { resetAnalyticsInstallationId } from '@/platform/app-lib/settings/commands'
 
 const { formatMessage } = useVIntl()
 const { addNotification, handleError } = injectNotificationManager()
-const { adConsentAvailable } = injectPageContext()
 const settings = ref(await get())
 
 const messages = defineMessages({
-	adsConsentTitle: {
-		id: 'app.ads-consent.title',
-		defaultMessage: 'Your privacy and how ads support Modrinth',
-	},
-	adsConsentIntro: {
-		id: 'app.settings.privacy.ads-consent.intro',
-		defaultMessage:
-			'Ads make Modrinth possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance. You can opt out or manage your preferences below.',
-	},
-	adsConsentManage: {
-		id: 'app.ads-consent.manage',
-		defaultMessage: 'Manage preferences',
-	},
 	telemetryTitle: {
 		id: 'app.settings.privacy.telemetry.title',
 		defaultMessage: 'Telemetry',
@@ -53,7 +31,7 @@ const messages = defineMessages({
 	installationIdDescription: {
 		id: 'app.settings.privacy.telemetry.installation-id.description',
 		defaultMessage:
-			"The installation ID is a randomly generated identifier for this copy of the Modrinth app. It isn't linked to your name, email, or account.",
+			"The installation ID is a randomly generated identifier for this copy of Voidrinth. It isn't linked to your name, email, or account.",
 	},
 	resetInstallationId: {
 		id: 'app.settings.privacy.telemetry.reset-installation-id',
@@ -70,13 +48,9 @@ const messages = defineMessages({
 	discordRichPresenceDescription: {
 		id: 'app.settings.privacy.discord-rich-presence.description',
 		defaultMessage:
-			'Show Modrinth App as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart.',
+			'Show Voidrinth as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart.',
 	},
 })
-
-async function manageAdsPreferences() {
-	await open_ads_consent_preferences().catch(handleError)
-}
 
 const resettingInstallationId = ref(false)
 
@@ -119,21 +93,6 @@ watch(
 			</p>
 		</div>
 		<Toggle id="disable-discord-rpc" v-model="settings.discord_rpc" />
-	</div>
-
-	<div v-if="adConsentAvailable" class="mt-6">
-		<h2 class="m-0 text-lg font-semibold text-contrast">
-			{{ formatMessage(messages.adsConsentTitle) }}
-		</h2>
-		<div class="mt-2 flex flex-col gap-2.5 items-start">
-			<Button @click="manageAdsPreferences">
-				<Settings2Icon aria-hidden="true" />
-				{{ formatMessage(messages.adsConsentManage) }}
-			</Button>
-			<div>
-				{{ formatMessage(messages.adsConsentIntro) }}
-			</div>
-		</div>
 	</div>
 
 	<section class="mt-8 border-0 border-t border-solid border-divider pt-6">

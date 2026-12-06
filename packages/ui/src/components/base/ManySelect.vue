@@ -20,7 +20,7 @@
 					ref="searchInput"
 					v-model="searchQuery"
 					:icon="SearchIcon"
-					placeholder="Search..."
+					:placeholder="formatMessage(surfaceMessages.search)"
 					type="text"
 					wrapper-class="mb-2 w-full"
 					@keydown.enter="
@@ -65,6 +65,7 @@
 	</TeleportPopoutMenu>
 </template>
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { CheckIcon, DropdownIcon, SearchIcon } from '@modrinth/assets'
 import { computed, ref } from 'vue'
 
@@ -141,4 +142,9 @@ function toggleOption(id: Option) {
 		manyValues.value = [...manyValues.value, id]
 	}
 }
+
+const { formatMessage } = useVIntl()
+const surfaceMessages = defineMessages({
+	search: { id: 'many-select.search', defaultMessage: 'Search...' },
+})
 </script>

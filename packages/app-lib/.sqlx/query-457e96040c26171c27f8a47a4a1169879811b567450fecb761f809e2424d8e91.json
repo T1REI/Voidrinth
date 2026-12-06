@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            INSERT INTO minecraft_users (uuid, active, username, access_token, refresh_token, expires, offline)\n            VALUES ($1, FALSE, $2, '', '', 0, TRUE)\n            ON CONFLICT DO NOTHING\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "457e96040c26171c27f8a47a4a1169879811b567450fecb761f809e2424d8e91"
+}

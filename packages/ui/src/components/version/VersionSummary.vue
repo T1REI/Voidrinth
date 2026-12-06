@@ -22,7 +22,7 @@
 			<DownloadIcon aria-hidden="true" /> Download
 		</ButtonLink>
 		<IconButton
-			label="View version"
+			:label="formatMessage(localized.viewVersion)"
 			class="min-w-0"
 			@click="
 				emit('onNavigate', `/project/${props.version.project_id}/version/${props.version.id}`)
@@ -34,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { DownloadIcon, ExternalIcon } from '@modrinth/assets'
 import type { Version, VersionFile } from '@modrinth/utils'
 import { computed } from 'vue'
@@ -62,4 +63,9 @@ const emit = defineEmits<{
 	onDownload: []
 	onNavigate: [url: string]
 }>()
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	viewVersion: { id: 'version.summary.view-version', defaultMessage: 'View version' },
+})
 </script>

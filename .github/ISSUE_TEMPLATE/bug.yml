@@ -1,0 +1,22 @@
+name: Launcher bug
+description: Report a problem in Voidrinth for Windows
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Voidrinth and Windows versions
+      placeholder: Voidrinth 0.1.0, Windows 11 24H2
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the steps to reproduce the issue and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Logs or screenshots
+      description: Optional. Remove private paths, tokens, and account data before attaching files.

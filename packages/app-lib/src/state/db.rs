@@ -1,11 +1,23 @@
 use crate::ErrorKind;
 use crate::state::DirectoryInfo;
+use sha2::{Digest, Sha384};
+use sqlx::migrate::Migrator;
 use sqlx::sqlite::{
     SqliteConnectOptions, SqliteJournalMode, SqlitePoolOptions,
 };
 use sqlx::{Pool, Sqlite};
 use std::path::Path;
 use std::time::Duration;
+
+static APP_MIGRATIONS: Migrator = sqlx::migrate!();
+
+/// Upstream left the line endings of these four scripts to Git's local settings.
+const LEGACY_NATIVE_EOL_MIGRATIONS: &[i64] = &[
+    20240711194701,
+    20240813205023,
+    20240930001852,
+    20241222013857,
+];
 
 pub(crate) async fn connect(
     app_identifier: &str,
@@ -30,11 +42,15 @@ async fn connect_app_db(db_path: &Path) -> crate::Result<Pool<Sqlite>> {
             "Continuing without a pre-migration app database backup: {err}"
         );
     }
-    open_migrated_app_db(db_path).await
+    open_migrated_app_db(db_path, false).await
 }
 
-async fn open_migrated_app_db(db_path: &Path) -> crate::Result<Pool<Sqlite>> {
+pub(crate) async fn open_migrated_app_db(
+    db_path: &Path,
+    keep_imported_theme: bool,
+) -> crate::Result<Pool<Sqlite>> {
     let pool = open_app_db_pool(db_path).await?;
+    normalize_legacy_migration_checksums(&pool).await?;
 
     if let Err(err) = stale_data_cleanup(&pool).await {
         tracing::warn!(
@@ -42,7 +58,8 @@ async fn open_migrated_app_db(db_path: &Path) -> crate::Result<Pool<Sqlite>> {
         );
     }
 
-    sqlx::migrate!().run(&pool).await?;
+    APP_MIGRATIONS.run(&pool).await?;
+    apply_void_theme_default(&pool, keep_imported_theme).await?;
     record_current_app_version(&pool).await?;
 
     if let Err(err) = stale_data_cleanup(&pool).await {
@@ -52,6 +69,64 @@ async fn open_migrated_app_db(db_path: &Path) -> crate::Result<Pool<Sqlite>> {
     }
 
     Ok(pool)
+}
+
+async fn normalize_legacy_migration_checksums(
+    pool: &Pool<Sqlite>,
+) -> crate::Result<()> {
+    let mut tx = pool.begin_with("BEGIN IMMEDIATE").await?;
+    let has_migrations: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = '_sqlx_migrations')",
+    )
+    .fetch_one(&mut *tx)
+    .await?;
+    if has_migrations {
+        for migration in APP_MIGRATIONS.iter().filter(|migration| {
+            LEGACY_NATIVE_EOL_MIGRATIONS.contains(&migration.version)
+        }) {
+            let lf = migration.sql.as_str().replace("\r\n", "\n");
+            for sql in [lf.replace('\n', "\r\n"), lf] {
+                let equivalent = Sha384::digest(sql.as_bytes());
+                if equivalent.as_slice() == migration.checksum.as_ref() {
+                    continue;
+                }
+                sqlx::query(
+                    "UPDATE _sqlx_migrations SET checksum = ? WHERE version = ? AND success AND checksum = ?",
+                )
+                .bind(migration.checksum.as_ref())
+                .bind(migration.version)
+                .bind(equivalent.as_slice())
+                .execute(&mut *tx)
+                .await?;
+            }
+        }
+    }
+    tx.commit().await?;
+    Ok(())
+}
+
+async fn apply_void_theme_default(
+    pool: &Pool<Sqlite>,
+    keep_imported_theme: bool,
+) -> crate::Result<()> {
+    let mut tx = pool.begin_with("BEGIN IMMEDIATE").await?;
+    let applied = sqlx::query(
+        "INSERT INTO app_metadata (key, value)
+         VALUES ('void_theme_default', 'applied')
+         ON CONFLICT(key) DO NOTHING",
+    )
+    .execute(&mut *tx)
+    .await?;
+
+    if applied.rows_affected() > 0 && !keep_imported_theme {
+        sqlx::query(
+            "UPDATE settings SET theme = 'void' WHERE id = 0 AND theme = 'dark'",
+        )
+        .execute(&mut *tx)
+        .await?;
+    }
+    tx.commit().await?;
+    Ok(())
 }
 
 async fn open_app_db_pool(db_path: &Path) -> crate::Result<Pool<Sqlite>> {
@@ -137,4 +212,59 @@ async fn stale_data_cleanup(pool: &Pool<Sqlite>) -> crate::Result<()> {
     tx.commit().await?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use sqlx::migrate::MigrateError;
+
+    #[tokio::test]
+    async fn accepts_the_same_historical_sql_with_windows_line_endings()
+    -> crate::Result<()> {
+        let dir = tempfile::tempdir()?;
+        let scripts = dir.path().join("legacy-migrations");
+        std::fs::create_dir(&scripts)?;
+        for migration in APP_MIGRATIONS.iter().filter(|migration| {
+            LEGACY_NATIVE_EOL_MIGRATIONS.contains(&migration.version)
+        }) {
+            let sql = migration.sql.as_str().replace("\r\n", "\n");
+            std::fs::write(
+                scripts.join(format!("{}_legacy.sql", migration.version)),
+                sql.replace('\n', "\r\n"),
+            )?;
+        }
+        let old_migrator = Migrator::new(scripts.as_path()).await?;
+        let path = dir.path().join("app.db");
+        let pool = open_app_db_pool(&path).await?;
+        old_migrator.run(&pool).await?;
+        assert!(matches!(
+            APP_MIGRATIONS.run(&pool).await,
+            Err(MigrateError::VersionMismatch(20240711194701))
+        ));
+        pool.close().await;
+
+        let pool = open_migrated_app_db(&path, true).await?;
+        APP_MIGRATIONS.run(&pool).await?;
+        pool.close().await;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn rejects_a_checksum_for_different_sql() -> crate::Result<()> {
+        let dir = tempfile::tempdir()?;
+        let pool = open_app_db_pool(&dir.path().join("app.db")).await?;
+        APP_MIGRATIONS.run(&pool).await?;
+        sqlx::query("UPDATE _sqlx_migrations SET checksum = zeroblob(48) WHERE version = 20240711194701")
+            .execute(&pool)
+            .await?;
+
+        normalize_legacy_migration_checksums(&pool).await?;
+        assert!(matches!(
+            APP_MIGRATIONS.run(&pool).await,
+            Err(MigrateError::VersionMismatch(20240711194701))
+        ));
+        pool.close().await;
+        Ok(())
+    }
 }

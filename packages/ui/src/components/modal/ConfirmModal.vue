@@ -20,22 +20,23 @@
 			</template>
 			<slot />
 			<label v-if="hasToType" for="confirmation">
-				<span>
-					To confirm you want to proceed, type
-					<span class="font-semibold text-contrast">{{ confirmationText }}</span> below:
-				</span>
+				<IntlFormatted :message-id="messages.confirmation" :values="{ text: confirmationText }">
+					<template #phrase="{ children }">
+						<span class="font-semibold text-contrast"><component :is="() => children" /></span>
+					</template>
+				</IntlFormatted>
 			</label>
 			<Input
 				v-if="hasToType"
 				id="confirmation"
 				v-model="confirmation_typed"
-				placeholder="Type here..."
+				:placeholder="formatMessage(messages.placeholder)"
 				wrapper-class="max-w-[20rem]"
 			/>
 			<div class="flex gap-2 justify-end">
 				<Button @click="hide()">
 					<XIcon />
-					Cancel
+					{{ formatMessage(commonMessages.cancelButton) }}
 				</Button>
 				<Button
 					type="colored"
@@ -44,7 +45,7 @@
 					@click="proceed"
 				>
 					<component :is="proceedIcon" />
-					{{ proceedLabel }}
+					{{ proceedLabel ?? formatMessage(messages.proceed) }}
 				</Button>
 			</div>
 		</div>
@@ -59,7 +60,20 @@ import { computed, ref } from 'vue'
 import { Button } from '#ui/components/base/buttons'
 
 import Input from '../base/inputs/Input.vue'
+import IntlFormatted from '../base/IntlFormatted.vue'
+import { defineMessages, useVIntl } from '../../composables/i18n'
+import { commonMessages } from '../../utils/common-messages'
 import NewModal from './NewModal.vue'
+
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	confirmation: {
+		id: 'confirm-modal.confirmation',
+		defaultMessage: 'To continue, type <phrase>{text}</phrase> below:',
+	},
+	placeholder: { id: 'confirm-modal.placeholder', defaultMessage: 'Type here…' },
+	proceed: { id: 'confirm-modal.proceed', defaultMessage: 'Proceed' },
+})
 
 const props = defineProps({
 	confirmationText: {
@@ -86,7 +100,6 @@ const props = defineProps({
 	},
 	proceedLabel: {
 		type: String,
-		default: 'Proceed',
 	},
 	noblur: {
 		type: Boolean,

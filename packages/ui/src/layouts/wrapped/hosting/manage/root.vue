@@ -22,8 +22,8 @@
 		class="flex min-h-[calc(100vh-4rem)] items-center justify-center text-contrast"
 	>
 		<ErrorInformationCard
-			title="We're getting your server ready"
-			description="Your server's hardware is being prepared and will be available shortly!"
+			:title="formatMessage(surfaceMessages.weReGettingYourServerReady)"
+			:description="formatMessage(surfaceMessages.yourServerSHardwareIsBeingPreparedAnd)"
 			:icon="TransferIcon"
 			icon-color="blue"
 			:action="generalErrorAction"
@@ -34,8 +34,8 @@
 		class="flex min-h-[calc(100vh-4rem)] items-center justify-center text-contrast"
 	>
 		<ErrorInformationCard
-			title="Server upgrading"
-			description="Your server's hardware is currently being upgraded and will be back online shortly!"
+			:title="formatMessage(surfaceMessages.serverUpgrading)"
+			:description="formatMessage(surfaceMessages.yourServerSHardwareIsCurrentlyBeingUpgraded)"
 			:icon="TransferIcon"
 			icon-color="blue"
 			:action="generalErrorAction"
@@ -46,7 +46,7 @@
 		class="flex min-h-[calc(100vh-4rem)] items-center justify-center text-contrast"
 	>
 		<ErrorInformationCard
-			title="Server suspended"
+			:title="formatMessage(surfaceMessages.serverSuspended)"
 			:description="suspendedDescription"
 			:icon="LockIcon"
 			icon-color="orange"
@@ -71,8 +71,8 @@
 		class="flex min-h-[calc(100vh-4rem)] items-center justify-center text-contrast"
 	>
 		<ErrorInformationCard
-			title="An error occured."
-			description="Please contact Modrinth Support."
+			:title="formatMessage(surfaceMessages.anErrorOccured)"
+			:description="formatMessage(surfaceMessages.pleaseContactModrinthSupport)"
 			:icon="TransferIcon"
 			icon-color="orange"
 			:error-details="generalErrorDetails"
@@ -84,7 +84,7 @@
 		class="flex min-h-[calc(100vh-4rem)] items-center justify-center text-contrast"
 	>
 		<ErrorInformationCard
-			title="Server Node Unavailable"
+			:title="formatMessage(surfaceMessages.serverNodeUnavailable)"
 			:icon="TriangleAlertIcon"
 			icon-color="red"
 			:action="nodeUnavailableAction"
@@ -93,16 +93,13 @@
 			<template #description>
 				<div class="text-md space-y-4">
 					<p class="leading-[170%] text-secondary">
-						Your server's node, where your Modrinth Server is physically hosted, is not accessible
-						at the moment. We are working to resolve the issue as quickly as possible.
+						{{ formatMessage(detailMessages.node) }}
 					</p>
 					<p class="leading-[170%] text-secondary">
-						Your data is safe and will not be lost, and your server will be back online as soon as
-						the issue is resolved.
+						{{ formatMessage(detailMessages.data) }}
 					</p>
 					<p class="leading-[170%] text-secondary">
-						If reloading does not work initially, please contact Modrinth Support via the chat
-						bubble in the bottom right corner and we'll be happy to help.
+						{{ formatMessage(detailMessages.reload) }}
 					</p>
 				</div>
 			</template>
@@ -164,7 +161,7 @@
 								:icon="SettingsIcon"
 								class="font-semibold"
 							>
-								Configuring server...
+								{{ formatMessage(surfaceMessages.configuringServer) }}
 							</PageHeaderMetadataItem>
 
 							<template v-else>
@@ -178,7 +175,7 @@
 								<PageHeaderMetadataItem
 									v-if="serverData.net?.domain && !serverPreferences.hideSubdomainLabel"
 									:icon="LinkIcon"
-									tooltip="Copy server address"
+									:tooltip="formatMessage(surfaceMessages.copyServerAddress)"
 									:action="copyServerAddress"
 								>
 									{{ serverData.net.domain }}.modrinth.gg
@@ -191,7 +188,7 @@
 									:to="serverProjectLink"
 									class="!text-primary"
 								>
-									Linked to
+									{{ formatMessage(surfaceMessages.linkedTo) }}
 									<Avatar :src="serverProject.icon_url" :alt="serverProject.title" size="24px" />
 									{{ serverProject.title }}
 								</PageHeaderMetadataItem>
@@ -205,7 +202,7 @@
 							<IconButton
 								v-tooltip="'Server settings'"
 								size="xl"
-								label="Server settings"
+								:label="formatMessage(surfaceMessages.serverSettings)"
 								native-type="button"
 								@click="openServerSettingsModal()"
 							>
@@ -215,7 +212,7 @@
 								v-if="isNuxt"
 								type="quiet"
 								size="xl"
-								label="More server options"
+								:label="formatMessage(surfaceMessages.moreServerOptions)"
 								:options="serverMenuOptions"
 							>
 								<MoreVerticalIcon aria-hidden="true" />
@@ -257,7 +254,7 @@
 						class="mb-4 flex w-full flex-row items-center gap-4 rounded-2xl bg-bg-red p-4 text-contrast"
 					>
 						<IssuesIcon class="size-5 text-red" />
-						Something went wrong...
+						{{ formatMessage(surfaceMessages.somethingWentWrong) }}
 					</div>
 
 					<div
@@ -266,7 +263,7 @@
 						class="mb-4 flex w-full flex-row items-center gap-4 rounded-2xl bg-bg-orange p-4 text-sm text-contrast"
 					>
 						<LoaderCircleIcon class="h-5 w-5 animate-spin" />
-						Hang on, we're reconnecting to your server.
+						{{ formatMessage(surfaceMessages.hangOnWeReReconnectingToYourServer) }}
 					</div>
 
 					<Admonition
@@ -302,7 +299,9 @@
 		v-if="showAdvancedDebugInfo"
 		class="relative mx-auto mt-6 box-border w-full min-w-0 max-w-[1280px] px-6"
 	>
-		<h2 class="m-0 text-lg font-extrabold text-contrast">Server data</h2>
+		<h2 class="m-0 text-lg font-extrabold text-contrast">
+			{{ formatMessage(surfaceMessages.serverData) }}
+		</h2>
 		<pre class="markdown-body w-full overflow-auto rounded-2xl bg-bg-raised p-4 text-sm">{{
 			safeStringify(serverData)
 		}}</pre>
@@ -1499,6 +1498,74 @@ onMounted(() => {
 
 onUnmounted(() => {
 	cleanup()
+})
+
+const surfaceMessages = defineMessages({
+	yourServerSHardwareIsCurrentlyBeingUpgraded: {
+		id: 'hosting.manage.your-server-s-hardware-is-currently-being-upgraded',
+		defaultMessage:
+			"Your server's hardware is currently being upgraded and will be back online shortly!",
+	},
+	yourServerSHardwareIsBeingPreparedAnd: {
+		id: 'hosting.manage.your-server-s-hardware-is-being-prepared-and',
+		defaultMessage: "Your server's hardware is being prepared and will be available shortly!",
+	},
+	hangOnWeReReconnectingToYourServer: {
+		id: 'hosting.manage.hang-on-we-re-reconnecting-to-your-server',
+		defaultMessage: "Hang on, we're reconnecting to your server.",
+	},
+	pleaseContactModrinthSupport: {
+		id: 'hosting.manage.please-contact-modrinth-support',
+		defaultMessage: 'Please contact Modrinth Support.',
+	},
+	weReGettingYourServerReady: {
+		id: 'hosting.manage.we-re-getting-your-server-ready',
+		defaultMessage: "We're getting your server ready",
+	},
+	serverNodeUnavailable: {
+		id: 'hosting.manage.server-node-unavailable',
+		defaultMessage: 'Server Node Unavailable',
+	},
+	somethingWentWrong: {
+		id: 'hosting.manage.something-went-wrong',
+		defaultMessage: 'Something went wrong...',
+	},
+	configuringServer: {
+		id: 'hosting.manage.configuring-server',
+		defaultMessage: 'Configuring server...',
+	},
+	copyServerAddress: {
+		id: 'hosting.manage.copy-server-address',
+		defaultMessage: 'Copy server address',
+	},
+	moreServerOptions: {
+		id: 'hosting.manage.more-server-options',
+		defaultMessage: 'More server options',
+	},
+	anErrorOccured: { id: 'hosting.manage.an-error-occured', defaultMessage: 'An error occured.' },
+	serverUpgrading: { id: 'hosting.manage.server-upgrading', defaultMessage: 'Server upgrading' },
+	serverSuspended: { id: 'hosting.manage.server-suspended', defaultMessage: 'Server suspended' },
+	serverSettings: { id: 'hosting.manage.server-settings', defaultMessage: 'Server settings' },
+	serverData: { id: 'hosting.manage.server-data', defaultMessage: 'Server data' },
+	linkedTo: { id: 'hosting.manage.linked-to', defaultMessage: 'Linked to' },
+})
+
+const detailMessages = defineMessages({
+	node: {
+		id: 'hosting.manage.notice.node',
+		defaultMessage:
+			'The host running your Modrinth Server is currently unavailable. We are working to resolve the issue.',
+	},
+	data: {
+		id: 'hosting.manage.notice.data',
+		defaultMessage:
+			'Your data is safe. The server will come back online as soon as the issue is resolved.',
+	},
+	reload: {
+		id: 'hosting.manage.notice.reload',
+		defaultMessage:
+			'If reloading does not help, contact Modrinth Support through the chat in the bottom right.',
+	},
 })
 </script>
 

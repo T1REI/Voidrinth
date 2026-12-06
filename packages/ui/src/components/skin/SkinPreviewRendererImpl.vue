@@ -13,7 +13,7 @@
 				class="flex items-center justify-center gap-1.5 text-base font-medium leading-6 text-primary"
 			>
 				<UnfoldHorizontalIcon class="size-5 shrink-0" />
-				Drag to rotate
+				{{ formatMessage(localized.rotate) }}
 			</span>
 		</div>
 		<div
@@ -54,12 +54,13 @@
 		/>
 
 		<div v-if="showLoading" class="absolute inset-0 flex items-center justify-center">
-			<div class="text-primary">Loading...</div>
+			<div class="text-primary">{{ formatMessage(localized.loading) }}</div>
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { ClassicPlayerModel, SlimPlayerModel, UnfoldHorizontalIcon } from '@modrinth/assets'
 import {
 	computed,
@@ -361,6 +362,12 @@ defineExpose({
 	stopAnimations,
 	getAvailableAnimations,
 	getCurrentAnimation: () => currentAnimation.value,
+})
+
+const { formatMessage } = useVIntl()
+const localized = defineMessages({
+	rotate: { id: 'skin.preview.rotate', defaultMessage: 'Drag to rotate' },
+	loading: { id: 'skin.preview.loading', defaultMessage: 'Loading...' },
 })
 </script>
 

@@ -1,5 +1,10 @@
 <template>
-	<NewModal ref="modal" header="Create backup" width="500px" @show="focusInput">
+	<NewModal
+		ref="modal"
+		:header="formatMessage(detailMessages.header)"
+		width="500px"
+		@show="focusInput"
+	>
 		<div class="flex flex-col gap-2">
 			<label for="backup-name-input">
 				<span class="text-lg font-semibold text-contrast">Name</span>
@@ -26,8 +31,7 @@
 				>
 					<IssuesIcon class="hidden text-orange sm:block" />
 					<span class="text-sm text-orange">
-						You already have a backup named '<span class="font-semibold">{{ trimmedName }}</span
-						>'
+						{{ formatMessage(detailMessages.duplicate, { name: trimmedName }) }}
 					</span>
 				</div>
 			</Transition>
@@ -40,7 +44,7 @@
 				leave-to-class="opacity-0 max-h-0"
 			>
 				<div v-if="isRateLimited" class="overflow-hidden text-sm text-red">
-					You're creating backups too fast. Please wait a moment before trying again.
+					{{ formatMessage(detailMessages.limit) }}
 				</div>
 			</Transition>
 		</div>
@@ -58,7 +62,7 @@
 					@click="createBackup"
 				>
 					<PlusIcon />
-					Create backup
+					{{ formatMessage(detailMessages.button) }}
 				</Button>
 			</div>
 		</template>
@@ -66,6 +70,7 @@
 </template>
 
 <script setup lang="ts">
+import { defineMessages } from '#ui/composables/i18n'
 import type { Archon } from '@modrinth/api-client'
 import { IssuesIcon, PlusIcon, XIcon } from '@modrinth/assets'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
@@ -179,5 +184,18 @@ const createBackup = () => {
 defineExpose({
 	show,
 	hide: hideModal,
+})
+
+const detailMessages = defineMessages({
+	header: { id: 'server.backup.create.header', defaultMessage: 'Create backup' },
+	button: { id: 'server.backup.create.button', defaultMessage: 'Create backup' },
+	limit: {
+		id: 'server.backup.create.limit',
+		defaultMessage: 'You’re creating backups too fast. Please wait a moment before trying again.',
+	},
+	duplicate: {
+		id: 'server.backup.create.duplicate',
+		defaultMessage: 'A backup named “{name}” already exists.',
+	},
 })
 </script>

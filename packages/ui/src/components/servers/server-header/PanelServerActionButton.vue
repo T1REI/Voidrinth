@@ -9,7 +9,8 @@
 				disabled
 				class="flex-shrink-0"
 			>
-				<LoaderCircleIcon class="size-5 animate-spin" /> Starting server...
+				<LoaderCircleIcon class="size-5 animate-spin" />
+				{{ formatMessage(surfaceMessages.startingServer) }}
 			</Button>
 
 			<Button
@@ -20,7 +21,8 @@
 				disabled
 				class="flex-shrink-0"
 			>
-				<LoaderCircleIcon class="size-5 animate-spin" /> Installing...
+				<LoaderCircleIcon class="size-5 animate-spin" />
+				{{ formatMessage(surfaceMessages.installing) }}
 			</Button>
 
 			<template v-else-if="showRestartButton">
@@ -218,5 +220,10 @@ const messages = defineMessages({
 		id: 'servers.power.push-and-restart',
 		defaultMessage: 'Push update and restart',
 	},
+})
+
+const surfaceMessages = defineMessages({
+	startingServer: { id: 'server.action.starting-server', defaultMessage: 'Starting server...' },
+	installing: { id: 'server.action.installing', defaultMessage: 'Installing...' },
 })
 </script>

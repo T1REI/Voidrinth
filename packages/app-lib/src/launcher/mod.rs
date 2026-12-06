@@ -1225,7 +1225,7 @@ pub async fn launch_minecraft(
         &java_version.architecture,
         minecraft_updated,
     )?);
-    let jvm_args = args::get_jvm_arguments(
+    let mut jvm_args = args::get_jvm_arguments(
         args.get(&d::minecraft::ArgumentType::Jvm)
             .map(|x| x.as_slice()),
         &natives_dir,
@@ -1315,13 +1315,22 @@ pub async fn launch_minecraft(
 				.to_owned()
 		));
     }
+    if credentials.ely_by {
+        if sandboxed {
+            bail!(ErrorKind::LauncherError("Ely.by cannot use the Minecraft session proxy in sandboxed instances.".into()));
+        }
+        jvm_args.insert(
+            0,
+            crate::state::ely_injector_argument(&libraries_dir, state).await?,
+        );
+    }
     let sandbox_env = sandbox::select_env(state, sandboxed)?;
     tracing::info!(instance_id = %instance.id, sandboxed, "Resolved sandbox for launch");
 
     let profile = credentials.maybe_online_profile().await;
     let sandbox_session = sandbox::prepare_session(
         profile.id,
-        credentials.access_token.clone(),
+        (!credentials.offline).then_some(credentials.access_token.as_str()),
         sandboxed,
     );
 
@@ -1330,6 +1339,11 @@ pub async fn launch_minecraft(
             .map(|x| x.as_slice()),
         version_info.minecraft_arguments.as_deref(),
         &sandbox_session.access_token,
+        if credentials.is_microsoft() {
+            "msa"
+        } else {
+            "legacy"
+        },
         &profile.name,
         profile.id,
         &version.id,

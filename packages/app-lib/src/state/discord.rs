@@ -1,16 +1,13 @@
 use std::sync::{Arc, atomic::AtomicBool};
 
-use discord_rich_presence::{
-    DiscordIpc, DiscordIpcClient,
-    activity::{Activity, Assets},
-};
+use discord_rich_presence::{DiscordIpc, DiscordIpcClient, activity::Activity};
 use sqlx::SqlitePool;
 use tokio::sync::RwLock;
 
 use crate::state::ProcessManager;
 
 pub struct DiscordGuard {
-    client: Arc<RwLock<DiscordIpcClient>>,
+    client: Option<RwLock<DiscordIpcClient>>,
     connected: Arc<AtomicBool>,
 }
 
@@ -18,10 +15,13 @@ impl DiscordGuard {
     /// Initialize discord IPC client, and attempt to connect to it
     /// If it fails, it will still return a DiscordGuard, but the client will be unconnected
     pub fn init() -> crate::Result<DiscordGuard> {
-        let dipc = DiscordIpcClient::new("1123683254248148992");
+        let client = std::env::var("VOIDRINTH_DISCORD_CLIENT_ID")
+            .ok()
+            .filter(|id| !id.is_empty())
+            .map(|id| RwLock::new(DiscordIpcClient::new(&id)));
 
         Ok(DiscordGuard {
-            client: Arc::new(RwLock::new(dipc)),
+            client,
             connected: Arc::new(AtomicBool::new(false)),
         })
     }
@@ -30,7 +30,10 @@ impl DiscordGuard {
     /// This MUST be called first in any client method that requires a connection, because those can PANIC if the client is not connected
     /// (No connection is different than a failed connection, the latter will not panic and can be retried)
     pub async fn retry_if_not_ready(&self) -> bool {
-        let mut client = self.client.write().await;
+        let Some(client) = &self.client else {
+            return false;
+        };
+        let mut client = client.write().await;
         if !self.connected.load(std::sync::atomic::Ordering::Relaxed) {
             if client.connect().is_ok() {
                 self.connected
@@ -71,16 +74,14 @@ impl DiscordGuard {
             return Ok(());
         }
 
-        let activity = Activity::new().state(msg).assets(
-            Assets::new()
-                .large_image("modrinth_simple")
-                .large_text("Modrinth Logo"),
-        );
+        let activity = Activity::new().state(msg);
 
         // Attempt to set the activity
         // If the existing connection fails, attempt to reconnect and try again
-        let mut client: tokio::sync::RwLockWriteGuard<'_, DiscordIpcClient> =
-            self.client.write().await;
+        let Some(client) = &self.client else {
+            return Ok(());
+        };
+        let mut client = client.write().await;
         let res = client.set_activity(activity.clone());
 
         if reconnect_if_fail {
@@ -107,7 +108,10 @@ impl DiscordGuard {
 
         // Attempt to clear the activity
         // If the existing connection fails, attempt to reconnect and try again
-        let mut client = self.client.write().await;
+        let Some(client) = &self.client else {
+            return Ok(());
+        };
+        let mut client = client.write().await;
         let res = client.clear_activity();
 
         if reconnect_if_fail {

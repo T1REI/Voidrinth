@@ -131,20 +131,14 @@
   "app.action-bar.view-logs": {
     "message": "View logs"
   },
-  "app.ads-consent.accept": {
-    "message": "Accept all"
+  "app.add-content.from-file": {
+    "message": "Add from file"
   },
-  "app.ads-consent.body": {
-    "message": "Ads make Modrinth possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance."
+  "app.add-content.install": {
+    "message": "Install content"
   },
-  "app.ads-consent.manage": {
-    "message": "Manage preferences"
-  },
-  "app.ads-consent.reject": {
-    "message": "Reject all"
-  },
-  "app.ads-consent.title": {
-    "message": "Your privacy and how ads support Modrinth"
+  "app.add-content.more-options": {
+    "message": "More options"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "Display library instances in a compact row layout."
@@ -165,7 +159,7 @@
     "message": "Hide nametag"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimize Modrinth App when Minecraft starts."
+    "message": "Minimize Voidrinth when Minecraft starts."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimize app"
@@ -222,7 +216,7 @@
     "message": "Hidden instances"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Bring Modrinth App to the foreground when Minecraft exits."
+    "message": "Bring Voidrinth to the foreground when Minecraft exits."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Refocus app when Minecraft closes"
@@ -416,6 +410,102 @@
   "app.error.copied-debug-info": {
     "message": "Copied"
   },
+  "app.error.details.auth-title": {
+    "message": "Unable to sign in to Minecraft"
+  },
+  "app.error.details.check-connection": {
+    "message": "Check your internet connection, then restart the app."
+  },
+  "app.error.details.close": {
+    "message": "Close"
+  },
+  "app.error.details.connection-help": {
+    "message": "Voidrinth could not connect to Microsoft. Check your connection and try again. If the issue persists, follow the steps in the <link>support article</link>."
+  },
+  "app.error.details.connection-refused": {
+    "message": "A Microsoft, Xbox, or Minecraft server refused the connection. The hosts file may be blocking it. See the <link>support article</link> for help."
+  },
+  "app.error.details.debug-info": {
+    "message": "Debug information"
+  },
+  "app.error.details.directory-cancel": {
+    "message": "Cancel directory change"
+  },
+  "app.error.details.directory-move-help": {
+    "message": "Voidrinth could not move to the selected folder. Contact support or cancel the move."
+  },
+  "app.error.details.directory-permissions": {
+    "message": "Change directory permissions"
+  },
+  "app.error.details.directory-permissions-help": {
+    "message": "Voidrinth cannot write to the selected folder. Change its permissions and try again, or cancel the move."
+  },
+  "app.error.details.directory-retry": {
+    "message": "Retry directory change"
+  },
+  "app.error.details.disk-space": {
+    "message": "Not enough space"
+  },
+  "app.error.details.disk-space-help": {
+    "message": "There is not enough space on the selected drive. Free some space and try again, or cancel the move."
+  },
+  "app.error.details.game-pass": {
+    "message": "Using PC Game Pass, coming from Bedrock, or just bought the game?"
+  },
+  "app.error.details.get-support": {
+    "message": "Get support"
+  },
+  "app.error.details.loader-title": {
+    "message": "No loader selected"
+  },
+  "app.error.details.loading-help": {
+    "message": "Voidrinth could not start. One or more app files may be missing or damaged."
+  },
+  "app.error.details.missing-loader": {
+    "message": "Voidrinth could not find the loader version for this instance."
+  },
+  "app.error.details.move-title": {
+    "message": "Could not change app directory"
+  },
+  "app.error.details.network-title": {
+    "message": "Network issues"
+  },
+  "app.error.details.official-launcher": {
+    "message": "Sign in with the <link>official Minecraft Launcher</link> first, then try signing in here."
+  },
+  "app.error.details.other-account": {
+    "message": "Try another Microsoft account"
+  },
+  "app.error.details.other-account-help": {
+    "message": "Double check you've signed in with the right account. You may own Minecraft on a different Microsoft account."
+  },
+  "app.error.details.redownload": {
+    "message": "Download the app again."
+  },
+  "app.error.details.repair": {
+    "message": "Repair instance"
+  },
+  "app.error.details.repair-help": {
+    "message": "Repair the instance using the button below."
+  },
+  "app.error.details.retry-sign-in": {
+    "message": "Try signing in again"
+  },
+  "app.error.details.startup-title": {
+    "message": "Error initializing Voidrinth"
+  },
+  "app.error.details.support-help": {
+    "message": "If the problem persists, open our <link>support page</link> and start a chat. Include the diagnostic information below."
+  },
+  "app.error.details.try-following": {
+    "message": "Try the following:"
+  },
+  "app.error.details.try-other-account": {
+    "message": "Try another account"
+  },
+  "app.error.details.unknown-title": {
+    "message": "An error occurred"
+  },
   "app.error.inspect-debug-info": {
     "message": "Inspect debug info"
   },
@@ -448,6 +538,15 @@
   },
   "app.export-modal.version-number-placeholder": {
     "message": "1.0.0"
+  },
+  "app.feature-flags.no-results": {
+    "message": "No flags found matching “{query}”"
+  },
+  "app.feature-flags.reset": {
+    "message": "Reset to default"
+  },
+  "app.feature-flags.search": {
+    "message": "Search flags..."
   },
   "app.features-settings.instance-pages.title": {
     "message": "Instances"
@@ -509,6 +608,21 @@
   "app.file-download.waiting": {
     "message": "Waiting for the server…"
   },
+  "app.friends.requests.empty": {
+    "message": "You have no pending friend requests."
+  },
+  "app.friends.requests.incoming": {
+    "message": "Friend request from {username}"
+  },
+  "app.friends.requests.outgoing": {
+    "message": "Friend request sent to {username}"
+  },
+  "app.friends.requests.title": {
+    "message": "Friend requests"
+  },
+  "app.friends.section.more-options": {
+    "message": "More options"
+  },
   "app.home.jump-back-in.actions.label": {
     "message": "Instance actions"
   },
@@ -537,7 +651,7 @@
     "message": "View instance"
   },
   "app.hosting.update-required.description": {
-    "message": "You need to update to use Modrinth Hosting through the Modrinth App"
+    "message": "You need to update to use Modrinth Hosting through Voidrinth"
   },
   "app.hosting.update-required.download": {
     "message": "Download to update"
@@ -546,7 +660,7 @@
     "message": "Excited Modrinth Bot"
   },
   "app.hosting.update-required.title": {
-    "message": "Modrinth App update required"
+    "message": "Voidrinth update required"
   },
   "app.install.phase.downloading_content": {
     "message": "Downloading content"
@@ -654,7 +768,7 @@
     "message": "Your changes haven't been shared yet"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "You pushed an update to this shared instance from another Modrinth App installation. Download the latest changes to keep managing it from here."
+    "message": "You pushed an update to this shared instance from another Voidrinth installation. Download the latest changes to keep managing it from here."
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "Download update"
@@ -743,6 +857,21 @@
   "app.instance.content.managed-content.shared-header": {
     "message": "Shared content"
   },
+  "app.instance.header.last-played": {
+    "message": "Last played"
+  },
+  "app.instance.header.loader-and-version": {
+    "message": "Mod loader and Minecraft version"
+  },
+  "app.instance.header.locked-info": {
+    "message": "Locked instance information"
+  },
+  "app.instance.header.shared-info": {
+    "message": "Shared instance information"
+  },
+  "app.instance.header.total-playtime": {
+    "message": "Total playtime"
+  },
   "app.instance.modpack-already-installed.body": {
     "message": "This modpack is already installed in the <bold>{instanceName}</bold> instance. Are you sure you want to duplicate it?"
   },
@@ -784,6 +913,9 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "Back to instance"
+  },
+  "app.instance.server-header.total-playtime": {
+    "message": "Total playtime"
   },
   "app.instance.server.offline.description": {
     "message": "This server is currently offline. You can still launch Minecraft, but you may not be able to connect."
@@ -1416,13 +1548,310 @@
     "message": "Unpublish and leave {count} shared instances"
   },
   "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {This deletes the shared instance from Modrinth's servers. People using it in the Modrinth App will stop receiving updates, and it will be removed from your library.} other {This deletes these shared instances from Modrinth's servers. People using them in the Modrinth App will stop receiving updates, and they will be removed from your library.}}"
+    "message": "{count, plural, one {This deletes the shared instance from Modrinth's servers. People using it in Voidrinth will stop receiving updates, and it will be removed from your library.} other {This deletes these shared instances from Modrinth's servers. People using them in Voidrinth will stop receiving updates, and they will be removed from your library.}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
     "message": "{count, plural, one {Unpublishing shared instance} other {Unpublishing # shared instances}}"
   },
   "app.library.unpublish-shared-instance.modal.header": {
     "message": "{count, plural, one {Unpublish shared instance} other {Unpublish # shared instances}}"
+  },
+  "app.mcp.activity": {
+    "message": "Activity this session"
+  },
+  "app.mcp.copied": {
+    "message": "Copied"
+  },
+  "app.mcp.copy": {
+    "message": "Copy connection JSON"
+  },
+  "app.mcp.danger-active": {
+    "message": "Danger Mode is active"
+  },
+  "app.mcp.danger-help": {
+    "message": "Skip launcher confirmations for all MCP tools. Anyone with the connection token can change files, control the game, or read logs without asking."
+  },
+  "app.mcp.danger-mode": {
+    "message": "Danger Mode"
+  },
+  "app.mcp.description": {
+    "message": "Connect a local assistant to Voidrinth. Changes and access to logs require confirmation by default."
+  },
+  "app.mcp.empty": {
+    "message": "No tool calls yet."
+  },
+  "app.mcp.enabled": {
+    "message": "Enable local MCP server"
+  },
+  "app.mcp.loading": {
+    "message": "Loading MCP settings…"
+  },
+  "app.mcp.outcome": {
+    "message": "{status, select, awaiting_approval {Awaiting approval} denied {Denied} failed {Failed} blocked {Blocked} other {Completed}}"
+  },
+  "app.mcp.pack-folder": {
+    "message": "MCP pack folder for importing and exporting .mrpack files:"
+  },
+  "app.mcp.port": {
+    "message": "Local port"
+  },
+  "app.mcp.retry": {
+    "message": "Could not load MCP settings. Retry"
+  },
+  "app.mcp.rotate": {
+    "message": "Reset connection token"
+  },
+  "app.mcp.rotate-hint": {
+    "message": "After resetting the token, copy the connection JSON again to reconnect your assistant."
+  },
+  "app.mcp.save": {
+    "message": "Apply settings"
+  },
+  "app.mcp.title": {
+    "message": "Model Context Protocol"
+  },
+  "app.minecraft-auth.adult-verification.cause": {
+    "message": "This account requires adult verification under South Korean regulations."
+  },
+  "app.minecraft-auth.adult-verification.step-1": {
+    "message": "Visit <link>Xbox</link> and sign in"
+  },
+  "app.minecraft-auth.adult-verification.step-2": {
+    "message": "Complete the identity verification process"
+  },
+  "app.minecraft-auth.adult-verification.step-3": {
+    "message": "Once finished, try signing in again"
+  },
+  "app.minecraft-auth.age-verification.cause": {
+    "message": "Your Minecraft/Xbox Live account requires age verification to comply with UK regulations. You must complete this before signing in."
+  },
+  "app.minecraft-auth.age-verification.step-1": {
+    "message": "Go to the <link>Minecraft Login</link> page and sign in"
+  },
+  "app.minecraft-auth.age-verification.step-2": {
+    "message": "Follow the instructions to verify your age"
+  },
+  "app.minecraft-auth.age-verification.step-3": {
+    "message": "Once verified, try signing in again"
+  },
+  "app.minecraft-auth.age-verification.step-4": {
+    "message": "For additional help, visit <link>UK age verification on Xbox</link>"
+  },
+  "app.minecraft-auth.banned.cause": {
+    "message": "This account was suspended for violating Xbox Community Standards."
+  },
+  "app.minecraft-auth.banned.step-1": {
+    "message": "Visit <link>Xbox Support</link> and review the enforcement details"
+  },
+  "app.minecraft-auth.banned.step-2": {
+    "message": "Submit an appeal if one is available"
+  },
+  "app.minecraft-auth.clock-out-of-sync.cause": {
+    "message": "Xbox services rejected the first sign-in response. This is most often caused by your system clock or time zone being out of sync."
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-1": {
+    "message": "Open your system date and time settings"
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-2": {
+    "message": "Turn on automatic time zone and automatic time, if available"
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-3": {
+    "message": "Use the sync option in your system settings to synchronize the clock"
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-4": {
+    "message": "Restart Voidrinth"
+  },
+  "app.minecraft-auth.clock-out-of-sync.step-5": {
+    "message": "Try signing in again"
+  },
+  "app.minecraft-auth.error.cause": {
+    "message": "What we think happened"
+  },
+  "app.minecraft-auth.error.copied": {
+    "message": "Copied"
+  },
+  "app.minecraft-auth.error.debug": {
+    "message": "Debug information"
+  },
+  "app.minecraft-auth.error.fix": {
+    "message": "How to fix it"
+  },
+  "app.minecraft-auth.error.inspect": {
+    "message": "Inspect debug info"
+  },
+  "app.minecraft-auth.error.login-help": {
+    "message": "Try signing in on the <link>Minecraft website</link>. If that does not help, contact support."
+  },
+  "app.minecraft-auth.error.retry": {
+    "message": "Sign in again"
+  },
+  "app.minecraft-auth.error.sign-in-failed": {
+    "message": "Sign-in failed"
+  },
+  "app.minecraft-auth.error.support": {
+    "message": "Contact support"
+  },
+  "app.minecraft-auth.error.unknown": {
+    "message": "Unknown error"
+  },
+  "app.minecraft-auth.error.unknown-help": {
+    "message": "We don’t recognize this error and can’t recommend specific steps to resolve it."
+  },
+  "app.minecraft-auth.error.warning": {
+    "message": "We couldn't sign you in to your Microsoft account. Check the account and regional restrictions."
+  },
+  "app.minecraft-auth.networkError.cause": {
+    "message": "Voidrinth could not connect to a Microsoft, Xbox, or Minecraft service needed for sign-in. This is usually caused by a local network, DNS, proxy, firewall, hosts file, VPN, or antivirus issue."
+  },
+  "app.minecraft-auth.networkError.step-1": {
+    "message": "Restart Voidrinth and try signing in again"
+  },
+  "app.minecraft-auth.networkError.step-2": {
+    "message": "Check that your internet connection is working"
+  },
+  "app.minecraft-auth.networkError.step-3": {
+    "message": "Allow Voidrinth through your firewall, antivirus, proxy, VPN, and hosts file rules"
+  },
+  "app.minecraft-auth.networkError.step-4": {
+    "message": "Try a different network or temporarily disable VPN/proxy software if you use one"
+  },
+  "app.minecraft-auth.networkError.step-5": {
+    "message": "If routing or DNS is the issue, a service like Cloudflare WARP can sometimes help"
+  },
+  "app.minecraft-auth.no-profile.cause": {
+    "message": "Minecraft services could not return a Java Edition profile for this account. This most often happens when the game was purchased recently, the Java profile has not finished being created, or the wrong Microsoft account is being used."
+  },
+  "app.minecraft-auth.no-profile.step-1": {
+    "message": "Sign in with the <link>official Minecraft Launcher</link>"
+  },
+  "app.minecraft-auth.no-profile.step-2": {
+    "message": "Launch Minecraft: Java Edition once from the official launcher"
+  },
+  "app.minecraft-auth.no-profile.step-3": {
+    "message": "Wait up to an hour if the purchase or profile setup was recent"
+  },
+  "app.minecraft-auth.no-profile.step-4": {
+    "message": "Make sure you are using the Microsoft account that owns Minecraft. See <link>Finding the right Xbox account</link> for help"
+  },
+  "app.minecraft-auth.no-profile.step-5": {
+    "message": "Try signing in to Voidrinth again"
+  },
+  "app.minecraft-auth.no-xbox-profile.cause": {
+    "message": "This account doesn't have an Xbox profile set up or doesn't own Minecraft."
+  },
+  "app.minecraft-auth.no-xbox-profile.step-1": {
+    "message": "Make sure Minecraft is purchased on this account"
+  },
+  "app.minecraft-auth.no-xbox-profile.step-2": {
+    "message": "Visit <link>Minecraft Login</link> and sign in"
+  },
+  "app.minecraft-auth.no-xbox-profile.step-3": {
+    "message": "Complete Xbox profile setup if prompted"
+  },
+  "app.minecraft-auth.no-xbox-profile.step-4": {
+    "message": "Once finished, try signing in again"
+  },
+  "app.minecraft-auth.rate-limited.cause": {
+    "message": "Microsoft or Minecraft temporarily blocked the sign-in request because there were too many recent attempts."
+  },
+  "app.minecraft-auth.rate-limited.step-1": {
+    "message": "Wait about an hour before trying again"
+  },
+  "app.minecraft-auth.rate-limited.step-2": {
+    "message": "Restart Voidrinth after waiting"
+  },
+  "app.minecraft-auth.rate-limited.step-3": {
+    "message": "Try signing in once more"
+  },
+  "app.minecraft-auth.rate-limited.step-4": {
+    "message": "If the same message appears, wait longer before retrying so the temporary limit can clear"
+  },
+  "app.minecraft-auth.region-unavailable.cause": {
+    "message": "Xbox Live isn't available in your region, so sign-in is blocked."
+  },
+  "app.minecraft-auth.region-unavailable.step-1": {
+    "message": "Xbox services must be supported in your country before you can sign in"
+  },
+  "app.minecraft-auth.region-unavailable.step-2": {
+    "message": "Check <link>Xbox Availability</link> for supported regions"
+  },
+  "app.minecraft-auth.restricted.cause": {
+    "message": "This account is restricted and doesn't have permission to play online."
+  },
+  "app.minecraft-auth.restricted.step-1": {
+    "message": "Have a guardian sign in to <link>Microsoft Family</link>"
+  },
+  "app.minecraft-auth.restricted.step-2": {
+    "message": "Update online play permissions"
+  },
+  "app.minecraft-auth.restricted.step-3": {
+    "message": "Once finished, try signing in again"
+  },
+  "app.minecraft-auth.service-unavailable.cause": {
+    "message": "Minecraft's authentication service is returning a server error, so Voidrinth cannot finish signing you in right now."
+  },
+  "app.minecraft-auth.service-unavailable.step-1": {
+    "message": "Wait a few minutes and try signing in again"
+  },
+  "app.minecraft-auth.service-unavailable.step-2": {
+    "message": "Check <link>Xbox Status</link> for current service issues"
+  },
+  "app.minecraft-auth.service-unavailable.step-3": {
+    "message": "Try signing in with the <link>official Minecraft Launcher</link> to confirm whether Minecraft sign-in is also affected there"
+  },
+  "app.minecraft-auth.service-unavailable.step-4": {
+    "message": "If the service is healthy and this keeps happening, contact support with the debug information below"
+  },
+  "app.minecraft-auth.terms-not-accepted.cause": {
+    "message": "This account hasn't accepted Xbox's Terms of Service."
+  },
+  "app.minecraft-auth.terms-not-accepted.step-1": {
+    "message": "Visit <link>Xbox</link> and sign in"
+  },
+  "app.minecraft-auth.terms-not-accepted.step-2": {
+    "message": "Accept the Terms if prompted"
+  },
+  "app.minecraft-auth.terms-not-accepted.step-3": {
+    "message": "Once finished, try signing in again"
+  },
+  "app.minecraft-auth.token-expired.cause": {
+    "message": "Your saved Microsoft sign-in token has expired or was revoked, so Voidrinth cannot refresh your Minecraft session."
+  },
+  "app.minecraft-auth.token-expired.step-1": {
+    "message": "Sign out of the affected Minecraft account in Voidrinth"
+  },
+  "app.minecraft-auth.token-expired.step-2": {
+    "message": "Sign in to the account again"
+  },
+  "app.minecraft-auth.token-expired.step-3": {
+    "message": "Once the new sign-in finishes, try launching Minecraft again"
+  },
+  "app.minecraft-auth.underage.cause": {
+    "message": "This account is underage and not linked to a Microsoft family group."
+  },
+  "app.minecraft-auth.underage.step-1": {
+    "message": "Review the <link>Family Setup Guide</link>"
+  },
+  "app.minecraft-auth.underage.step-2": {
+    "message": "Join or create a family group as instructed"
+  },
+  "app.minecraft-auth.underage.step-3": {
+    "message": "Once finished, try signing in again"
+  },
+  "app.minecraft-auth.xsts-rejected.cause": {
+    "message": "Xbox services rejected the request to authorize this account for Minecraft services, but did not return a specific account restriction that Voidrinth recognizes."
+  },
+  "app.minecraft-auth.xsts-rejected.step-1": {
+    "message": "Sign in with the <link>official Minecraft Launcher</link>"
+  },
+  "app.minecraft-auth.xsts-rejected.step-2": {
+    "message": "Complete any prompts shown by Microsoft, Xbox, or Minecraft"
+  },
+  "app.minecraft-auth.xsts-rejected.step-3": {
+    "message": "Try signing in to Voidrinth again"
+  },
+  "app.minecraft-auth.xsts-rejected.step-4": {
+    "message": "If the official launcher also fails, follow the error shown there or contact Xbox Support"
   },
   "app.modal.install-to-play.additional-context": {
     "message": "Additional context"
@@ -1533,7 +1962,7 @@
     "message": "Pushed from another installation"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "These changes were pushed from another Modrinth App installation. Unpushed changes to shared content on this installation will be replaced."
+    "message": "These changes were pushed from another Voidrinth installation. Unpushed changes to shared content on this installation will be replaced."
   },
   "app.modal.update-to-play.owner-header": {
     "message": "Update available"
@@ -1558,6 +1987,18 @@
   },
   "app.modal.update-to-play.update-required-description": {
     "message": "An update is required to play <name>{name}</name>. Please update to the latest version to launch the game."
+  },
+  "app.modpack-version.name": {
+    "message": "Name"
+  },
+  "app.modpack-version.supports": {
+    "message": "Supports"
+  },
+  "app.modpack-version.switch-version": {
+    "message": "Switch version"
+  },
+  "app.modpack-version.title": {
+    "message": "Change modpack version"
   },
   "app.nav.add-account": {
     "message": "Add account"
@@ -1589,9 +2030,6 @@
   "app.nav.switch-account": {
     "message": "Switch account"
   },
-  "app.nav.upgrade-to-modrinth-plus": {
-    "message": "Upgrade to Modrinth+"
-  },
   "app.nav.view-profile": {
     "message": "View profile"
   },
@@ -1611,7 +2049,22 @@
     "message": "News"
   },
   "app.news.view-all": {
-    "message": "View all news"
+    "message": "More from Modrinth"
+  },
+  "app.news.voidrinth-release.features": {
+    "message": "Try the Void theme, use an Ely.by or offline account, or bring your instances and worlds over from Modrinth. Local MCP lets you connect an assistant to manage your library from the tools you already use."
+  },
+  "app.news.voidrinth-release.intro": {
+    "message": "Voidrinth 0.1.0 is here. We started with Modrinth App so you can keep the catalog you know, with an ad-free launcher and more ways to play."
+  },
+  "app.news.voidrinth-release.next": {
+    "message": "This is our first step. We plan to keep up with Modrinth App releases and build the next launcher features with the community."
+  },
+  "app.news.voidrinth-release.summary": {
+    "message": "The first release of our Minecraft launcher for Windows."
+  },
+  "app.news.voidrinth-release.title": {
+    "message": "Voidrinth is here: a step into the future"
   },
   "app.notification.warning": {
     "message": "Warning"
@@ -1621,6 +2074,9 @@
   },
   "app.project.coming-soon": {
     "message": "Coming soon"
+  },
+  "app.project.gallery.open-image": {
+    "message": "Open image in new tab"
   },
   "app.project.install-button.already-installed": {
     "message": "This project is already installed"
@@ -1806,7 +2262,7 @@
     "message": "Export ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Voidrinth screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1841,9 +2297,6 @@
   "app.server-sharing-update.notification.dismiss": {
     "message": "Dismiss"
   },
-  "app.server-sharing-update.notification.purchase-description": {
-    "message": "Get a server and invite friends to play with an instance managed by it."
-  },
   "app.server-sharing-update.notification.view-update": {
     "message": "View update"
   },
@@ -1851,7 +2304,7 @@
     "message": "Share servers with friends"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Voidrinth {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Environment variables set when launching an instance."
@@ -2118,7 +2571,7 @@
     "message": "Some of your instances cannot use this setting"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "This setting is managed by Modrinth’s launch settings."
+    "message": "This setting is managed by Voidrinth’s launch settings."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Enter a value"
@@ -2957,14 +3410,53 @@
   "app.settings.java-installations.location.title": {
     "message": "Java {version, number} location"
   },
+  "app.settings.modrinth-import.choose": {
+    "message": "Choose Modrinth folder"
+  },
+  "app.settings.modrinth-import.confirm": {
+    "message": "Copy and restart"
+  },
+  "app.settings.modrinth-import.copying": {
+    "message": "Copying and verifying files. This may take a while…"
+  },
+  "app.settings.modrinth-import.data-path": {
+    "message": "Game data folder"
+  },
+  "app.settings.modrinth-import.description": {
+    "message": "Close Modrinth and Minecraft before copying. Voidrinth will open the imported copy after restarting. Both your original Modrinth files and your previous Voidrinth setup are kept; their libraries are not merged."
+  },
+  "app.settings.modrinth-import.failed": {
+    "message": "Import did not finish. Both original profiles are unchanged."
+  },
+  "app.settings.modrinth-import.not-found": {
+    "message": "No installation found automatically. Choose the folder that contains app.db or settings.json."
+  },
+  "app.settings.modrinth-import.ready": {
+    "message": "The copy is ready. If this window stays open, restart Voidrinth to use it."
+  },
+  "app.settings.modrinth-import.restart": {
+    "message": "Restart Voidrinth"
+  },
+  "app.settings.modrinth-import.searching": {
+    "message": "Looking for Modrinth…"
+  },
+  "app.settings.modrinth-import.settings-path": {
+    "message": "Settings folder"
+  },
+  "app.settings.modrinth-import.summary": {
+    "message": "Bring over your instances, worlds, groups, accounts, and launcher settings."
+  },
+  "app.settings.modrinth-import.title": {
+    "message": "Import from Modrinth"
+  },
+  "app.settings.modrinth-import.webview": {
+    "message": "Web session data stays in Modrinth. Some accounts may ask you to sign in again."
+  },
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Ads make Modrinth possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance. You can opt out or manage your preferences below."
-  },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Show Modrinth App as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart."
+    "message": "Show Voidrinth as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart."
   },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
@@ -2976,7 +3468,7 @@
     "message": "Enable telemetry"
   },
   "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "The installation ID is a randomly generated identifier for this copy of the Modrinth app. It isn't linked to your name, email, or account."
+    "message": "The installation ID is a randomly generated identifier for this copy of Voidrinth. It isn't linked to your name, email, or account."
   },
   "app.settings.privacy.telemetry.installation-id.title": {
     "message": "Installation ID"
@@ -3024,10 +3516,10 @@
     "message": "Change to default"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Where Modrinth App stores instances and other files."
+    "message": "Where Voidrinth stores instances and other files."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "You won't be able to use Modrinth App while we move your data. This may take a while."
+    "message": "You won't be able to use Voidrinth while we move your data. This may take a while."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "All your files will be moved"
@@ -3090,7 +3582,7 @@
     "message": "Failed to copy path"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Your app directory will move to {path} the next time Modrinth App opens."
+    "message": "Your app directory will move to {path} the next time Voidrinth opens."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "App directory"
@@ -3345,7 +3837,7 @@
     "message": "These settings changed elsewhere"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Settings added by mods will appear here after Modrinth finds them in one of your instances."
+    "message": "Settings added by mods will appear here after Voidrinth finds them in one of your instances."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Use the same game options across your instances."
@@ -3491,6 +3983,9 @@
   "app.settings.tabs.launch-hooks": {
     "message": "Launch hooks"
   },
+  "app.settings.tabs.mcp": {
+    "message": "MCP"
+  },
   "app.settings.tabs.privacy": {
     "message": "Privacy"
   },
@@ -3514,24 +4009,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "Clear the app cache?"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "Copied"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "Copy ad details"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "Seen an inappropriate or offensive ad? Copy its details while it's showing and send them to <support>Modrinth Support</support>. We'll review it and remove it."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "Wait for the ad to load, then try again."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "No ad found"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "Report an ad"
   },
   "app.shared-instance-publish.preparing": {
     "message": "Preparing update…"
@@ -3728,23 +4205,11 @@
   "app.skins.toggle-ears-features-on": {
     "message": "Toggle on"
   },
+  "app.splash.loading": {
+    "message": "Starting Voidrinth…"
+  },
   "app.splash.moving-app-directory": {
     "message": "Moving your app directory..."
-  },
-  "app.survey.body": {
-    "message": "Would you mind answering a few questions about your experience with Modrinth App?"
-  },
-  "app.survey.footer": {
-    "message": "This feedback will go directly to the Modrinth team and help guide future updates!"
-  },
-  "app.survey.no-thanks": {
-    "message": "No thanks"
-  },
-  "app.survey.take-survey": {
-    "message": "Take survey"
-  },
-  "app.survey.title": {
-    "message": "Hey there Modrinth user!"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "Choose which instance to copy your data packs from. These packs are only used for the initial sync, and you can edit them from any instance afterward."
@@ -3831,13 +4296,13 @@
     "message": "Synced resource packs"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} has finished downloading. Reload to update now, or automatically when you close Modrinth App."
+    "message": "Voidrinth v{version} has finished downloading. Reload to update now, or automatically when you close Voidrinth."
   },
   "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} is available. Use your package manager to update for the latest features and fixes!"
+    "message": "Voidrinth v{version} is available. Use your package manager to update for the latest features and fixes!"
   },
   "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} is available now! Since you're on a metered network, we didn't automatically download it."
+    "message": "Voidrinth v{version} is available now! Since you're on a metered network, we didn't automatically download it."
   },
   "app.update-popup.changelog": {
     "message": "Changelog"
@@ -3862,6 +4327,15 @@
   },
   "app.update.download-error.missing-version": {
     "message": "Failed to download update: no version available"
+  },
+  "app.url-install.install": {
+    "message": "Install"
+  },
+  "app.url-install.title": {
+    "message": "Install {project}"
+  },
+  "app.url-install.version": {
+    "message": "Installing version <code>{version}</code> from Modrinth"
   },
   "app.user.project.install-to-instance": {
     "message": "Install to instance"
@@ -3888,7 +4362,16 @@
     "message": "Skip"
   },
   "app.welcome-screen.title": {
-    "message": "Welcome to Modrinth"
+    "message": "Welcome to Voidrinth"
+  },
+  "app.window.close": {
+    "message": "Close window"
+  },
+  "app.window.maximize": {
+    "message": "Toggle maximize window"
+  },
+  "app.window.minimize": {
+    "message": "Minimize window"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
@@ -4104,7 +4587,7 @@
     "message": "Unlink shared instance"
   },
   "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "This deletes the shared instance from Modrinth's servers. People using it in the Modrinth App will stop receiving updates, but your local instance and its content will stay on this device."
+    "message": "This deletes the shared instance from Modrinth's servers. People using it in Voidrinth will stop receiving updates, but your local instance and its content will stay on this device."
   },
   "instance.action.create-shortcut": {
     "message": "Create shortcut"
@@ -4560,7 +5043,7 @@
     "message": "Network error"
   },
   "instance.shared-instance.owner-behind.text": {
-    "message": "A newer version was pushed from another Modrinth App installation. Download it, then try again."
+    "message": "A newer version was pushed from another Voidrinth installation. Download it, then try again."
   },
   "instance.shared-instance.owner-behind.title": {
     "message": "Couldn't push update"
@@ -4685,11 +5168,47 @@
   "minecraft-account.add-account": {
     "message": "Add account"
   },
-  "minecraft-account.label": {
-    "message": "Minecraft account"
+  "minecraft-account.ely.code": {
+    "message": "Two-factor code"
+  },
+  "minecraft-account.ely.description": {
+    "message": "Use your Ely.by skin and play on servers that support Ely.by."
+  },
+  "minecraft-account.ely.invalid": {
+    "message": "Check your username, password, and two-factor code."
   },
   "minecraft-account.not-signed-in": {
     "message": "Not signed in"
+  },
+  "minecraft-account.picker.create-offline": {
+    "message": "Create offline profile"
+  },
+  "minecraft-account.picker.duplicate-name": {
+    "message": "An offline profile with this username already exists."
+  },
+  "minecraft-account.picker.ely": {
+    "message": "Sign in with Ely.by"
+  },
+  "minecraft-account.picker.invalid-name": {
+    "message": "Use 3 to 16 letters (A–Z), numbers, or underscores."
+  },
+  "minecraft-account.picker.microsoft": {
+    "message": "Sign in with Microsoft"
+  },
+  "minecraft-account.picker.microsoft-hint": {
+    "message": "Use your Minecraft profile, skins, Realms, and servers that verify accounts."
+  },
+  "minecraft-account.picker.name": {
+    "message": "Minecraft username"
+  },
+  "minecraft-account.picker.offline": {
+    "message": "Offline profile"
+  },
+  "minecraft-account.picker.offline-hint": {
+    "message": "Play locally with a username. Realms and servers that verify accounts require Microsoft."
+  },
+  "minecraft-account.picker.title": {
+    "message": "Add a Minecraft account"
   },
   "minecraft-account.remove-account": {
     "message": "Remove account"
@@ -4697,29 +5216,14 @@
   "minecraft-account.select-account": {
     "message": "Select account"
   },
-  "minecraft-account.sign-in": {
-    "message": "Sign in to Minecraft"
+  "minecraft-account.type.ely": {
+    "message": "Ely.by"
   },
-  "minecraft-required.description": {
-    "message": "You need a Microsoft account that owns Minecraft before you can launch and play."
+  "minecraft-account.type.microsoft": {
+    "message": "Microsoft account"
   },
-  "minecraft-required.description-header": {
-    "message": "Sign in to a Microsoft account"
-  },
-  "minecraft-required.dont-have-account": {
-    "message": "Don’t have an account?"
-  },
-  "minecraft-required.get-minecraft": {
-    "message": "Get Minecraft"
-  },
-  "minecraft-required.get-support": {
-    "message": "Get support"
-  },
-  "minecraft-required.header": {
-    "message": "Minecraft required"
-  },
-  "minecraft-required.sign-in": {
-    "message": "Sign in to Microsoft"
+  "minecraft-account.type.offline": {
+    "message": "Offline profile"
   },
   "modal.modrinth-account-required.browser-description": {
     "message": "A new tab opened to sign in. Complete the sign in there, then return to the app."
@@ -4757,11 +5261,11 @@
   "onboarding-checklist.create-instance": {
     "message": "Create first instance"
   },
-  "onboarding-checklist.login-minecraft": {
-    "message": "Sign in to Minecraft"
-  },
   "onboarding-checklist.login-modrinth": {
     "message": "Sign in to Modrinth"
+  },
+  "onboarding-checklist.set-up-minecraft": {
+    "message": "Set up Minecraft"
   },
   "onboarding-checklist.title": {
     "message": "Getting started"

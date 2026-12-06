@@ -7,6 +7,7 @@ import { appSettingsKeys, get, set } from '@/helpers/settings.ts'
 
 import AppDirectorySettings from './app-directory/index.vue'
 import ContentStorageSettings from './content-storage.vue'
+import ModrinthImport from './modrinth-import.vue'
 
 const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
@@ -56,6 +57,7 @@ watch(
 	<div class="flex flex-col gap-6">
 		<ContentStorageSettings />
 		<AppDirectorySettings />
+		<ModrinthImport />
 
 		<div class="flex flex-col gap-2.5">
 			<h2 class="m-0 text-lg font-semibold text-contrast mt-4">

@@ -165,7 +165,7 @@
     "message": "Приховати імʼя над скіном"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Згортати Modrinth App, коли запуститься Minecraft."
+    "message": "Згортати Voidrinth, коли запуститься Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Згортати застосунок"
@@ -222,7 +222,7 @@
     "message": "Приховані примірники"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Виводити Modrinth App на передній план, коли Minecraft закривається."
+    "message": "Виводити Voidrinth на передній план, коли Minecraft закривається."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Повернути фокус при закритті Minecraft"
@@ -546,7 +546,7 @@
     "message": "Схвильований бот Modrinth"
   },
   "app.hosting.update-required.title": {
-    "message": "Потрібне оновлення Modrinth App"
+    "message": "Потрібне оновлення Voidrinth"
   },
   "app.install.phase.downloading_content": {
     "message": "Завантаження вмісту"
@@ -654,7 +654,7 @@
     "message": "Ви ще не поділилися своїми змінами"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "Ви опублікували оновлення для цього спільного примірника з іншої інсталяції Modrinth App. Завантажте останні оновлення, щоб мати змогу керувати ним."
+    "message": "Ви опублікували оновлення для цього спільного примірника з іншої інсталяції Voidrinth. Завантажте останні оновлення, щоб мати змогу керувати ним."
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "Завантажити оновлення"
@@ -1521,7 +1521,7 @@
     "message": "Опубліковано з іншої інсталяції"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "Ці зміни були опубліковані з іншої інсталяції Modrinth App. Неопубліковані зміни на цій інсталяції будуть перезаписані."
+    "message": "Ці зміни були опубліковані з іншої інсталяції Voidrinth. Неопубліковані зміни на цій інсталяції будуть перезаписані."
   },
   "app.modal.update-to-play.owner-header": {
     "message": "Доступне оновлення"
@@ -1791,7 +1791,7 @@
     "message": "Експортувати ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Знятки Modrinth.zip"
+    "message": "Знятки Voidrinth.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "Знятки {instance}.zip"
@@ -1836,7 +1836,7 @@
     "message": "Поділитися серверами з друзями"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Voidrinth {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Змінні середовища встановлюються, коли примірник запускається."
@@ -2103,7 +2103,7 @@
     "message": "Деякі ваші примірники не можуть використовувати це налаштування"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Цей параметр керується налаштуваннями запуску Modrinth."
+    "message": "Цей параметр керується налаштуваннями запуску Voidrinth."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Уведіть значення"
@@ -2949,7 +2949,7 @@
     "message": "Реклама підтримує існування Modrinth і фінансує виплати творцям. Наші партнери можуть зберігати й отримувати доступ до cookie в застосунку, щоб персоналізувати рекламу та збирати метрики. Ви можете відмовитися від них або керувати налаштуваннями нижче."
   },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Показувати Modrinth App як вашу поточну активність у Discord. Це не впливає на активність, додану модами. Потребує перезапуску застосунку."
+    "message": "Показувати Voidrinth як вашу поточну активність у Discord. Це не впливає на активність, додану модами. Потребує перезапуску застосунку."
   },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
@@ -2961,7 +2961,7 @@
     "message": "Увімкнути телеметрію"
   },
   "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "Ідентифікатор інсталяції генерується випадковим чином для цієї копії Modrinth App. Він не привʼязується до електронної пошти, імені чи облікового запису."
+    "message": "Ідентифікатор інсталяції генерується випадковим чином для цієї копії Voidrinth. Він не привʼязується до електронної пошти, імені чи облікового запису."
   },
   "app.settings.privacy.telemetry.installation-id.title": {
     "message": "Ідентифікатор інсталяції"
@@ -3009,10 +3009,10 @@
     "message": "Змінити на усталену"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Де Modrinth App зберігає примірники та інші файли."
+    "message": "Де Voidrinth зберігає примірники та інші файли."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Ви не зможете користуватися Modrinth App, поки ми переносимо ваші дані. Це може зайняти багато часу."
+    "message": "Ви не зможете користуватися Voidrinth, поки ми переносимо ваші дані. Це може зайняти багато часу."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "Усі ваші файли буде перенесено"
@@ -3075,7 +3075,7 @@
     "message": "Не вдалося скопіювати шлях"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Вашу директорію застосунку буде перенесено до {path}, коли Modrinth App запуститься."
+    "message": "Вашу директорію застосунку буде перенесено до {path}, коли Voidrinth запуститься."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Каталог застосунку"
@@ -3243,7 +3243,7 @@
     "message": "Ці налаштування змінилися десь ще"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Додані модами налаштування будуть тут, коли Modrinth знайде їх в одному з ваших примірників."
+    "message": "Додані модами налаштування будуть тут, коли Voidrinth знайде їх в одному з ваших примірників."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Використовувати однакові налаштування гри у всіх примірниках."
@@ -3627,7 +3627,7 @@
     "message": "Переносимо директорію застосунку…"
   },
   "app.survey.body": {
-    "message": "Не бажаєте відповісти на кілька запитань про ваш досвід користування Modrinth App?"
+    "message": "Не бажаєте відповісти на кілька запитань про ваш досвід користування Voidrinth?"
   },
   "app.survey.footer": {
     "message": "Цей відгук надійде безпосередньо команді Modrinth і допоможе у створенні майбутніх оновлень!"
@@ -3726,13 +3726,13 @@
     "message": "Синхронізовані пакети ресурсів"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Завантажено Modrinth App версії {version}. Перезапустіть, щоб оновити, або ж застосунок зробить це самостійно, щойно ви його згорнете."
+    "message": "Завантажено Voidrinth версії {version}. Перезапустіть, щоб оновити, або ж застосунок зробить це самостійно, щойно ви його згорнете."
   },
   "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} вже доступно. Скористайтеся менеджером пакетів, щоб отримати найновіші функції та виправлення!"
+    "message": "Voidrinth v{version} вже доступно. Скористайтеся менеджером пакетів, щоб отримати найновіші функції та виправлення!"
   },
   "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} вже доступно! Оскільки ви використовуєте лімітне підключення, ми не завантажили його автоматично."
+    "message": "Voidrinth v{version} вже доступно! Оскільки ви використовуєте лімітне підключення, ми не завантажили його автоматично."
   },
   "app.update-popup.changelog": {
     "message": "Список змін"
@@ -3783,7 +3783,7 @@
     "message": "Пропустити"
   },
   "app.welcome-screen.title": {
-    "message": "Вітаємо в Modrinth"
+    "message": "Вітаємо в Voidrinth"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
@@ -3999,7 +3999,7 @@
     "message": "Відвʼязування спільного примірника"
   },
   "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "Це видалить спільний примірник із серверів Modrinth. Користувачі Modrinth App припинять отримувати оновлення, але ваш локальний примірник і його вміст залишаться на цьому пристрої."
+    "message": "Це видалить спільний примірник із серверів Modrinth. Користувачі Voidrinth припинять отримувати оновлення, але ваш локальний примірник і його вміст залишаться на цьому пристрої."
   },
   "instance.action.create-shortcut": {
     "message": "Створити ярлик"
@@ -4419,7 +4419,7 @@
     "message": "Помилка мережі"
   },
   "instance.shared-instance.owner-behind.text": {
-    "message": "Опубліковано новішу версію з іншої інсталяції Modrinth App. Завантажте її, тоді спробуйте ще раз."
+    "message": "Опубліковано новішу версію з іншої інсталяції Voidrinth. Завантажте її, тоді спробуйте ще раз."
   },
   "instance.shared-instance.owner-behind.title": {
     "message": "Не вдалося опублікувати оновлення"

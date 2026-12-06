@@ -129,11 +129,10 @@
 		<div class="flex items-center justify-between gap-4">
 			<div class="flex flex-col gap-2.5">
 				<span id="drop-client-mods-label" class="text-lg font-semibold text-contrast">
-					Drop client mods
+					{{ formatMessage(surfaceMessages.dropClientMods) }}
 				</span>
 				<span id="drop-client-mods-description" class="text-primary">
-					Remove client-only files when installing modpacks instead of keeping them disabled on the
-					server. Applies from the next installation.
+					{{ formatMessage(surfaceMessages.removeClientOnlyFilesWhenInstallingModpacksInstead) }}
 				</span>
 			</div>
 			<Toggle
@@ -522,4 +521,16 @@ async function confirmResetToOnboarding() {
 		isResettingToOnboarding.value = false
 	}
 }
+
+const surfaceMessages = defineMessages({
+	removeClientOnlyFilesWhenInstallingModpacksInstead: {
+		id: 'server.settings.support.remove-client-only-files-when-installing-modpacks-instead',
+		defaultMessage:
+			'Remove client-only files when installing modpacks instead of keeping them disabled on the server. Applies from the next installation.',
+	},
+	dropClientMods: {
+		id: 'server.settings.support.drop-client-mods',
+		defaultMessage: 'Drop client mods',
+	},
+})
 </script>

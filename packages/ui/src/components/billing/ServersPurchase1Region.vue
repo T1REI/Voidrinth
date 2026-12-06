@@ -224,11 +224,25 @@ onMounted(async () => {
 	selectInitialRegion()
 	loading.value = false
 })
+
+const detailMessages = defineMessages({
+	loading: { id: 'servers.checkout.region.loading', defaultMessage: 'Checking availability...' },
+	month: { id: 'servers.checkout.region.month', defaultMessage: '/ month' },
+	noRegion: {
+		id: 'servers.checkout.region.no-region',
+		defaultMessage: 'There are no plans with {ram} GB of RAM in this region.',
+	},
+	specs: {
+		id: 'servers.checkout.region.specs',
+		defaultMessage:
+			'Storage and shared CPU count are currently not configurable independently, and are based on the amount of RAM you select.',
+	},
+})
 </script>
 
 <template>
 	<ModalLoadingIndicator v-if="loading" class="flex py-40 justify-center">
-		Checking availability...
+		{{ formatMessage(detailMessages.loading) }}
 	</ModalLoadingIndicator>
 	<template v-else>
 		<template v-if="!hideRegionSelection">
@@ -274,7 +288,8 @@ onMounted(async () => {
 				<Slider v-model="selectedRam" :min="minRam" :max="maxRam" :step="2" unit="GB" />
 				<p v-if="selectedPrice" class="mt-2 mb-0">
 					<span class="text-contrast text-lg font-bold"
-						>{{ formatPrice(selectedPrice, currency, true) }} / month</span
+						>{{ formatPrice(selectedPrice, currency, true) }}
+						{{ formatMessage(detailMessages.month) }}</span
 					><span v-if="interval !== 'monthly'"
 						>, {{ formatMessage(messages.billedInterval, { interval }) }}</span
 					>
@@ -289,15 +304,14 @@ onMounted(async () => {
 						/>
 					</div>
 					<div v-else class="flex gap-2 items-center">
-						<XIcon class="size-5 shrink-0 text-red" /> Sorry, we don't have any plans available with
-						{{ selectedRam }} GB RAM in this region.
+						<XIcon class="size-5 shrink-0 text-red" />
+						{{ formatMessage(detailMessages.noRegion, { ram: selectedRam }) }}
 					</div>
 				</div>
 				<div class="flex gap-2 mt-2">
 					<InfoIcon class="hidden sm:block shrink-0 mt-1" />
 					<span class="text-sm text-secondary">
-						Storage and shared CPU count are currently not configurable independently, and are based
-						on the amount of RAM you select.
+						{{ formatMessage(detailMessages.specs) }}
 					</span>
 				</div>
 			</div>

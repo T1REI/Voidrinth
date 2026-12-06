@@ -26,6 +26,10 @@ const themeLabels = defineMessages({
 		id: 'settings.display.theme.light',
 		defaultMessage: 'Light',
 	},
+	void: {
+		id: 'settings.display.theme.void',
+		defaultMessage: 'Void',
+	},
 	dark: {
 		id: 'settings.display.theme.dark',
 		defaultMessage: 'Dark',
@@ -118,6 +122,10 @@ function getPreviewClass(option: T): string {
 
 		&.dark-mode {
 			@extend .dark-mode;
+		}
+
+		&.void-mode {
+			@extend .void-mode;
 		}
 
 		&.oled-mode {

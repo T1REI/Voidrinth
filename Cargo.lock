@@ -14552,7 +14552,7 @@ dependencies = [
 
 [[package]]
 name = "theseus"
-version = "1.0.0-local"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "ariadne",
@@ -14592,6 +14592,7 @@ dependencies = [
  "infer 0.22.0",
  "itertools 0.15.0",
  "json5",
+ "md5",
  "minecraft-meta-manifest",
  "modrinth-app-analytics-sdk",
  "modrinth-content-management",
@@ -14646,60 +14647,6 @@ dependencies = [
  "windows-core 0.61.2",
  "winreg",
  "zbus 6.0.0",
- "zip",
-]
-
-[[package]]
-name = "theseus_gui"
-version = "1.0.0-local"
-dependencies = [
- "aes-gcm 0.11.1",
- "anyhow",
- "base64 0.23.1",
- "chrono",
- "core-foundation 0.10.1",
- "core-graphics",
- "dashmap",
- "either",
- "enumset",
- "hkdf",
- "hyper 1.12.0",
- "hyper-util",
- "image",
- "modrinth-sandbox",
- "native-dialog",
- "objc2-app-kit",
- "p256",
- "paste",
- "path-util",
- "rand 0.10.3",
- "rustls 0.23.46",
- "serde",
- "serde_json",
- "serde_with",
- "sha2 0.11.1",
- "tauri",
- "tauri-build",
- "tauri-plugin-deep-link",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "tauri-plugin-http",
- "tauri-plugin-opener",
- "tauri-plugin-os",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
- "tauri-plugin-window-state",
- "tempfile",
- "theseus",
- "tokio",
- "tokio-util",
- "tracing",
- "url",
- "urlencoding",
- "uuid 1.28.0",
- "webview2-com",
- "windows 0.61.3",
- "windows-core 0.61.2",
  "zip",
 ]
 
@@ -16462,6 +16409,60 @@ name = "void"
 version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6a02e4885ed3bc0f2de90ea6dd45ebcbb66dacffe03547fadbb0eeae2770887d"
+
+[[package]]
+name = "voidrinth"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm 0.11.1",
+ "anyhow",
+ "base64 0.23.1",
+ "chrono",
+ "core-foundation 0.10.1",
+ "core-graphics",
+ "dashmap",
+ "either",
+ "enumset",
+ "hkdf",
+ "hyper 1.12.0",
+ "hyper-util",
+ "image",
+ "modrinth-sandbox",
+ "native-dialog",
+ "objc2-app-kit",
+ "p256",
+ "paste",
+ "path-util",
+ "rand 0.10.3",
+ "rustls 0.23.46",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "sha2 0.11.1",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-deep-link",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-http",
+ "tauri-plugin-opener",
+ "tauri-plugin-os",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+ "tauri-plugin-window-state",
+ "tempfile",
+ "theseus",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "url",
+ "urlencoding",
+ "uuid 1.28.0",
+ "webview2-com",
+ "windows 0.61.3",
+ "windows-core 0.61.2",
+ "zip",
+]
 
 [[package]]
 name = "vsimd"
