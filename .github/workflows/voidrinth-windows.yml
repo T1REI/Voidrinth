@@ -55,6 +55,7 @@ jobs:
           $overlay = Join-Path $env:RUNNER_TEMP 'voidrinth-updater.json'
           @{
             bundle = @{ createUpdaterArtifacts = $true }
+            app = @{ security = @{ capabilities = @('core', 'plugins', 'updater') } }
             plugins = @{ updater = @{
               pubkey = $env:VOIDRINTH_UPDATER_PUBLIC_KEY.Trim()
               endpoints = @('https://github.com/T1REI/Voidrinth/releases/latest/download/latest.json')

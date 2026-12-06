@@ -1705,7 +1705,7 @@ async function installUpdate() {
 setAppUpdateActions({
 	download: downloadAvailableUpdate,
 	install: installUpdate,
-	changelog: () => openUrl('https://modrinth.com/news/changelog?filter=app'),
+	changelog: () => openUrl('https://github.com/T1REI/Voidrinth/releases/latest'),
 })
 
 async function openModrinthProjectLinkInApp(parsed) {
